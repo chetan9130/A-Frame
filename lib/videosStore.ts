@@ -121,9 +121,7 @@ export function getVideoSyncState(): { stats: SyncStats; autoSync: AutoSyncConfi
       status: "success",
     },
     autoSync: {
-      // Off by default: there is no server-side scheduler, so a "due" auto-sync could only ever be
-      // fired by an open admin tab. Videos are synced on demand from Admin > Videos.
-      enabled: false,
+      enabled: true,
       intervalMinutes: 60,
       syncShorts: true,
       syncScope: "latest",
@@ -150,9 +148,10 @@ export function getVideoSyncState(): { stats: SyncStats; autoSync: AutoSyncConfi
     if (fs.existsSync(SYNC_STATE_FILE)) {
       const parsed = JSON.parse(fs.readFileSync(SYNC_STATE_FILE, "utf-8"));
       if (parsed && parsed.stats && parsed.autoSync) {
-        // There is no server-side scheduler, so a persisted "enabled" flag must not make the admin
-        // page fire a sync on load. The admin can switch it on again for the current session.
-        parsed.autoSync.enabled = false;
+        if (parsed.autoSync.enabled && !parsed.autoSync.nextRunAt) {
+          const mins = Math.max(5, Number(parsed.autoSync.intervalMinutes || 60));
+          parsed.autoSync.nextRunAt = new Date(Date.now() + mins * 60 * 1000).toISOString();
+        }
         memorySyncState = parsed;
         return parsed;
       }

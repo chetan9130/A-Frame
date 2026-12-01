@@ -48,6 +48,9 @@ const nextConfig = {
   // A production build can run while the dev server is serving assets.
   distDir: isDev ? ".next-dev" : ".next",
   poweredByHeader: false,
+  experimental: {
+    instrumentationHook: true,
+  },
   images: {
     remotePatterns,
   },

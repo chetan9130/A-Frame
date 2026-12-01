@@ -11,6 +11,7 @@ import {
 } from "@/lib/videosStore";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 import { searchSafe } from "@/lib/safeFilter";
+import { syncYouTubeChannel } from "@/lib/youtubeSync";
 
 export const dynamic = "force-dynamic";
 
@@ -156,17 +157,24 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === "triggerAutoSync") {
-      // This endpoint never contacts YouTube, so it must not claim a sync happened or mutate sync stats.
-      // The real sync lives at /api/youtube/sync.
+      const syncState = getVideoSyncState();
+      const result = await syncYouTubeChannel({
+        trigger: "auto",
+        syncShorts: syncState.autoSync.syncShorts ?? true,
+      });
       return NextResponse.json(
         {
-          success: false,
-          status: "not_run",
-          message:
-            "Auto-sync was not run: this endpoint does not contact YouTube. Use the YouTube sync endpoint (/api/youtube/sync) to import videos.",
-          syncResult: { checkedCount: 0, newVideosCount: 0, updatedVideosCount: 0 },
+          success: result.success,
+          message: result.message,
+          stats: result.stats,
+          autoSync: result.autoSync,
+          syncResult: {
+            checkedCount: result.checkedCount,
+            newVideosCount: result.newVideosCount,
+            updatedVideosCount: result.updatedVideosCount,
+          },
         },
-        { status: 501 }
+        { status: result.statusCode }
       );
     }
 

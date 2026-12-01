@@ -4,6 +4,7 @@ import { SubPageHeader } from "@/components/ui/SubPageHeader";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { VIDEOS } from "@/data/videos";
 import { getBombShelterVideos, normalizeVideoItem } from "@/lib/videosStore";
+import { triggerAutoSyncIfDue } from "@/lib/youtubeSync";
 import VideoGalleryClient from "@/components/videos/VideoGalleryClient";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function VideosPage() {
+  triggerAutoSyncIfDue();
   let videosToDisplay = VIDEOS.map(normalizeVideoItem);
   try {
     const dynamicList = await getBombShelterVideos(200);

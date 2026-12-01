@@ -12,7 +12,6 @@ export interface MoreMenuOption {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Bomb Shelters", href: "/bomb-shelters" },
   { label: "Modular Homes", href: "/modular-homes" },
   { label: "Prefab Homes", href: "/prefab-homes" },
   { label: "Barndominiums", href: "/barndominiums" },
@@ -23,6 +22,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "ADUs & Granny Pods", href: "/adus" },
   { label: "A-Frames", href: "/a-frame-homes" },
   { label: "Commercial", href: "/commercial-modular-buildings" },
+  { label: "Bomb Shelters", href: "/bomb-shelters" },
   { label: "More", hasDropdown: true },
 ];
 
