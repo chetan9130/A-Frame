@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -29,8 +29,6 @@ export default function VideoGalleryClient({ initialVideos }: VideoGalleryClient
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortBy, setSortBy] = useState<"newest" | "views" | "title">("newest");
 
-  // Lightbox modal for instant playback
-  const [activeModalVideo, setActiveModalVideo] = useState<VideoItem | null>(null);
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
 
   // Extract all categories dynamically
@@ -83,18 +81,7 @@ export default function VideoGalleryClient({ initialVideos }: VideoGalleryClient
     return result;
   }, [videos, selectedCategory, search, sortBy]);
 
-  // Close modal on Escape
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setActiveModalVideo(null);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  const handleShare = async (slug: string, title: string) => {
+  const handleShare = async (slug: string) => {
     const url = `${window.location.origin}/videos/${slug}`;
     if (navigator.clipboard) {
       await navigator.clipboard.writeText(url);
@@ -214,7 +201,7 @@ export default function VideoGalleryClient({ initialVideos }: VideoGalleryClient
                 return (
                   <div
                     key={vid.slug || vid.id || idx}
-                    className="flex flex-col rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:border-[#996909] transition-all group duration-300"
+                    className="relative flex flex-col rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:border-[#996909] transition-all group duration-300"
                   >
                     {/* Thumbnail with Overlay & Badges */}
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-gray-950">
@@ -229,17 +216,11 @@ export default function VideoGalleryClient({ initialVideos }: VideoGalleryClient
                       {/* Dark gradient shadow */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none" />
 
-                      {/* Clickable Play Overlay -> Opens Autoplay Modal */}
-                      <button
-                        type="button"
-                        onClick={() => setActiveModalVideo(vid)}
-                        className="absolute inset-0 flex items-center justify-center cursor-pointer group/btn"
-                        title="Click to play video immediately with autoplay"
-                      >
-                        <div className="w-14 h-14 rounded-full bg-[#996909] text-white flex items-center justify-center shadow-redGlow group-hover/btn:scale-110 transition-transform">
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="w-14 h-14 rounded-full bg-[#996909] text-white flex items-center justify-center shadow-redGlow group-hover:scale-110 transition-transform">
                           <Play className="w-5 h-5 ml-0.5 fill-white" />
                         </div>
-                      </button>
+                      </div>
 
                       {/* Top Left: Category */}
                       <span className="absolute top-3 left-3 text-[10px] font-mono font-bold uppercase tracking-wider text-white bg-black/80 px-2.5 py-1 rounded-md backdrop-blur-xs border border-white/10">
@@ -279,7 +260,9 @@ export default function VideoGalleryClient({ initialVideos }: VideoGalleryClient
                         </div>
 
                         <h3 className="font-display font-bold text-base text-[#10263c] group-hover:text-[#996909] transition-colors line-clamp-2 leading-snug">
-                          {vid.title}
+                          <Link href={`/videos/${vid.slug}`} className="after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset">
+                            {vid.title}
+                          </Link>
                         </h3>
 
                         <p className="mt-2 text-xs text-gray-600 line-clamp-2 leading-relaxed">
@@ -289,23 +272,26 @@ export default function VideoGalleryClient({ initialVideos }: VideoGalleryClient
 
                       {/* Card Footer Actions */}
                       <div className="pt-4 border-t border-gray-100 flex items-center justify-between gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setActiveModalVideo(vid)}
+                        <span
                           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 text-[#996909] hover:bg-[#996909] hover:text-white transition-colors text-xs font-display font-bold uppercase tracking-wider cursor-pointer shadow-2xs"
                         >
                           <Play className="w-3.5 h-3.5 fill-current" />
                           <span>Watch Video</span>
-                        </button>
+                        </span>
 
-                        <Link
-                          href={`/videos/${vid.slug}`}
+                        {vid.slug && (
+                          <button className="relative z-10 p-2" type="button" onClick={() => handleShare(vid.slug!)} aria-label={copiedSlug === vid.slug ? "Link copied" : "Copy video link"}>
+                            {copiedSlug === vid.slug ? <Check size={16} /> : <Share2 size={16} />}
+                          </button>
+                        )}
+
+                        <span
                           className="inline-flex items-center gap-1.5 text-xs font-display font-bold text-gray-700 hover:text-[#996909] transition-colors px-3 py-2 rounded-xl hover:bg-gray-100 border border-gray-200"
                           title="Open standalone detail page with full specifications"
                         >
                           <span>Specs & Blueprints</span>
                           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                        </Link>
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -316,93 +302,6 @@ export default function VideoGalleryClient({ initialVideos }: VideoGalleryClient
         </div>
       </section>
 
-      {/* AUTOPLAY LIGHTBOX MODAL */}
-      {activeModalVideo && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
-          onClick={() => setActiveModalVideo(null)}
-        >
-          <div
-            className="bg-[#101216] border border-white/10 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl relative animate-in zoom-in-95 duration-200 space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Top Bar */}
-            <div className="p-4 sm:p-5 flex items-center justify-between border-b border-white/10">
-              <div className="flex items-center gap-2 flex-wrap max-w-[85%]">
-                <span className="px-2.5 py-0.5 rounded bg-[#996909] text-white text-[10px] font-mono font-bold uppercase">
-                  {activeModalVideo.category}
-                </span>
-                <span className="text-xs font-mono text-gray-400">
-                  {formatVideoDate(activeModalVideo.date, activeModalVideo.publishedAt)}
-                </span>
-                <span className="text-xs font-mono text-gray-400">•</span>
-                <span className="text-xs font-mono text-gray-400">
-                  {activeModalVideo.duration}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setActiveModalVideo(null)}
-                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
-                title="Close video (Esc)"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Video Player Container with Autoplay=1 */}
-            <div className="px-4 sm:px-6">
-              <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-black shadow-inner border border-white/10">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${activeModalVideo.youtubeVideoId || activeModalVideo.youtubeId}?autoplay=1&rel=0`}
-                  title={activeModalVideo.title}
-                  className="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            </div>
-
-            {/* Modal Bottom Metadata & Actions */}
-            <div className="p-4 sm:p-6 pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="max-w-xl">
-                <h3 className="font-display font-bold text-base sm:text-lg text-white leading-snug">
-                  {activeModalVideo.title}
-                </h3>
-                <p className="text-xs text-gray-400 line-clamp-2 mt-1">
-                  {activeModalVideo.description}
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2.5 shrink-0">
-                <Link
-                  href={`/videos/${activeModalVideo.slug}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#996909] hover:bg-[#b74c00] text-white text-xs font-display font-bold uppercase tracking-wider transition-all"
-                >
-                  <span>Full Details</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={() => handleShare(activeModalVideo.slug || "", activeModalVideo.title)}
-                  className="p-2.5 rounded-xl border border-white/20 text-white hover:bg-white/10 transition-colors"
-                  title="Copy video link"
-                >
-                  {copiedSlug === activeModalVideo.slug ? (
-                    <Check className="w-4 h-4 text-emerald-400" />
-                  ) : (
-                    <Share2 className="w-4 h-4" />
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

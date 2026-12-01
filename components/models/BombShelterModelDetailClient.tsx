@@ -52,7 +52,7 @@ export function BombShelterModelDetailClient({
   const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
   const [floorPlanExpanded, setFloorPlanExpanded] = useState(false);
   const [imageModalOpen, setImageModalOpen] = useState(false);
-  const [videoModalOpen, setVideoModalOpen] = useState(false);
+  const [showTour, setShowTour] = useState(false);
 
   // Quote & Customize Modals
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
@@ -294,11 +294,12 @@ export function BombShelterModelDetailClient({
             <div className="flex items-center justify-between gap-3 px-1">
               <button
                 type="button"
-                onClick={() => setVideoModalOpen(true)}
+                aria-expanded={showTour}
+                onClick={() => setShowTour(!showTour)}
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-gray-100 hover:bg-[#10263c] hover:text-white text-[#10263c] border border-gray-200 text-xs font-display font-bold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 text-[#996909] fill-[#996909]" />
-                <span>Watch Model Tour</span>
+                <span>{showTour ? "Close Model Tour" : "Watch Model Tour"}</span>
               </button>
 
               <button
@@ -310,6 +311,16 @@ export function BombShelterModelDetailClient({
                 <span>Enlarge View</span>
               </button>
             </div>
+
+            {showTour && (
+              <iframe
+                src={model.videoUrl || "https://www.youtube-nocookie.com/embed/MHWHDE87Pp4?autoplay=1"}
+                title={`${model.name} Walkthrough`}
+                className="aspect-video w-full rounded-xl border-0 bg-black"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            )}
 
             {/* Thumbnail Navigation Strip */}
             {galleryList.length > 1 && (
@@ -1236,33 +1247,7 @@ export function BombShelterModelDetailClient({
         </div>
       )}
 
-      {/* ── VIDEO TOUR MODAL ──────────────────────────────────── */}
-      {videoModalOpen && (
-        <div
-          onClick={() => setVideoModalOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in duration-200"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full aspect-[16/9] bg-black rounded-xl overflow-hidden border border-white/20 shadow-2xl"
-          >
-            <button
-              type="button"
-              onClick={() => setVideoModalOpen(false)}
-              className="absolute top-3 right-3 z-20 p-2 rounded-full bg-black/70 hover:bg-[#996909] text-white transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <iframe
-              src={model.videoUrl || "https://www.youtube-nocookie.com/embed/MHWHDE87Pp4?autoplay=1"}
-              title={`${model.name} Walkthrough`}
-              className="w-full h-full border-0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </div>
-      )}
+
     </div>
   );
 }
