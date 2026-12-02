@@ -7,27 +7,32 @@ export interface FaqItem {
 export const FAQS: FaqItem[] = [
   {
     id: "faq-1",
-    question: "How much does a bomb shelter cost?",
-    answer: "Standard pre-fabricated residential underground bomb shelters start at approximately $49,900 for a turnkey 4-8 person unit with NBC air filtration. Compact residential storm shelters start at $12,900, while multi-room luxury underground estates range from $199,900 to $1M+ depending on customized off-grid power, hydroponics, and square footage.",
+    question: "How much does an Amish Built Cabin or modular home cost?",
+    answer:
+      "Pricing varies by size, layout, and finish package. Compact tiny homes, ADUs, and cabins start around $35,000–$65,000, while full-size turnkey modular homes, prefab homes, and steel barndominiums range from $85,000 to $350,000+ depending on square footage, custom finishes, and site delivery.",
   },
   {
     id: "faq-2",
-    question: "How long does installation take?",
-    answer: "Most pre-engineered underground shelters and safe rooms are installed within 3 to 7 business days once excavation begins. Turnkey modular cabins and steel-framed homes typically take 3 to 6 weeks from site delivery to final interior walkthrough.",
+    question: "How long does building and delivery take?",
+    answer:
+      "Because our homes and cabins are crafted indoors in a climate-controlled facility, build timelines are far faster than traditional site-built construction. Most prefab cabins and tiny homes are completed in 6 to 10 weeks, and modular homes are set on your prepared foundation in just 1 to 3 days upon delivery.",
   },
   {
     id: "faq-3",
-    question: "Do I need a permit to install a shelter?",
-    answer: "Permit requirements vary by municipality and county. In many rural and suburban jurisdictions, underground storm shelters fall under standard accessory structure or grading guidelines. Our vetted engineering team assists you directly with local site surveys, structural drawings, and county permit submissions.",
+    question: "Do I need permits or a foundation before delivery?",
+    answer:
+      "Permit and foundation requirements depend on your county and municipality. Amish Built Cabins provides detailed floor plans, stamped engineering drawings, and guidance to help you work with your local building department and prepare a concrete slab, crawlspace, or basement foundation.",
   },
   {
     id: "faq-4",
-    question: "What features can be customized?",
-    answer: "Virtually everything: ballistic ratings (Level 1-8), NBC (Nuclear, Biological, Chemical) filtration units, EMP-shielded electrical conduits, geothermal heating/cooling, hidden hydraulic entry hatches, solar/battery generator banks, and luxury interior woodwork and cabinetry.",
+    question: "Can I customize my cabin or modular home floor plan?",
+    answer:
+      "Yes. You can customize layouts, porch configurations, siding and roofing materials, kitchen cabinetry, flooring, off-grid solar packages, and energy-efficient upgrades—or upload your own floor plan sketch for a custom quote.",
   },
   {
     id: "faq-5",
-    question: "Do you offer financing options?",
-    answer: "Yes. We partner with specialized nationwide construction and preparedness lenders offering fixed-rate financing options, terms up to 15-20 years, and quick pre-qualification with no impact on your credit score during the initial review.",
+    question: "Do you offer financing and nationwide delivery?",
+    answer:
+      "Yes. Amish Built Cabins delivers nationwide across the United States and partners with lending specialists offering fixed-rate construction loans, modular home mortgages, and personal financing options with flexible terms.",
   },
 ];

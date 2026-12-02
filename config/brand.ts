@@ -4,7 +4,10 @@ export const BRAND_LOGO = "/images/affordable/amish-built-cabins.webp";
 export const BRAND_DESCRIPTION = "Find affordable modular homes, prefab homes, tiny homes, cabins, and house kits. Explore models, compare layouts, and plan your next home.";
 
 export function currentBrandName(value: string): string {
-  return value.replace(/\bAffordable\s+Houses?\b/gi, BRAND_NAME);
+  return value
+    .replace(/\bAffordable\s+Houses?(\.com)?\b/gi, BRAND_NAME)
+    .replace(/\bBombShelters?\.com\b/gi, BRAND_NAME)
+    .replace(/\bBombShelters\b/gi, BRAND_NAME);
 }
 
 // Content returned by the CMS can include older branding in nested gallery and SEO fields.

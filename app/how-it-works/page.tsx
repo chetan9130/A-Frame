@@ -164,7 +164,7 @@ export default function HowItWorksPage() {
                   Guaranteed Structural Integrity
                 </h4>
                 <p className="text-xs text-gray-400 mt-0.5">
-                  Every shelter comes with a lifetime structural steel warranty and certified blast engineering stamps.
+                  Every Amish Built Cabins home comes with a structural warranty and factory quality inspection.
                 </p>
               </div>
             </div>

@@ -6,9 +6,9 @@ import { getProductsByCategory } from "@/lib/productStore";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Hardened Modular Storage & Armories | Amish Built Cabins",
+  title: "Modular Storage Buildings & Garages | Amish Built Cabins",
   description:
-    "Heavy-duty fireproof steel storage vaults, armories, and secure subterranean storage facilities for emergency provisions and equipment.",
+    "Durable Amish-built modular storage buildings, garages, workshops, and utility sheds delivered nationwide.",
 };
 
 export default async function ModularStoragePage() {
@@ -16,29 +16,29 @@ export default async function ModularStoragePage() {
 
   return (
     <CategoryPageTemplate
-      badge="CLASS-3 SECURITY RATED"
-      title="HARDENED STORAGE &"
-      highlight="SECURE ARMORIES"
-      description="Reinforced structural steel storage structures engineered to safeguard valuable emergency food stores, ammunition, critical tools, and power equipment."
+      badge="AMISH CRAFTSMANSHIP"
+      title="MODULAR STORAGE &"
+      highlight="WORKSHOPS"
+      description="Durable factory-built storage buildings, workshops, and garages crafted with solid framing and weather-resistant siding for long-lasting utility."
       categoryKey="Modular Storage"
       products={products}
       breadcrumbs={[{ label: "Modular Storage" }]}
       keyPoints={[
         {
-          title: "Continuous Structural Steel Plate",
-          desc: "Torque and cutting-torch resistant steel walls and roof plate.",
+          title: "Heavy-Duty Framing",
+          desc: "Built with quality lumber and structural trusses engineered for heavy snow and wind loads.",
         },
         {
-          title: "Bank-Grade Vault Doors",
-          desc: "Multi-bolt relocking devices and drill-resistant hardplate barriers.",
+          title: "Custom Doors & Ramps",
+          desc: "Configure roll-up garage doors, double barn doors, windows, and loft storage.",
         },
         {
-          title: "Climate & Humidity Control",
-          desc: "Sealed hermetic gaskets and dedicated dehumidification prevent corrosion and mold.",
+          title: "Weather-Tight Construction",
+          desc: "Metal or shingle roofing with moisture barriers to protect tools, equipment, and vehicles.",
         },
         {
-          title: "Fireproof Concrete Casing",
-          desc: "Optional poured concrete exterior encasement rated for 4+ hours of severe fire exposure.",
+          title: "Fast On-Site Delivery",
+          desc: "Delivered ready to use directly onto your prepared gravel pad or concrete slab.",
         },
       ]}
     />

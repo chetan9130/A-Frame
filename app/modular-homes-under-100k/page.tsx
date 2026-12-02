@@ -6,9 +6,9 @@ import { getProductsByCategory } from "@/lib/productStore";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Bomb & Storm Shelters Under $100k | Amish Built Cabins",
+  title: "Homes & Cabins Under $100k | Amish Built Cabins",
   description:
-    "Explore certified bomb shelters, storm bunkers, and steel cabins priced under $100,000 with factory-direct savings and financing.",
+    "Explore Amish Built Cabins, tiny homes, house kits, and compact modular homes priced under $100,000 with factory-direct savings and financing.",
 };
 
 export default async function ModularHomesUnder100kPage() {
@@ -17,28 +17,28 @@ export default async function ModularHomesUnder100kPage() {
   return (
     <CategoryPageTemplate
       badge="MORE POSSIBILITIES FOR YOUR BUDGET"
-      title="Homes & Residences"
+      title="Homes & Cabins"
       highlight="UNDER $100K"
-      description="Explore compact homes, cabins, and house kits with listed prices under $100,000. Contact our team for a complete project estimate."
+      description="Explore compact homes, Amish built cabins, tiny homes, and house kits with listed prices under $100,000. Contact our team for a complete project estimate."
       categoryKey="Modular Homes Under $100k"
       products={products}
-      breadcrumbs={[{ label: "Shelters Under $100k" }]}
+      breadcrumbs={[{ label: "Homes Under $100k" }]}
       keyPoints={[
         {
-          title: "Starting at $12,900",
-          desc: "Entry-level residential storm shelters providing certified FEMA P-320 tornado protection.",
+          title: "Factory-Direct Value",
+          desc: "Thoughtfully crafted cabins, tiny homes, and house kits built with authentic Amish quality.",
         },
         {
-          title: "Subterranean Corrugated Units",
-          desc: "Heavy corrugated steel blast capsules starting at $19,500 with NBC air filtration ports.",
+          title: "Ready for Year-Round Living",
+          desc: "Engineered with residential insulation, durable metal roofing, and smart space-saving layouts.",
         },
         {
           title: "Low Monthly Financing",
-          desc: "Personalized fixed-rate terms starting from ~$145 to $390 per month.",
+          desc: "Flexible fixed-rate financing options tailored to fit your monthly budget.",
         },
         {
           title: "Zero Quality Compromise",
-          desc: "Built with the same certified domestic ASTM structural steel as our luxury bunker estates.",
+          desc: "Built with the same structural lumber and craftsmanship as our full-size modular homes.",
         },
       ]}
     />

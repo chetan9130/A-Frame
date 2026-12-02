@@ -9,36 +9,39 @@ export interface ResourceItem {
 
 export const RESOURCES: ResourceItem[] = [
   {
-    slug: "soil-hydrology-handbook",
-    title: "Subterranean Soil & Hydrology Handbook",
+    slug: "site-preparation-handbook",
+    title: "Site Preparation & Foundation Handbook",
     category: "Site Preparation",
     fileType: "PDF Guide",
     fileSize: "4.8 MB",
-    description: "Geotechnical guide for evaluating soil bearing capacity, seasonal water tables, and hydrostatic buoyancy anchors for underground bunkers.",
+    description:
+      "Complete homeowner guide to lot grading, gravel pads, concrete slabs, crawlspaces, and utility hookups for modular homes and Amish built cabins.",
   },
   {
-    slug: "swiss-nbc-manual",
-    title: "Swiss NBC Air Filtration Operations & Maintenance",
-    category: "Life Support",
-    fileType: "Technical Manual",
-    fileSize: "6.2 MB",
-    description: "Standard operating procedures for military-grade gas adsorbers, positive pressure sealing, and emergency manual hand-crank blower use.",
+    slug: "delivery-crane-checklist",
+    title: "Nationwide Delivery & Crane Setting Checklist",
+    category: "Delivery & Setup",
+    fileType: "Technical Guide",
+    fileSize: "3.9 MB",
+    description:
+      "Roadway clearance widths, turning radius requirements, crane staging zones, and day-of-delivery preparation for prefab homes and cabins.",
   },
   {
-    slug: "fema-p320-checklist",
-    title: "FEMA P-320 Safe Room & Storm Shelter Checklist",
-    category: "Compliance",
-    fileType: "Inspection Checklist",
+    slug: "energy-efficiency-standards",
+    title: "Insulation, Framing & Energy Efficiency Guide",
+    category: "Craftsmanship",
+    fileType: "Specification Sheet",
     fileSize: "2.1 MB",
-    description: "Official homeowner guidelines covering 250 MPH wind deflection, anchor bolt torque specs, and ICC 500 missile impact standards.",
+    description:
+      "Overview of Amish Built Cabins structural framing standards, R-value insulation packages, metal roofing options, and four-season comfort.",
   },
   {
-    slug: "bunker-permitting-guide",
-    title: "Homeowner Guide to Discretion & Private Permitting",
+    slug: "permitting-zoning-guide",
+    title: "Homeowner Guide to Local Permits & Zoning",
     category: "Permitting",
     fileType: "Planning Document",
     fileSize: "3.5 MB",
-    description: "How to navigate county building departments, HOA accessory structure rules, and privacy disclosures during shelter installation.",
+    description:
+      "Step-by-step guidance on navigating county building departments, ADU zoning rules, and submitting engineered blueprints for approval.",
   },
 ];
-

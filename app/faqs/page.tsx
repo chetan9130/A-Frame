@@ -26,95 +26,107 @@ interface CategorizedFaq {
 }
 
 const EXTENDED_FAQS: CategorizedFaq[] = [
-  // General & Engineering
+  // General & Craftsmanship
   {
-    category: "General & Blast Ratings",
+    category: "General & Craftsmanship",
     id: "gen-1",
-    question: "How are bomb shelter blast ratings calculated?",
-    answer: "Our subterranean shelters are engineered to withstand blast overpressure waves calculated in pounds per square inch (PSI). Standard models withstand 10 to 30 PSI, while hardened defense shelters are rated up to 50+ PSI. This exceeds the structural overpressure thresholds of severe nuclear thermal blasts at standard tactical radii.",
+    question: "How are Amish Built Cabins and modular homes constructed?",
+    answer:
+      "Our cabins and modular homes are built indoors in climate-controlled American facilities using quality structural lumber, heavy-gauge fasteners, and precision joinery. Building indoors protects materials from weather exposure and ensures consistent quality from framing to interior trim.",
   },
   {
-    category: "General & Blast Ratings",
+    category: "General & Craftsmanship",
     id: "gen-2",
-    question: "What is the difference between a tornado storm shelter and a bomb shelter?",
-    answer: "A tornado storm shelter (FEMA P-320 compliant) is engineered primarily to survive 250 MPH winds and airborne missile impacts. A bomb shelter is an airtight, subterranean pressure vessel engineered for ground shock, EMP hardening, radiation shielding (gamma and neutron attenuation), and positive-pressure NBC (Nuclear, Biological, Chemical) gas filtration.",
+    question: "What is the difference between a modular home, prefab cabin, and tiny home?",
+    answer:
+      "Modular homes are built in sections to state and local IRC residential building codes and permanently set on a foundation. Prefab cabins and tiny homes offer compact, turnkey living spaces ideal for vacation retreats, guest houses, ADUs, or full-time minimalist living.",
   },
   {
-    category: "General & Blast Ratings",
+    category: "General & Craftsmanship",
     id: "gen-3",
-    question: "How long can a family safely live inside an underground bunker?",
-    answer: "Shelters are customized for 30-day, 60-day, or multi-year continuous subterranean habitation. Endurance depends on potable water tank capacity, Swiss NBC air filter canister life, battery microgrids, blackwater holding or anaerobic septic integration, and freeze-dried pantry storage volume.",
+    question: "Are Amish Built Cabins designed for year-round, four-season living?",
+    answer:
+      "Yes. Our modular homes, cabins, barndominiums, and ADUs are engineered for four-season residential comfort with high R-value insulation packages, energy-efficient double-pane windows, durable metal or architectural shingle roofing, and full HVAC systems.",
   },
 
-  // Excavation & Installation
+  // Site Prep & Delivery
   {
-    category: "Excavation & Installation",
+    category: "Site Prep & Delivery",
     id: "inst-1",
-    question: "How deep underground is the shelter installed?",
-    answer: "Standard subterranean models are installed with 3 to 10 feet of compacted soil or reinforced concrete overburden above the shelter roof. This soil mantle provides essential thermal insulation (constant 55°F - 62°F year-round) and high radiation protection (half-value thickness attenuation).",
+    question: "What type of foundation do I need before delivery?",
+    answer:
+      "Foundation requirements depend on the model and local building codes. Smaller cabins and tiny homes often sit on a compacted gravel pad or concrete slab, while full-size modular homes are typically set on a poured concrete slab, crawlspace, or full basement foundation.",
   },
   {
-    category: "Excavation & Installation",
+    category: "Site Prep & Delivery",
     id: "inst-2",
-    question: "What happens if my property has a high water table or rock ledge?",
-    answer: "Our certified engineers review local soil and water table surveys prior to construction. In high water table areas, we specify concrete anti-buoyancy ballast skirts and cathodic sacrificial zinc anodes. In solid granite or bedrock, we offer semi-subterranean bermed installations or interior ballistic panic rooms.",
+    question: "Do you deliver nationwide across the United States?",
+    answer:
+      "Yes. Amish Built Cabins coordinates nationwide freight delivery and crane setting across the continental United States. Before delivery, our logistics team reviews your property access, driveway width, and utility staging so setup goes smoothly.",
   },
   {
-    category: "Excavation & Installation",
+    category: "Site Prep & Delivery",
     id: "inst-3",
-    question: "How long does installation take on site?",
-    answer: "Once excavation is prepped, our heavy crane and rigging crews typically place and seal the shelter within 1 to 2 business days. Complete backfill, drainage weeping tile hookups, and commissioning take 3 to 5 business days total.",
+    question: "How long does on-site setup take once delivered?",
+    answer:
+      "Turnkey cabins and tiny homes are typically positioned and leveled in a single day. Multi-section modular homes are crane-set onto your prepared foundation within 1 to 3 business days, followed by final utility hookups and interior finish work.",
   },
 
-  // NBC Air & Life Support
+  // Customization & Floor Plans
   {
-    category: "Air & Life Support",
+    category: "Customization & Floor Plans",
     id: "air-1",
-    question: "How does Swiss NBC air filtration work during power grid outages?",
-    answer: "Our military-spec Swiss NBC units operate on 110V/220V power with 12V battery backup, and include a manual hand-crank mechanism. If electricity fails completely, an adult can effortlessly crank the positive-pressure blower to maintain safe, fresh, carbon dioxide-scrubbed airflow indefinitely.",
+    question: "Can I customize the layout, finishes, or porch on my cabin or home?",
+    answer:
+      "Absolutely. You can personalize bedroom and bathroom layouts, kitchen cabinetry, flooring, exterior siding, metal roofing colors, wrap-around porches, and off-grid solar or backup power options to fit your property and lifestyle.",
   },
   {
-    category: "Air & Life Support",
+    category: "Customization & Floor Plans",
     id: "air-2",
-    question: "What hazards do the NBC filters eliminate?",
-    answer: "The multi-stage filtration trains include high-efficiency particulate air (HEPA) filters rated to 99.99% at 0.3 microns (stopping fallout dust, biological bacteria, and anthrax spores), followed by nuclear-grade activated carbon gas adsorbers (neutralizing sarin, VX, mustard gas, and chlorine). Blast valves instantly snap shut during shockwaves to prevent overpressure lung trauma.",
+    question: "Can I submit my own floor plan or purchase construction blueprints?",
+    answer:
+      "Yes. You can browse our Floor Plan Store for ready-to-build architectural blueprints or upload your own floor plan sketch or CAD file for a custom Amish Built Cabins estimate.",
   },
 
-  // Permitting & Privacy
+  // Permits & Zoning
   {
-    category: "Permits & Discretion",
+    category: "Permits & Zoning",
     id: "perm-1",
-    question: "Will my neighbors or county records know I installed a bomb shelter?",
-    answer: "We prioritize client privacy. In most jurisdictions, projects are permitted as private accessory structures, root cellars, or storm safety shelters. Our delivery trailers are discreet and unmarked upon request. We sign Non-Disclosure Agreements (NDAs) for private clients.",
+    question: "Do I need a building permit for a cabin, ADU, or modular home?",
+    answer:
+      "Permit and zoning rules vary by county and municipality. Most full-time residential homes and ADUs require local building permits and site approval. Our team provides floor plans and structural documentation to assist you with local permitting.",
   },
   {
-    category: "Permits & Discretion",
+    category: "Permits & Zoning",
     id: "perm-2",
     question: "Do you supply engineered architectural drawings for local building departments?",
-    answer: "Yes. Every custom build package includes stamped structural engineering blueprints tailored to your state's building codes and soil conditions.",
+    answer:
+      "Yes. We provide detailed floor plans and can coordinate state-stamped engineering drawings tailored to your local snow load, wind load, and residential building code requirements.",
   },
 
   // Pricing & Financing
   {
     category: "Pricing & Financing",
     id: "price-1",
-    question: "What is the entry price for a bomb shelter or storm bunker?",
-    answer: "Turnkey residential storm shelters start at $12,900. Standard 4-8 person subterranean corrugated steel bomb shelters with NBC filtration start at $49,900. Luxury underground multi-room complexes range from $199,900 to $1M+.",
+    question: "What is the starting price for an Amish Built Cabin or modular home?",
+    answer:
+      "Compact cabins, tiny homes, and house kits start around $35,000–$65,000, while turnkey modular homes, prefab homes, and barndominiums range from $85,000 to $350,000+ depending on square footage, finish tier, and delivery distance.",
   },
   {
     category: "Pricing & Financing",
     id: "price-2",
     question: "What financing options are available?",
-    answer: "We work with specialized nationwide lenders offering fixed-rate unsecured personal loans, construction loans, and home equity programs up to $250,000+ with flexible 5 to 15-year repayment terms.",
+    answer:
+      "We work with nationwide lending partners offering modular construction-to-permanent mortgages, chattel and personal home loans, and home equity financing with competitive fixed rates and flexible repayment terms.",
   },
 ];
 
 const CATEGORIES = [
   "All Categories",
-  "General & Blast Ratings",
-  "Excavation & Installation",
-  "Air & Life Support",
-  "Permits & Discretion",
+  "General & Craftsmanship",
+  "Site Prep & Delivery",
+  "Customization & Floor Plans",
+  "Permits & Zoning",
   "Pricing & Financing",
 ];
 
@@ -129,30 +141,34 @@ export default function FaqsPage() {
       .then((r) => r.json())
       .then((json) => {
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-          const dynamicList: CategorizedFaq[] = json.data.map((item: any) => {
+          const legacyRe = /bomb\s*shelter|bunker|overpressure|\bnbc\b|fallout|blast|ballistic|subterranean/i;
+          const cleanItems = json.data.filter(
+            (item: any) => !legacyRe.test(`${item.question || ""} ${item.answer || ""}`)
+          );
+          if (cleanItems.length === 0) return;
+
+          const dynamicList: CategorizedFaq[] = cleanItems.map((item: any) => {
             const rawCat = item.category || "";
             const q = String(item.question || "").toLowerCase();
             let category = rawCat;
             if (!category || category === "General" || category === "Engineering" || category === "Pricing" || category === "Installation" || category === "Permits") {
               if (rawCat === "Pricing" || q.includes("price") || q.includes("cost") || q.includes("financ")) {
                 category = "Pricing & Financing";
-              } else if (rawCat === "Permits" || q.includes("permit") || q.includes("neighbor") || q.includes("privacy") || q.includes("discret")) {
-                category = "Permits & Discretion";
-              } else if (rawCat === "Engineering" && (q.includes("air") || q.includes("filter") || q.includes("nbc") || q.includes("power"))) {
-                category = "Air & Life Support";
-              } else if (q.includes("air") || q.includes("filter") || q.includes("nbc") || q.includes("power")) {
-                category = "Air & Life Support";
-              } else if (rawCat === "Installation" || q.includes("install") || q.includes("deep") || q.includes("excavat") || q.includes("water table") || q.includes("delivery")) {
-                category = "Excavation & Installation";
+              } else if (rawCat === "Permits" || q.includes("permit") || q.includes("zoning") || q.includes("code")) {
+                category = "Permits & Zoning";
+              } else if (q.includes("custom") || q.includes("floor") || q.includes("layout") || q.includes("plan")) {
+                category = "Customization & Floor Plans";
+              } else if (rawCat === "Installation" || q.includes("install") || q.includes("foundation") || q.includes("delivery")) {
+                category = "Site Prep & Delivery";
               } else {
-                category = "General & Blast Ratings";
+                category = "General & Craftsmanship";
               }
             }
             return {
               category,
               id: item.id,
-              question: item.question,
-              answer: item.answer,
+              question: String(item.question || "").replace(/BombShelters?\.com|BombShelters/gi, "Amish Built Cabins"),
+              answer: String(item.answer || "").replace(/BombShelters?\.com|BombShelters/gi, "Amish Built Cabins"),
             };
           });
           setFaqsList(dynamicList);
@@ -178,7 +194,7 @@ export default function FaqsPage() {
         badge="KNOWLEDGE BASE"
         title="FREQUENTLY ASKED"
         highlight="QUESTIONS"
-        description="Comprehensive engineering answers covering blast ratings, subterranean excavation, Swiss NBC air filtration, privacy, and turnkey installation."
+        description="Clear answers covering Amish Built Cabins craftsmanship, modular home delivery, foundations, customization, permits, and financing."
         breadcrumbs={[{ label: "FAQs" }]}
       />
 
@@ -191,7 +207,7 @@ export default function FaqsPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search questions (e.g. blast rating, cost, permits, NBC filters)..."
+                placeholder="Search questions (e.g. modular homes, delivery, cost, permits, financing)..."
                 className="w-full text-sm sm:text-base px-4 py-3.5 pl-11 rounded-lg border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-2 focus:ring-[#996909]/20 shadow-sm"
               />
               <Search className="w-5 h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -280,7 +296,7 @@ export default function FaqsPage() {
                 Have a specific site engineering question?
               </h4>
               <p className="text-xs text-gray-600 mt-0.5">
-                Our certified blast engineers are available to review your project specs directly.
+                Our Amish Built Cabins home specialists are available to review your project plans directly.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">

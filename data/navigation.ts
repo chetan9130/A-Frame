@@ -54,7 +54,7 @@ export const MORE_BUYER_GUIDES: MoreMenuOption[] = [
   {
     label: "How It Works",
     href: "/how-it-works",
-    desc: "5-step factory build to subterranean set",
+    desc: "Simple factory build to on-site delivery steps",
     iconName: "Compass",
   },
   {
@@ -66,7 +66,7 @@ export const MORE_BUYER_GUIDES: MoreMenuOption[] = [
   {
     label: "Curated Collections",
     href: "/collections",
-    desc: "Browse curated bunkers, cabins & safe suites",
+    desc: "Browse curated homes, cabins & floor plans",
     iconName: "FolderOpen",
   },
 ];
@@ -81,7 +81,7 @@ export const MORE_SERVICES_RESOURCES: MoreMenuOption[] = [
   {
     label: "Upload Floor Plan",
     href: "/upload-floor-plan",
-    desc: "Submit sketch or CAD for structural review",
+    desc: "Submit sketch or CAD for a custom quote",
     iconName: "FileText",
   },
   {
@@ -99,25 +99,25 @@ export const MORE_SERVICES_RESOURCES: MoreMenuOption[] = [
   {
     label: "Modular Cabins",
     href: "/modular-cabins",
-    desc: "Factory-built precision steel & timber cabins",
+    desc: "Factory-built precision timber & steel cabins",
     iconName: "Home",
   },
   {
-    label: "Hardened Storage & Armories",
+    label: "Modular Storage & Garages",
     href: "/modular-storage",
-    desc: "Class-3 fireproof & ballistic secure storage",
+    desc: "Durable prefab storage buildings & workshops",
     iconName: "Shield",
   },
   {
-    label: "Shelters Under $100k",
+    label: "Homes Under $100k",
     href: "/modular-homes-under-100k",
-    desc: "Budget-friendly storm & blast safe rooms",
+    desc: "Budget-friendly cabins, tiny homes & modulars",
     iconName: "DollarSign",
   },
   {
     label: "Contact & Consultations",
     href: "/contact",
-    desc: "Speak with a certified structural advisor",
+    desc: "Speak with an Amish Built Cabins specialist",
     iconName: "PhoneCall",
   },
 ];
@@ -132,50 +132,50 @@ export const TRUST_BADGES_TOP = [
 export const TRUST_STRIP_ITEMS = [
   {
     icon: "ShieldCheck",
-    title: "American-Made Options",
-    desc: "Manufactured with certified domestic structural steel",
+    title: "American-Made Craftsmanship",
+    desc: "Built with quality domestic lumber and structural materials",
   },
   {
     icon: "Building2",
-    title: "Vetted Manufacturers",
-    desc: "Exclusively certified fabricators with proven blast testing",
+    title: "Vetted Amish Builders",
+    desc: "Trusted factory builders known for precision and durability",
   },
   {
     icon: "Truck",
-    title: "Nationwide Delivery & Installation",
-    desc: "Direct-to-site freight and professional excavation networks",
+    title: "Nationwide Delivery & Setup",
+    desc: "Direct-to-site freight and experienced setting crews",
   },
   {
     icon: "Wrench",
     title: "Custom Builds & Designs",
-    desc: "Tailored to your specific soil, threat matrix, and family size",
+    desc: "Tailored to your property, layout, and family needs",
   },
   {
     icon: "BadgeDollarSign",
     title: "Financing Available",
-    desc: "Multiple lending partners with low fixed-rate plans",
+    desc: "Multiple lending partners with competitive fixed-rate plans",
   },
   {
     icon: "Headset",
     title: "Expert Support & Consultation",
-    desc: "Decades of engineering and emergency management experience",
+    desc: "Dedicated home specialists guiding you from quote to keys",
   },
 ];
 
 export const WHY_CHOOSE_ITEMS = [
   {
     title: "Compare Models",
-    desc: "Side-by-side engineering specifications and turnkey price transparency.",
+    desc: "Side-by-side floor plans, specifications, and transparent pricing.",
     icon: "Scale",
   },
   {
     title: "Direct Pricing",
-    desc: "Transparent manufacturer rates with zero middleman markup.",
+    desc: "Factory-direct pricing with zero unnecessary middleman markup.",
     icon: "CircleDollarSign",
   },
   {
     title: "Custom Options",
-    desc: "Modular expansion packs, NBC filtration upgrades, and solar arrays.",
+    desc: "Custom porches, interior finishes, metal roofs, and off-grid upgrades.",
     icon: "Sliders",
   },
   {
@@ -185,12 +185,12 @@ export const WHY_CHOOSE_ITEMS = [
   },
   {
     title: "Expert Guidance",
-    desc: "One-on-one consultation with certified structural & defense engineers.",
+    desc: "One-on-one consultation with our Amish Built Cabins home advisors.",
     icon: "Compass",
   },
   {
     title: "Nationwide Network",
-    desc: "Over 200 vetted certified excavation and rigging crews across all 50 states.",
+    desc: "Experienced delivery and setup partners serving homeowners across all 50 states.",
     icon: "MapPin",
   },
 ];
@@ -199,30 +199,30 @@ export const HOW_IT_WORKS_STEPS = [
   {
     step: 1,
     title: "Browse Models",
-    desc: "Explore blast-rated bomb shelters, safe rooms, and resilient steel cabins built to withstand any emergency.",
+    desc: "Explore modular homes, Amish built cabins, tiny homes, barndominiums, and house kits.",
   },
   {
     step: 2,
     title: "Customize Your Build",
-    desc: "Select dimensions, air filtration, solar microgrid capacity, plumbing, and interior finish packages.",
+    desc: "Select dimensions, floor plan layouts, exterior siding, roofing, and interior finish packages.",
   },
   {
     step: 3,
     title: "Get a Quote",
-    desc: "Receive an itemized, transparent estimate including engineering stamps, freight delivery, and installation.",
+    desc: "Receive an itemized, transparent estimate including plans, factory build, and delivery.",
   },
   {
     step: 4,
-    title: "Delivery & Installation",
-    desc: "Our nationwide excavation and crane partners deliver and secure your bunker directly onto your property.",
+    title: "Delivery & Setup",
+    desc: "Our nationwide transport and crane partners deliver and set your home directly onto your property.",
   },
 ];
 
 export const TRUSTED_MANUFACTURERS = [
-  "Fortress Built",
-  "Liberty Shield Systems",
-  "Iron Ridge Shelters",
-  "Patriot Underground",
-  "Steadfast Bunkers",
-  "Summit Safe Rooms",
+  "Amish Heritage Builders",
+  "Heartland Modular",
+  "Timber Creek Cabins",
+  "Prairie Ridge Homes",
+  "Oakwood Craft Structures",
+  "Summit Prefab Homes",
 ];

@@ -4,13 +4,23 @@ import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { FAQS } from "@/data/faqs";
 import { getBombShelterFaqs } from "@/lib/faqsStore";
+import { brandText } from "@/config/brand";
+
+const LEGACY_BUNKER_FAQ_RE = /bomb\s*shelter|bunker|overpressure|\bnbc\b|fallout|blast|ballistic|subterranean/i;
 
 export async function FaqSection() {
   let faqsToDisplay = FAQS;
   try {
     const dynamicFaqs = await getBombShelterFaqs(true);
-    if (dynamicFaqs && dynamicFaqs.length > 0) {
-      faqsToDisplay = dynamicFaqs;
+    const cleanFaqs = (dynamicFaqs || [])
+      .filter((f) => !LEGACY_BUNKER_FAQ_RE.test(`${f.question || ""} ${f.answer || ""}`))
+      .map((f) => ({
+        ...f,
+        question: brandText(f.question || ""),
+        answer: brandText(f.answer || ""),
+      }));
+    if (cleanFaqs.length > 0) {
+      faqsToDisplay = cleanFaqs;
     }
   } catch (err) {
     console.warn("FaqSection fallback:", err);

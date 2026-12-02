@@ -48,28 +48,28 @@ export default function FinancingPage() {
     },
     {
       title: "Construction & Land Line",
-      badge: "BEST FOR BUNKERS",
+      badge: "BEST FOR MODULAR HOMES",
       terms: "10 to 20 Years",
       rates: "From 5.75% APR",
       maxAmount: "Up to $500,000+",
       features: [
-        "Covers both subterranean shelter & excavation costs",
+        "Covers both your home build & site preparation costs",
         "Interest-only payments during factory build phase",
         "Converts to conventional fixed mortgage upon final sign-off",
         "Requires parcel or residential equity verification",
       ],
     },
     {
-      title: "Commercial & Municipal Financing",
-      badge: "INSTITUTIONAL",
+      title: "Commercial & Resort Financing",
+      badge: "COMMERCIAL",
       terms: "Custom Tiers",
       rates: "Competitive Commercial",
       maxAmount: "Up to $2,000,000",
       features: [
-        "Tailored for corporate retreats, schools & community shelters",
+        "Tailored for rental cabins, glamping resorts & commercial buildings",
         "Structured milestone draw disbursements",
         "Tax-advantaged capital equipment depreciation",
-        "Dedicated corporate lending advisor assigned",
+        "Dedicated commercial lending advisor assigned",
       ],
     },
   ];
@@ -90,10 +90,10 @@ export default function FinancingPage() {
           <div className="mb-20">
             <div className="text-center max-w-2xl mx-auto mb-10">
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-[#10263c]">
-                Subterranean Shelter Payment Calculator
+                Home &amp; Cabin Payment Calculator
               </h2>
               <p className="mt-2 text-sm text-gray-600">
-                Estimate your monthly investment based on custom shelter dimensions and loan terms.
+                Estimate your monthly payment based on your cabin or modular home budget and loan terms.
               </p>
             </div>
 
@@ -117,8 +117,8 @@ export default function FinancingPage() {
                     className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#996909]"
                   />
                   <div className="flex justify-between text-[11px] text-gray-400 mt-1">
-                    <span>$15,000 (Storm Shelter)</span>
-                    <span>$250,000 (Luxury Bunker)</span>
+                    <span>$15,000 (Cabin / Tiny Home)</span>
+                    <span>$250,000 (Modular Home)</span>
                   </div>
                 </div>
 

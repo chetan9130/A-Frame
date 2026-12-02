@@ -35,10 +35,10 @@ function ensureDataDirectory() {
 function inferCategory(question: string): string {
   const q = question.toLowerCase();
   if (q.includes("price") || q.includes("cost") || q.includes("financ")) return "Pricing & Financing";
-  if (q.includes("permit") || q.includes("neighbor") || q.includes("privacy") || q.includes("discret")) return "Permits & Discretion";
-  if (q.includes("air") || q.includes("filter") || q.includes("nbc") || q.includes("power")) return "Air & Life Support";
-  if (q.includes("install") || q.includes("deep") || q.includes("excavat") || q.includes("water table") || q.includes("delivery")) return "Excavation & Installation";
-  return "General & Blast Ratings";
+  if (q.includes("permit") || q.includes("zoning") || q.includes("code")) return "Permits & Zoning";
+  if (q.includes("custom") || q.includes("floor") || q.includes("layout") || q.includes("plan")) return "Customization & Floor Plans";
+  if (q.includes("install") || q.includes("foundation") || q.includes("delivery")) return "Site Prep & Delivery";
+  return "General & Craftsmanship";
 }
 
 function getInitialFaqs(): BombShelterFaq[] {

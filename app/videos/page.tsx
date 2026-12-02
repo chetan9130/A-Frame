@@ -10,9 +10,9 @@ import VideoGalleryClient from "@/components/videos/VideoGalleryClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Bomb Shelter Video Gallery & Factory Tours | Amish Built Cabins",
+  title: "Video Gallery & Factory Tours | Amish Built Cabins",
   description:
-    "Watch video walk-throughs, subterranean crane installation timelapses, certified blast testing, and factory tours with interactive autoplay.",
+    "Watch Amish Built Cabins walkthroughs, modular home factory tours, delivery timelapses, and customer showcases.",
 };
 
 export default async function VideosPage() {

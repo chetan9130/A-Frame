@@ -42,12 +42,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: pageTitle,
     description: cleanDescription,
     alternates: {
-      canonical: `https://bombshelters.com/models/${model.id}`,
+      canonical: `https://amishbuiltcabins.com/models/${model.id}`,
     },
     openGraph: {
       title: pageTitle,
       description: cleanDescription,
-      url: `https://bombshelters.com/models/${model.id}`,
+      url: `https://amishbuiltcabins.com/models/${model.id}`,
       type: "website",
       images: [
         {
@@ -102,7 +102,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
             price: model.rawPrice,
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
-            url: `https://bombshelters.com/models/${model.id}`,
+            url: `https://amishbuiltcabins.com/models/${model.id}`,
           },
         }
       : {}),
@@ -123,8 +123,8 @@ export default async function ModelDetailPage({ params }: PageProps) {
       />
 
       <CtaBanner
-        title="READY TO FORTIFY YOUR PROPERTY?"
-        subtitle="Speak with our structural blast engineers today. We coordinate factory fabrication, precision rigging, and nationwide turnkey installation."
+        title="READY TO PLAN YOUR NEW HOME?"
+        subtitle="Speak with our Amish Built Cabins specialists today. We coordinate factory craftsmanship, custom layouts, and nationwide turnkey delivery."
         ctaText="Request Itemized Quote"
         ctaHref={`/quote?model=${encodeURIComponent(model.id)}`}
       />

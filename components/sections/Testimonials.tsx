@@ -4,21 +4,27 @@ import { Star } from "lucide-react";
 import { TESTIMONIALS } from "@/data/testimonials";
 import { getBombShelterReviews } from "@/lib/reviewsStore";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { brandText } from "@/config/brand";
+
+const LEGACY_BUNKER_REVIEW_RE = /bomb\s*shelter|bunker|\bnbc\b|storm vault|underground steel shelter|excavation|blast/i;
 
 export async function Testimonials() {
   let reviewsToDisplay = TESTIMONIALS;
   try {
     const dynamicReviews = await getBombShelterReviews(true);
-    if (dynamicReviews && dynamicReviews.length > 0) {
-      reviewsToDisplay = dynamicReviews.map((r) => ({
+    const cleanReviews = (dynamicReviews || [])
+      .filter((r) => !LEGACY_BUNKER_REVIEW_RE.test(`${r.review_text || ""} ${r.project_title || ""}`))
+      .map((r) => ({
         id: r.id,
         name: r.customer_name,
-        roleOrContext: r.project_title || "Homeowner",
+        roleOrContext: brandText(r.project_title || "Homeowner"),
         location: r.location || "USA",
-        quote: r.review_text,
+        quote: brandText(r.review_text || ""),
         rating: r.rating || 5,
         avatarUrl: r.image_url || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
       }));
+    if (cleanReviews.length >= 3) {
+      reviewsToDisplay = cleanReviews;
     }
   } catch (err) {
     console.warn("Testimonials fallback:", err);

@@ -14,7 +14,8 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: "Michael R.",
     roleOrContext: "Homeowner",
     location: "Newnan, Texas",
-    quote: "After seeing the severe weather patterns escalating every spring, investing in our underground steel shelter gave our family absolute peace of mind. The delivery and placement took just 4 days, and the build quality is military-grade.",
+    quote:
+      "The craftsmanship on our Amish Built Cabin exceeded every expectation. From selecting the floor plan to nationwide delivery and crane placement, the team made the entire process smooth and stress-free.",
     rating: 5,
     avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
   },
@@ -23,16 +24,18 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: "Jennifer L.",
     roleOrContext: "Family Homestead",
     location: "Colorado",
-    quote: "We opted for the custom Appalachian cabin with a sub-surface storm vault. The engineering team communicated with us through every step of the excavation. Knowing our children are protected from wildfires and storms is priceless.",
+    quote:
+      "We chose a custom modular cabin for our mountain property. The team communicated clearly through every step of site prep and delivery, and the timber finish and insulation quality are outstanding.",
     rating: 5,
     avatarUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
   },
   {
     id: "test-3",
     name: "David K.",
-    roleOrContext: "Business Owner",
+    roleOrContext: "Property Owner",
     location: "Florida",
-    quote: "BombShelters.com handled the entire turnkey process from design to transport. The Swiss NBC filtration and reinforced hatch look and feel indestructible. Financing was straightforward with no surprise hidden fees.",
+    quote:
+      "Amish Built Cabins handled everything from layout customization to transport and setup. Transparent factory-direct pricing, genuine American craftsmanship, and straightforward financing with no hidden fees.",
     rating: 5,
     avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
   },

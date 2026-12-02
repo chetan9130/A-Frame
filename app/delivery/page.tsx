@@ -19,61 +19,61 @@ import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Delivery & Subterranean Crane Setting | Amish Built Cabins",
+  title: "Nationwide Delivery & Crane Setting | Amish Built Cabins",
   description:
-    "Comprehensive guide to nationwide bunker delivery, excavation requirements, heavy crane rigging, backfill engineering, and cathodic corrosion protection.",
+    "Complete guide to nationwide Amish Built Cabins and modular home delivery, site preparation, foundation readiness, and professional crane setting.",
 };
 
 export default function DeliveryPage() {
   const steps = [
     {
       step: "01",
-      title: "Soil & Water Table Assessment",
-      desc: "Prior to delivery, our engineering team assists with geotechnical soil evaluations. We determine bedrock depth, soil expansive index, and seasonal water table levels to engineer correct ballast anchors.",
+      title: "Site & Access Assessment",
+      desc: "Prior to delivery, our team reviews your property access, driveway width, overhead clearances, and utility layout to ensure smooth freight arrival.",
     },
     {
       step: "02",
-      title: "Precision Excavation",
-      desc: "The trench is excavated to the engineered depth with a minimum 6-inch compacted gravel or concrete ballast pad. Slope stability and trench shoring ensure complete installation safety.",
+      title: "Foundation & Site Preparation",
+      desc: "Your site is prepared with a level compacted gravel pad, concrete slab, crawlspace, or basement foundation built to match your home's engineering specs.",
     },
     {
       step: "03",
       title: "Nationwide Heavy Freight Transit",
-      desc: "Your shelter ships on specialized lowboy trailers with certified oversized transport permits. Direct factory dispatch reaches remote acreage and off-grid retreats in all 50 states.",
+      desc: "Your cabin or modular home ships on specialized trailers with DOT oversized transport permits. Direct factory dispatch reaches rural and suburban properties across the US.",
     },
     {
       step: "04",
-      title: "Heavy Crane Rigging & Setting",
-      desc: "A licensed crane team hoists the shelter using certified rigging points, gently seating it onto the prepared foundation pad. Laser leveling verifies grade tolerance within 1/8th of an inch.",
+      title: "Precision Crane Rigging & Setting",
+      desc: "A licensed setting crew positions and levels your cabin or modular sections onto the prepared foundation with precision alignment and weather-tight sealing.",
     },
     {
       step: "05",
-      title: "Cathodic Protection & Weeping Drainage",
-      desc: "Sacrificial magnesium/zinc anodes are welded to cathodic test stations, and perforated French drainage tiles are positioned around the perimeter to prevent hydrostatic groundwater pressure.",
+      title: "Utility Hookups & Exterior Finish",
+      desc: "Local licensed trades connect water, sewer/septic, and electrical service while exterior siding seams, porches, and trim are completed.",
     },
     {
       step: "06",
-      title: "Engineered Backfill & Concealment",
-      desc: "Soil is backfilled in 12-inch compacted lifts up to the engineered crown depth. Emergency escape hatches, air intake manifolds, and blast blast valves are calibrated and sealed.",
+      title: "Final Inspection & Walkthrough",
+      desc: "Every door, window, roof seal, and interior finish is inspected so your Amish Built Cabin or modular home is move-in ready.",
     },
   ];
 
   const siteChecklist = [
-    "Minimum 12-foot wide ingress pathway for lowboy delivery trailer",
+    "Minimum 12-foot wide ingress pathway for delivery trailer",
     "Overhead clearance clear of low power lines and overhanging tree limbs (14ft min)",
-    "Excavation contractor lined up or contracted through our nationwide network",
-    "Local 811 utility mark-outs completed prior to any excavation ground-break",
-    "Crane staging pad leveled within 40 feet of the target excavation pit",
-    "Ballast anchor gravel or poured concrete foundation slab cured and ready",
+    "Foundation contractor lined up or coordinated prior to scheduled delivery",
+    "Local 811 utility mark-outs completed prior to any site work",
+    "Level crane staging area within 40 feet of the foundation pad",
+    "Compacted gravel pad or poured concrete foundation cured and ready",
   ];
 
   return (
     <>
       <SubPageHeader
-        badge="LOGISTICS & RIGGING"
-        title="DELIVERY & SUBTERRANEAN"
+        badge="LOGISTICS & DELIVERY"
+        title="NATIONWIDE DELIVERY &"
         highlight="CRANE SETTING"
-        description="From heavy-haul highway permits to precision underground placement and cathodic corrosion defense, our nationwide logistics network ensures seamless execution."
+        description="From heavy-haul highway permits to precision crane placement on your foundation, our nationwide logistics network makes delivery seamless."
         breadcrumbs={[{ label: "Delivery & Crane Setting" }]}
       />
 
@@ -83,13 +83,13 @@ export default function DeliveryPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div>
               <div className="inline-flex items-center gap-1.5 text-[#996909] text-xs font-display font-bold uppercase tracking-wider mb-2">
-                <span>SEAMLESS NATIONWIDE DEPLOYMENT</span>
+                <span>SEAMLESS NATIONWIDE DELIVERY</span>
               </div>
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#10263c]">
                 Engineered for Direct Property Delivery Across America
               </h2>
               <p className="mt-4 text-gray-700 leading-relaxed text-sm sm:text-base">
-                Delivering and burying a 20,000 to 60,000-pound structural steel bunker requires military-grade planning and logistical coordination. Amish Built Cabins coordinates the complete lifecycle — freight transit, DOT oversized transport permits, certified crane staging, and on-site placement.
+                Delivering and setting a factory-crafted Amish Built Cabin or modular home requires careful logistical coordination. Amish Built Cabins coordinates the full journey — freight transit, DOT oversized transport permits, crane staging, and on-site placement.
               </p>
               <p className="mt-3 text-gray-700 leading-relaxed text-sm sm:text-base">
                 Whether you are installing on an urban residential lot, rural homestead, or isolated mountain ridge, our certified logistics network reaches all 50 states with zero guesswork.
@@ -201,7 +201,7 @@ export default function DeliveryPage() {
 
       <CtaBanner
         title="Have Questions About Rigging on Your Property?"
-        subtitle="Submit your parcel address or coordinates. Our dispatch specialists will verify route clearances, crane access radius, and local excavation partners."
+        subtitle="Submit your property address or zip code. Our delivery specialists will verify route clearances, crane access radius, and local setup partners."
         ctaText="Check Delivery to Your Site"
         ctaHref="/contact"
       />

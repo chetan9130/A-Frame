@@ -91,7 +91,7 @@ export default async function DynamicCmsPage({ params }: PageProps) {
               />
             ) : (
               <p className="text-sm text-gray-700 leading-relaxed">
-                Amish Built Cabins designs, manufactures, and installs certified subterranean blast shelters, storm bunkers, and resilient steel cabins across all 50 states. For personalized assistance, contact our direct dispatch line at 812-595-4033.
+                Amish Built Cabins designs, builds, and delivers modular homes, prefab cabins, tiny homes, barndominiums, and house kits across the United States. For personalized assistance, contact our team directly at 812-595-4033.
               </p>
             )}
           </div>

@@ -22,7 +22,7 @@ export default function ContactPage() {
     email: "",
     phone: "",
     state: "",
-    projectType: "Bomb Shelters",
+    projectType: "Modular Homes",
     timeline: "1-3 Months",
     budget: "$50k - $100k",
     message: "",
@@ -169,7 +169,7 @@ export default function ContactPage() {
                           email: "",
                           phone: "",
                           state: "",
-                          projectType: "Bomb Shelters",
+                          projectType: "Modular Homes",
                           timeline: "1-3 Months",
                           budget: "$50k - $100k",
                           message: "",
@@ -312,7 +312,7 @@ export default function ContactPage() {
                         rows={4}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        placeholder="Tell us about your property (acreage, soil conditions, subterranean vs above-ground, occupancy count)..."
+                        placeholder="Tell us about your property (acreage, preferred model, bedrooms/bathrooms, delivery state, timeline)..."
                         className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-1 focus:ring-[#996909]"
                       />
                     </div>

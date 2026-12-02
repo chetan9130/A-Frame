@@ -533,7 +533,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
               type="search"
               value={headerQuery}
               onChange={(e) => setHeaderQuery(e.target.value)}
-              placeholder="Search shelters, cabins..."
+              placeholder="Search homes, cabins, models..."
               className="w-full bg-[#181a1d] text-white text-xs placeholder-[#71717a] border border-[#2a2d31] rounded-lg pl-8 pr-16 py-2 focus:outline-none focus:border-[#996909]"
             />
             <Search className="w-4 h-4 text-[#71717a] absolute left-2.5 top-1/2 -translate-y-1/2" />

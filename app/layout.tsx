@@ -45,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const favicon = "/images/affordable/heritage-icon.png";
 
   return {
-    metadataBase: new URL("https://bombshelters.com"),
+    metadataBase: new URL("https://amishbuiltcabins.com"),
     title,
     description,
     keywords: [
@@ -63,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: "en_US",
-      url: "https://bombshelters.com",
+      url: "https://amishbuiltcabins.com",
       siteName: BRAND_NAME,
       title,
       description,
@@ -72,7 +72,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: "/images/affordable/cabin-hero.webp",
           width: 1200,
           height: 630,
-          alt: "Timber cabin at sunset",
+          alt: "Amish Built Cabins timber cabin at sunset",
         },
       ],
     },
@@ -96,31 +96,15 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://bombshelters.com/#organization",
+      "@id": "https://amishbuiltcabins.com/#organization",
       "name": "Amish Built Cabins",
-      "url": "https://bombshelters.com",
-      "logo": "https://bombshelters.com/bomb_logo.png",
-      "description": "Explore affordable modular homes, prefab homes, cabins, house kits, and more.",
+      "url": "https://amishbuiltcabins.com",
+      "logo": "https://amishbuiltcabins.com/images/affordable/amish-built-cabins.webp",
+      "description": "Explore affordable modular homes, prefab homes, Amish built cabins, tiny homes, barndominiums, and house kits delivered nationwide.",
       "telephone": "+1-812-595-4033",
       "address": {
         "@type": "PostalAddress",
         "addressCountry": "US"
-      }
-    },
-    {
-      "@type": "Product",
-      "name": "Standard Underground Bomb Shelter",
-      "description": "Sub-surface corrugated steel NBC fallout shelter for 4-8 persons.",
-      "brand": {
-        "@type": "Brand",
-        "name": "Amish Built Cabins"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "49900",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://bombshelters.com/#featured-models"
       }
     }
   ]
@@ -140,7 +124,7 @@ export default async function RootLayout({
       {
         ...organization,
         name: BRAND_NAME,
-        logo: new URL(BRAND_LOGO, "https://bombshelters.com").toString(),
+        logo: new URL(BRAND_LOGO, "https://amishbuiltcabins.com").toString(),
         telephone: initialSettings.phone,
         address: { ...organization.address, streetAddress: initialSettings.address },
       },

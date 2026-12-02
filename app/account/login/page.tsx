@@ -105,7 +105,7 @@ function CustomerLoginForm() {
             CLIENT SIGN IN
           </h1>
           <p className="text-xs sm:text-sm text-gray-600 mt-1">
-            Access your bunker blueprints, floor plans, and custom quotations.
+            Access your saved home models, floor plans, and custom quotations.
           </p>
         </div>
       </div>
