@@ -138,8 +138,8 @@ export default function AdminCustomerDetailPage() {
   if (isLoading) {
     return (
       <div className="py-24 flex flex-col items-center justify-center text-gray-500 space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#ed6900]" />
-        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#12334a]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#996909]" />
+        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#10263c]">
           Loading Customer Profile...
         </span>
       </div>
@@ -150,10 +150,10 @@ export default function AdminCustomerDetailPage() {
     return (
       <div className="bg-white rounded-2xl p-8 border border-gray-200 text-center space-y-4 max-w-md mx-auto">
         <AlertCircle className="w-10 h-10 text-red-500 mx-auto" />
-        <h3 className="text-base font-bold text-[#12334a]">Customer Not Found</h3>
+        <h3 className="text-base font-bold text-[#10263c]">Customer Not Found</h3>
         <Link
           href="/admin/customers"
-          className="inline-block bg-[#ed6900] text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-xs"
+          className="inline-block bg-[#996909] text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-xs"
         >
           ← Return to Customers List
         </Link>
@@ -173,14 +173,14 @@ export default function AdminCustomerDetailPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <Link
           href="/admin/customers"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-[#12334a]"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-[#10263c]"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Customers Directory</span>
         </Link>
         <button
           onClick={fetchCustomerDetail}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-600 hover:text-[#12334a] bg-white px-3 py-1.5 rounded-xl border border-gray-200 self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-600 hover:text-[#10263c] bg-white px-3 py-1.5 rounded-xl border border-gray-200 self-start sm:self-auto cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Refresh Data</span>
@@ -205,7 +205,7 @@ export default function AdminCustomerDetailPage() {
         {!customer.email_verified && (
           <div className="p-4 bg-red-50/90 border border-red-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in">
             <div className="flex items-start sm:items-center gap-2.5 text-xs text-red-900">
-              <AlertCircle className="w-4 h-4 text-[#ed6900] shrink-0 mt-0.5 sm:mt-0" />
+              <AlertCircle className="w-4 h-4 text-[#996909] shrink-0 mt-0.5 sm:mt-0" />
               <div>
                 <span className="font-bold">Email Verification Pending: </span>
                 <span>
@@ -242,18 +242,18 @@ export default function AdminCustomerDetailPage() {
                   <CheckCircle2 className="w-3 h-3 text-blue-600" /> Verified Email
                 </span>
               ) : (
-                <span className="bg-red-50 text-[#ed6900] text-[10px] font-bold px-2 py-0.5 rounded-full border border-red-200 flex items-center gap-1">
-                  <AlertCircle className="w-3 h-3 text-[#ed6900]" /> Unverified Email
+                <span className="bg-red-50 text-[#996909] text-[10px] font-bold px-2 py-0.5 rounded-full border border-red-200 flex items-center gap-1">
+                  <AlertCircle className="w-3 h-3 text-[#996909]" /> Unverified Email
                 </span>
               )}
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-black text-[#12334a] tracking-tight">{customer.name}</h1>
+            <h1 className="text-2xl sm:text-3xl font-black text-[#10263c] tracking-tight">{customer.name}</h1>
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-gray-600 pt-1">
               <div className="flex items-center gap-1.5">
                 <Mail className="w-4 h-4 text-gray-400" />
-                <span className="font-bold text-[#12334a]">{customer.email}</span>
+                <span className="font-bold text-[#10263c]">{customer.email}</span>
               </div>
               {customer.phone && (
                 <div className="flex items-center gap-1.5">
@@ -271,15 +271,15 @@ export default function AdminCustomerDetailPage() {
           {/* Quick Metrics */}
           <div className="flex items-center gap-3 bg-gray-50 p-4 rounded-2xl border border-gray-100 shrink-0">
             <div className="text-center px-3 border-r border-gray-200">
-              <div className="text-lg font-black text-[#12334a]">{orders.length}</div>
+              <div className="text-lg font-black text-[#10263c]">{orders.length}</div>
               <div className="text-[10px] uppercase font-bold text-gray-400">Orders</div>
             </div>
             <div className="text-center px-3 border-r border-gray-200">
-              <div className="text-lg font-black text-[#ed6900]">${totalPaid.toLocaleString()}</div>
+              <div className="text-lg font-black text-[#996909]">${totalPaid.toLocaleString()}</div>
               <div className="text-[10px] uppercase font-bold text-gray-400">Paid LTV</div>
             </div>
             <div className="text-center px-3">
-              <div className="text-lg font-black text-[#12334a]">{downloads.length}</div>
+              <div className="text-lg font-black text-[#10263c]">{downloads.length}</div>
               <div className="text-[10px] uppercase font-bold text-gray-400">Blueprints</div>
             </div>
           </div>
@@ -289,7 +289,7 @@ export default function AdminCustomerDetailPage() {
         <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-2.5">
           <button
             onClick={() => setEditOpen(true)}
-            className="bg-gray-100 hover:bg-gray-200 text-[#12334a] text-xs font-bold px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
+            className="bg-gray-100 hover:bg-gray-200 text-[#10263c] text-xs font-bold px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
           >
             Edit Profile
           </button>
@@ -311,7 +311,7 @@ export default function AdminCustomerDetailPage() {
                 disabled={actionLoading === "resend-verification"}
                 className="bg-red-50 hover:bg-red-100 text-red-900 border border-red-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
-                <Send className="w-3.5 h-3.5 text-[#ed6900]" />
+                <Send className="w-3.5 h-3.5 text-[#996909]" />
                 <span>Resend Verification Email</span>
               </button>
             </>
@@ -320,7 +320,7 @@ export default function AdminCustomerDetailPage() {
           <button
             onClick={() => executeAction("send-reset-password")}
             disabled={actionLoading === "send-reset-password"}
-            className="bg-gray-100 hover:bg-gray-200 text-[#12334a] text-xs font-bold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="bg-gray-100 hover:bg-gray-200 text-[#10263c] text-xs font-bold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <KeyRound className="w-3.5 h-3.5 text-gray-600" />
             <span>Send Password Reset Email</span>
@@ -329,7 +329,7 @@ export default function AdminCustomerDetailPage() {
           <button
             onClick={() => executeAction("revoke-sessions")}
             disabled={actionLoading === "revoke-sessions"}
-            className="bg-gray-100 hover:bg-gray-200 text-[#12334a] text-xs font-bold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="bg-gray-100 hover:bg-gray-200 text-[#10263c] text-xs font-bold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <Shield className="w-3.5 h-3.5 text-gray-600" />
             <span>Revoke Active Sessions</span>
@@ -368,8 +368,8 @@ export default function AdminCustomerDetailPage() {
           <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <ShoppingBag className="w-5 h-5 text-[#ed6900]" />
-                <h3 className="text-base font-black text-[#12334a]">Order History ({orders.length})</h3>
+                <ShoppingBag className="w-5 h-5 text-[#996909]" />
+                <h3 className="text-base font-black text-[#10263c]">Order History ({orders.length})</h3>
               </div>
             </div>
 
@@ -383,7 +383,7 @@ export default function AdminCustomerDetailPage() {
                   <div key={ord.id} className="py-4 flex items-center justify-between gap-4">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold text-xs text-[#12334a]">{ord.order_number}</span>
+                        <span className="font-mono font-bold text-xs text-[#10263c]">{ord.order_number}</span>
                         {ord.payment_status === "PAID" ? (
                           <span className="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-200">
                             Paid
@@ -393,7 +393,7 @@ export default function AdminCustomerDetailPage() {
                             Refunded
                           </span>
                         ) : (
-                          <span className="bg-red-50 text-[#ed6900] text-[10px] font-bold px-2 py-0.5 rounded-full border border-red-200">
+                          <span className="bg-red-50 text-[#996909] text-[10px] font-bold px-2 py-0.5 rounded-full border border-red-200">
                             Pending
                           </span>
                         )}
@@ -404,7 +404,7 @@ export default function AdminCustomerDetailPage() {
                     </div>
 
                     <div className="text-right space-y-1">
-                      <div className="text-sm font-black text-[#12334a]">
+                      <div className="text-sm font-black text-[#10263c]">
                         ${Number(ord.total_amount).toLocaleString()} USD
                       </div>
                       <span
@@ -425,8 +425,8 @@ export default function AdminCustomerDetailPage() {
           {/* Blueprint Downloads */}
           <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-xs space-y-4">
             <div className="flex items-center gap-2">
-              <Download className="w-5 h-5 text-[#ed6900]" />
-              <h3 className="text-base font-black text-[#12334a]">Active Download Entitlements ({downloads.length})</h3>
+              <Download className="w-5 h-5 text-[#996909]" />
+              <h3 className="text-base font-black text-[#10263c]">Active Download Entitlements ({downloads.length})</h3>
             </div>
 
             {downloads.length === 0 ? (
@@ -441,7 +441,7 @@ export default function AdminCustomerDetailPage() {
                     className="p-4 bg-gray-50 rounded-2xl border border-gray-200 flex items-center justify-between gap-4"
                   >
                     <div>
-                      <h4 className="text-xs font-bold text-[#12334a]">
+                      <h4 className="text-xs font-bold text-[#10263c]">
                         {dl.items?.[0]?.title || "Architectural Blueprint Kit"}
                       </h4>
                       <div className="text-[11px] text-gray-500 mt-0.5">
@@ -466,8 +466,8 @@ export default function AdminCustomerDetailPage() {
         {/* Customer Activity Timeline (1 Col) */}
         <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-xs space-y-4">
           <div className="flex items-center gap-2">
-            <Activity className="w-5 h-5 text-[#ed6900]" />
-            <h3 className="text-base font-black text-[#12334a]">Customer Timeline</h3>
+            <Activity className="w-5 h-5 text-[#996909]" />
+            <h3 className="text-base font-black text-[#10263c]">Customer Timeline</h3>
           </div>
 
           {events.length === 0 ? (
@@ -504,7 +504,7 @@ export default function AdminCustomerDetailPage() {
                         isCreation
                           ? "bg-emerald-500"
                           : isOrder
-                          ? "bg-[#ed6900]"
+                          ? "bg-[#996909]"
                           : isDownload
                           ? "bg-blue-500"
                           : isAuth
@@ -531,7 +531,7 @@ export default function AdminCustomerDetailPage() {
                       </div>
 
                       <div className="text-gray-500 text-[11px] mt-1">
-                        By <span className="font-semibold text-[#12334a]">{evt.actor_name || evt.actor_type || "Customer"}</span> •{" "}
+                        By <span className="font-semibold text-[#10263c]">{evt.actor_name || evt.actor_type || "Customer"}</span> •{" "}
                         {new Date(evt.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })},{" "}
                         {new Date(evt.created_at).toLocaleDateString()}
                       </div>
@@ -539,7 +539,7 @@ export default function AdminCustomerDetailPage() {
 
                     {/* Formatted Human-Readable Event Details */}
                     {detailsObj && Object.keys(detailsObj).length > 0 && (
-                      <div className="bg-[#f8f9fa] p-3 rounded-2xl border border-[#e7e9ee] space-y-2 text-[11px]">
+                      <div className="bg-[#f7f5ef] p-3 rounded-2xl border border-[#dce5ed] space-y-2 text-[11px]">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {detailsObj.email && (
                             <div className="flex items-center gap-1.5 text-gray-700 bg-white p-2 rounded-xl border border-gray-100 shadow-2xs">
@@ -564,7 +564,7 @@ export default function AdminCustomerDetailPage() {
 
                           {detailsObj.order_number && (
                             <div className="flex items-center gap-1.5 text-gray-700 bg-white p-2 rounded-xl border border-gray-100 shadow-2xs">
-                              <ShoppingBag className="w-3.5 h-3.5 text-[#ed6900] shrink-0" />
+                              <ShoppingBag className="w-3.5 h-3.5 text-[#996909] shrink-0" />
                               <span className="truncate font-medium">Order: {detailsObj.order_number}</span>
                             </div>
                           )}
@@ -603,7 +603,7 @@ export default function AdminCustomerDetailPage() {
       {editOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-4 shadow-2xl border border-gray-200">
-            <h3 className="text-lg font-black text-[#12334a]">Edit Customer Information</h3>
+            <h3 className="text-lg font-black text-[#10263c]">Edit Customer Information</h3>
             <form onSubmit={handleSaveProfile} className="space-y-4">
               <div>
                 <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
@@ -614,7 +614,7 @@ export default function AdminCustomerDetailPage() {
                   required
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-xs text-[#12334a] focus:bg-white focus:outline-none focus:border-[#ed6900]"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-xs text-[#10263c] focus:bg-white focus:outline-none focus:border-[#996909]"
                 />
               </div>
 
@@ -626,7 +626,7 @@ export default function AdminCustomerDetailPage() {
                   type="tel"
                   value={editPhone}
                   onChange={(e) => setEditPhone(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-xs text-[#12334a] focus:bg-white focus:outline-none focus:border-[#ed6900]"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-xs text-[#10263c] focus:bg-white focus:outline-none focus:border-[#996909]"
                 />
               </div>
 
@@ -641,7 +641,7 @@ export default function AdminCustomerDetailPage() {
                 <button
                   type="submit"
                   disabled={actionLoading === "save-profile"}
-                  className="bg-[#ed6900] hover:bg-[#b91c1c] text-white text-xs font-black px-5 py-2.5 rounded-xl shadow-xs cursor-pointer disabled:opacity-50"
+                  className="bg-[#996909] hover:bg-[#795005] text-white text-xs font-black px-5 py-2.5 rounded-xl shadow-xs cursor-pointer disabled:opacity-50"
                 >
                   {actionLoading === "save-profile" ? "Saving..." : "Save Changes"}
                 </button>

@@ -67,25 +67,25 @@ export default function AdminShopifyMigrationPage() {
   return (
     <div className="max-w-5xl mx-auto space-y-8 animate-in fade-in duration-300 pb-12">
       {/* Header */}
-      <div className="border-b border-[#e7e9ee] pb-5">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#12334a] font-serif">
+      <div className="border-b border-[#dce5ed] pb-5">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10263c] font-serif">
           Shopify Data & SEO Migration Engine
         </h1>
-        <p className="text-xs sm:text-sm text-[#6b7280] mt-1 font-medium">
+        <p className="text-xs sm:text-sm text-[#415a6b] mt-1 font-medium">
           Synchronize products, collections, custom pages, blog posts, high-res images, and 301 URL redirects seamlessly into Supabase.
         </p>
       </div>
 
       {/* Configuration & Action Card */}
-      <div className="bg-white p-6 sm:p-8 rounded-[22px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#e7e9ee]">
+      <div className="bg-white p-6 sm:p-8 rounded-[22px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#dce5ed]">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#b91c1c] border border-red-200 flex items-center justify-center font-bold shrink-0">
               <ShoppingBag className="w-6 h-6" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#12334a] font-serif">Shopify Store Pipeline</h2>
-              <p className="text-xs text-[#6b7280] font-medium">
+              <h2 className="text-base font-bold text-[#10263c] font-serif">Shopify Store Pipeline</h2>
+              <p className="text-xs text-[#415a6b] font-medium">
                 {isConfigured
                   ? "✓ Live credentials detected from environment configuration"
                   : "Using pre-packaged architectural dataset for safe migration dry-runs"}
@@ -97,7 +97,7 @@ export default function AdminShopifyMigrationPage() {
             type="button"
             onClick={handleRunMigration}
             disabled={running}
-            className="px-6 py-3.5 bg-[#ed6900] hover:bg-[#b91c1c] text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
+            className="px-6 py-3.5 bg-[#996909] hover:bg-[#795005] text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
           >
             {running ? (
               <>
@@ -123,7 +123,7 @@ export default function AdminShopifyMigrationPage() {
         {/* Optional Custom Credentials */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-[#12334a] mb-1.5 font-mono">
+            <label className="block text-xs font-bold text-[#10263c] mb-1.5 font-mono">
               Shopify Store Domain (Optional Override)
             </label>
             <input
@@ -131,12 +131,12 @@ export default function AdminShopifyMigrationPage() {
               placeholder="modularhome.myshopify.com"
               value={storeDomain}
               onChange={(e) => setStoreDomain(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+              className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#12334a] mb-1.5 font-mono">
+            <label className="block text-xs font-bold text-[#10263c] mb-1.5 font-mono">
               Shopify Admin Access Token (Optional)
             </label>
             <input
@@ -144,15 +144,15 @@ export default function AdminShopifyMigrationPage() {
               placeholder="shpat_xxxxxxxxxxxxxxxxxxxx"
               value={accessToken}
               onChange={(e) => setAccessToken(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+              className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
             />
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#f8f9fa] border border-[#e7e9ee] flex items-center gap-3 text-xs text-[#6b7280]">
+        <div className="p-4 rounded-2xl bg-[#f7f5ef] border border-[#dce5ed] flex items-center gap-3 text-xs text-[#415a6b]">
           <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
           <span>
-            Idempotent architecture: Existing records are matched by <code className="text-[#12334a] font-bold">shopify_id</code> and <code className="text-[#12334a] font-bold">slug</code> to ensure zero data duplication.
+            Idempotent architecture: Existing records are matched by <code className="text-[#10263c] font-bold">shopify_id</code> and <code className="text-[#10263c] font-bold">slug</code> to ensure zero data duplication.
           </span>
         </div>
       </div>
@@ -161,52 +161,52 @@ export default function AdminShopifyMigrationPage() {
       {summary && (
         <div className="space-y-6 animate-in fade-in">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-white p-5 rounded-[20px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] text-center space-y-1">
+            <div className="bg-white p-5 rounded-[20px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] text-center space-y-1">
               <div className="w-9 h-9 rounded-xl bg-red-50 text-[#b91c1c] border border-red-200 flex items-center justify-center mx-auto mb-2">
                 <ShoppingBag className="w-4 h-4" />
               </div>
-              <div className="text-3xl font-black text-[#12334a] font-serif">
+              <div className="text-3xl font-black text-[#10263c] font-serif">
                 {summary.counts.productsImported + summary.counts.productsUpdated}
               </div>
-              <div className="text-[11px] font-bold text-[#6b7280] uppercase tracking-wider">Models Synced</div>
+              <div className="text-[11px] font-bold text-[#415a6b] uppercase tracking-wider">Models Synced</div>
             </div>
 
-            <div className="bg-white p-5 rounded-[20px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] text-center space-y-1">
-              <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#12334a] border border-slate-200 flex items-center justify-center mx-auto mb-2">
+            <div className="bg-white p-5 rounded-[20px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] text-center space-y-1">
+              <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#10263c] border border-slate-200 flex items-center justify-center mx-auto mb-2">
                 <Layers className="w-4 h-4" />
               </div>
-              <div className="text-3xl font-black text-[#12334a] font-serif">
+              <div className="text-3xl font-black text-[#10263c] font-serif">
                 {summary.counts.collectionsImported + summary.counts.collectionsUpdated}
               </div>
-              <div className="text-[11px] font-bold text-[#6b7280] uppercase tracking-wider">Collections Synced</div>
+              <div className="text-[11px] font-bold text-[#415a6b] uppercase tracking-wider">Collections Synced</div>
             </div>
 
-            <div className="bg-white p-5 rounded-[20px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] text-center space-y-1">
+            <div className="bg-white p-5 rounded-[20px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] text-center space-y-1">
               <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center mx-auto mb-2">
                 <FileText className="w-4 h-4" />
               </div>
-              <div className="text-3xl font-black text-[#12334a] font-serif">
+              <div className="text-3xl font-black text-[#10263c] font-serif">
                 {summary.counts.pagesImported + summary.counts.pagesUpdated}
               </div>
-              <div className="text-[11px] font-bold text-[#6b7280] uppercase tracking-wider">Pages Synced</div>
+              <div className="text-[11px] font-bold text-[#415a6b] uppercase tracking-wider">Pages Synced</div>
             </div>
 
-            <div className="bg-white p-5 rounded-[20px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] text-center space-y-1">
+            <div className="bg-white p-5 rounded-[20px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] text-center space-y-1">
               <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center justify-center mx-auto mb-2">
                 <BookOpen className="w-4 h-4" />
               </div>
-              <div className="text-3xl font-black text-[#12334a] font-serif">
+              <div className="text-3xl font-black text-[#10263c] font-serif">
                 {summary.counts.blogsImported + summary.counts.blogsUpdated}
               </div>
-              <div className="text-[11px] font-bold text-[#6b7280] uppercase tracking-wider">Articles Synced</div>
+              <div className="text-[11px] font-bold text-[#415a6b] uppercase tracking-wider">Articles Synced</div>
             </div>
           </div>
 
           {/* Execution Log Console */}
-          <div className="bg-[#063b61] text-gray-200 rounded-[22px] p-6 shadow-2xl border border-white/10 space-y-3 font-mono text-xs">
+          <div className="bg-[#102d49] text-gray-200 rounded-[22px] p-6 shadow-2xl border border-white/10 space-y-3 font-mono text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div className="flex items-center gap-2 text-gray-300">
-                <Terminal className="w-4 h-4 text-[#ed6900]" />
+                <Terminal className="w-4 h-4 text-[#996909]" />
                 <span className="font-bold text-white">Migration Execution Log</span>
               </div>
               <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase border border-emerald-500/30">

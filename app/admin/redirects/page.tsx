@@ -140,19 +140,19 @@ export default function AdminRedirectsPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e9ee] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce5ed] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#12334a] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10263c] font-serif">
             301 SEO URL Redirects
           </h1>
-          <p className="text-xs sm:text-sm text-[#6b7280] mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-[#415a6b] mt-1 font-medium">
             Manage permanent 301 and 302 URL redirects from old Shopify URLs to preserve search engine rankings and prevent 404 errors.
           </p>
         </div>
 
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#ed6900] hover:bg-[#b91c1c] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>New Redirect</span>
@@ -161,20 +161,20 @@ export default function AdminRedirectsPage() {
 
       {/* Redirects Table */}
       {isLoading ? (
-        <div className="py-24 text-center text-[#6b7280] text-xs flex flex-col items-center gap-2 font-medium">
-          <Loader2 className="w-8 h-8 animate-spin text-[#ed6900]" />
+        <div className="py-24 text-center text-[#415a6b] text-xs flex flex-col items-center gap-2 font-medium">
+          <Loader2 className="w-8 h-8 animate-spin text-[#996909]" />
           <span>Loading redirect rules...</span>
         </div>
       ) : redirects.length === 0 ? (
-        <div className="bg-white rounded-[20px] p-16 text-center text-[#6b7280] text-xs border border-[#e7e9ee] font-medium shadow-xs">
+        <div className="bg-white rounded-[20px] p-16 text-center text-[#415a6b] text-xs border border-[#dce5ed] font-medium shadow-xs">
           No redirects configured. Click &quot;New Redirect&quot; to add a 301 rule.
         </div>
       ) : (
-        <div className="bg-white rounded-[20px] border border-[#e7e9ee] shadow-xs overflow-hidden">
+        <div className="bg-white rounded-[20px] border border-[#dce5ed] shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#f8f9fa] border-b border-[#e7e9ee] text-[#6b7280] font-mono uppercase text-[10px] tracking-wider">
+                <tr className="bg-[#f7f5ef] border-b border-[#dce5ed] text-[#415a6b] font-mono uppercase text-[10px] tracking-wider">
                   <th className="py-3.5 px-5">Source Path (Old URL)</th>
                   <th className="py-3.5 px-5">Target Destination</th>
                   <th className="py-3.5 px-4">Status</th>
@@ -182,13 +182,13 @@ export default function AdminRedirectsPage() {
                   <th className="py-3.5 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e9ee]">
+              <tbody className="divide-y divide-[#dce5ed]">
                 {redirects.map((r) => (
                   <tr key={r.id} className="hover:bg-[#fcfcfd] transition-colors">
-                    <td className="py-4 px-5 font-mono font-bold text-[#12334a]">
+                    <td className="py-4 px-5 font-mono font-bold text-[#10263c]">
                       {r.source_path}
                     </td>
-                    <td className="py-4 px-5 font-mono text-[#ed6900] font-medium">
+                    <td className="py-4 px-5 font-mono text-[#996909] font-medium">
                       {r.target_path}
                     </td>
                     <td className="py-4 px-4 font-mono font-bold">
@@ -211,14 +211,14 @@ export default function AdminRedirectsPage() {
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           onClick={() => openEditModal(r)}
-                          className="p-1.5 rounded-lg text-[#6b7280] hover:text-[#b91c1c] hover:bg-red-50 transition-colors"
+                          className="p-1.5 rounded-lg text-[#415a6b] hover:text-[#b91c1c] hover:bg-red-50 transition-colors"
                           title="Edit Rule"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleDelete(r.id, r.source_path)}
-                          className="p-1.5 rounded-lg text-[#6b7280] hover:text-[#ed6900] hover:bg-red-50 transition-colors"
+                          className="p-1.5 rounded-lg text-[#415a6b] hover:text-[#996909] hover:bg-red-50 transition-colors"
                           title="Delete Rule"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -236,14 +236,14 @@ export default function AdminRedirectsPage() {
       {/* Create / Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 space-y-5 border border-[#e7e9ee] shadow-2xl animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between border-b border-[#e7e9ee] pb-4">
-              <h3 className="text-lg font-bold text-[#12334a] font-serif">
+          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 space-y-5 border border-[#dce5ed] shadow-2xl animate-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between border-b border-[#dce5ed] pb-4">
+              <h3 className="text-lg font-bold text-[#10263c] font-serif">
                 {editingRedirect ? "Edit Redirect Rule" : "Create Redirect Rule"}
               </h3>
               <button
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#6b7280] hover:bg-gray-100"
+                className="p-1.5 rounded-lg text-[#415a6b] hover:bg-gray-100"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -251,7 +251,7 @@ export default function AdminRedirectsPage() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#12334a] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
                   Source Path (From) *
                 </label>
                 <input
@@ -260,12 +260,12 @@ export default function AdminRedirectsPage() {
                   placeholder="e.g. /products/the-ridgeview-cabin"
                   value={form.sourcePath}
                   onChange={(e) => setForm({ ...form, sourcePath: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ed6900] font-mono"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#12334a] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
                   Target Destination (To) *
                 </label>
                 <input
@@ -274,32 +274,32 @@ export default function AdminRedirectsPage() {
                   placeholder="e.g. /buildings/the-ridgeview"
                   value={form.targetPath}
                   onChange={(e) => setForm({ ...form, targetPath: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ed6900] font-mono"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-mono"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#12334a] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
                     HTTP Status Code
                   </label>
                   <select
                     value={form.statusCode}
                     onChange={(e) => setForm({ ...form, statusCode: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ed6900] font-bold"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-bold"
                   >
                     <option value={301}>301 (Permanent Redirect)</option>
                     <option value={302}>302 (Temporary Redirect)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#12334a] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
                     Rule State
                   </label>
                   <select
                     value={form.isActive ? "true" : "false"}
                     onChange={(e) => setForm({ ...form, isActive: e.target.value === "true" })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ed6900] font-bold"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-bold"
                   >
                     <option value="true">Active (Enabled)</option>
                     <option value="false">Disabled</option>
@@ -308,7 +308,7 @@ export default function AdminRedirectsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#12334a] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
                   Internal Notes / Migration Context
                 </label>
                 <input
@@ -316,22 +316,22 @@ export default function AdminRedirectsPage() {
                   placeholder="e.g. Migrated from Shopify products export"
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ed6900] font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-medium"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#e7e9ee]">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#dce5ed]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border border-[#e7e9ee] text-xs font-bold text-[#6b7280] hover:bg-gray-100"
+                  className="px-4 py-2.5 rounded-xl border border-[#dce5ed] text-xs font-bold text-[#415a6b] hover:bg-gray-100"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-xl bg-[#ed6900] hover:bg-[#b91c1c] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save Redirect</span>

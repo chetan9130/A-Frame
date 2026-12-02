@@ -85,8 +85,8 @@ export default function AdminEditCollectionPage() {
 
   if (isLoading) {
     return (
-      <div className="py-24 text-center text-[#6b7280] text-xs flex flex-col items-center gap-2 font-medium">
-        <Loader2 className="w-8 h-8 animate-spin text-[#ed6900]" />
+      <div className="py-24 text-center text-[#415a6b] text-xs flex flex-col items-center gap-2 font-medium">
+        <Loader2 className="w-8 h-8 animate-spin text-[#996909]" />
         <span>Loading collection data...</span>
       </div>
     );
@@ -94,9 +94,9 @@ export default function AdminEditCollectionPage() {
 
   if (!collection) {
     return (
-      <div className="text-center py-20 bg-white rounded-[18px] border border-[#e7e9ee] p-8">
-        <p className="text-sm font-bold text-[#12334a]">Collection not found.</p>
-        <Link href="/admin/collections" className="text-xs font-bold text-[#ed6900] mt-3 inline-block hover:underline">
+      <div className="text-center py-20 bg-white rounded-[18px] border border-[#dce5ed] p-8">
+        <p className="text-sm font-bold text-[#10263c]">Collection not found.</p>
+        <Link href="/admin/collections" className="text-xs font-bold text-[#996909] mt-3 inline-block hover:underline">
           ← Back to Collections
         </Link>
       </div>
@@ -106,19 +106,19 @@ export default function AdminEditCollectionPage() {
   return (
     <form onSubmit={handleSave} className="space-y-6 animate-in fade-in pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e9ee] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce5ed] pb-5">
         <div className="flex items-center gap-3">
           <Link
             href="/admin/collections"
-            className="p-2.5 rounded-xl border border-[#d5d9e0] bg-white text-[#12334a] hover:bg-[#f6f7f9] transition-all shadow-2xs"
+            className="p-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#10263c] hover:bg-[#f3efe6] transition-all shadow-2xs"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#12334a] font-serif">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10263c] font-serif">
               Edit Collection: {collection.name}
             </h1>
-            <p className="text-xs text-[#6b7280] font-mono mt-0.5">
+            <p className="text-xs text-[#415a6b] font-mono mt-0.5">
               Slug: /{collection.slug} • {selectedProductIds.length} Models Assigned
             </p>
           </div>
@@ -127,7 +127,7 @@ export default function AdminEditCollectionPage() {
         <button
           type="submit"
           disabled={isSaving}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#ed6900] hover:bg-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
         >
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           <span>Save Collection</span>
@@ -154,61 +154,61 @@ export default function AdminEditCollectionPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         {/* Left 2 Cols: Details & Models assignment */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#12334a] border-b border-[#e7e9ee] pb-3">
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3">
               Collection Details
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#12334a] mb-1.5">Collection Name *</label>
+                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Collection Name *</label>
                 <input
                   type="text"
                   required
                   value={collection.name || ""}
                   onChange={(e) => setCollection({ ...collection, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#12334a] mb-1.5">Slug *</label>
+                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Slug *</label>
                 <input
                   type="text"
                   required
                   value={collection.slug || ""}
                   onChange={(e) => setCollection({ ...collection, slug: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs font-mono text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs font-mono text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Tagline</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Tagline</label>
               <input
                 type="text"
                 value={collection.tagline || ""}
                 onChange={(e) => setCollection({ ...collection, tagline: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Description</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Description</label>
               <textarea
                 rows={3}
                 value={collection.description || ""}
                 onChange={(e) => setCollection({ ...collection, description: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               />
             </div>
           </div>
 
           {/* Product Multi-Select Assignment */}
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e7e9ee] pb-3">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#12334a]">
-                <Home className="w-4 h-4 text-[#ed6900]" />
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
+            <div className="flex items-center justify-between border-b border-[#dce5ed] pb-3">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#10263c]">
+                <Home className="w-4 h-4 text-[#996909]" />
                 <span>Assigned Home Models ({selectedProductIds.length})</span>
               </div>
             </div>
@@ -223,11 +223,11 @@ export default function AdminEditCollectionPage() {
                     onClick={() => handleProductToggle(pId)}
                     className={`p-3.5 rounded-xl border flex items-center gap-3 cursor-pointer transition-all ${
                       isSelected
-                        ? "border-[#ed6900] bg-red-50/50 text-[#12334a] shadow-2xs"
-                        : "border-[#e7e9ee] bg-[#f6f7f9] text-[#6b7280] hover:border-[#d5d9e0] hover:bg-white"
+                        ? "border-[#996909] bg-red-50/50 text-[#10263c] shadow-2xs"
+                        : "border-[#dce5ed] bg-[#f3efe6] text-[#415a6b] hover:border-[#cbd8e4] hover:bg-white"
                     }`}
                   >
-                    <div className="relative w-11 h-11 rounded-lg overflow-hidden bg-white shrink-0 border border-[#e7e9ee]">
+                    <div className="relative w-11 h-11 rounded-lg overflow-hidden bg-white shrink-0 border border-[#dce5ed]">
                       <Image
                         src={prod.primaryImage || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"}
                         alt={prod.name}
@@ -236,14 +236,14 @@ export default function AdminEditCollectionPage() {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="font-bold text-xs truncate text-[#12334a]">{prod.name}</div>
-                      <div className="text-[11px] text-[#6b7280] truncate font-medium">
+                      <div className="font-bold text-xs truncate text-[#10263c]">{prod.name}</div>
+                      <div className="text-[11px] text-[#415a6b] truncate font-medium">
                         ${prod.startingPrice?.toLocaleString()} • {prod.sqft} sq ft
                       </div>
                     </div>
                     <div
                       className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${
-                        isSelected ? "bg-[#ed6900] text-white" : "border border-[#d5d9e0] bg-white"
+                        isSelected ? "bg-[#996909] text-white" : "border border-[#cbd8e4] bg-white"
                       }`}
                     >
                       {isSelected && <Check className="w-3.5 h-3.5" />}
@@ -255,29 +255,29 @@ export default function AdminEditCollectionPage() {
           </div>
 
           {/* SEO Metadata Box */}
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#12334a] border-b border-[#e7e9ee] pb-3">
-              <Search className="w-4 h-4 text-[#ed6900]" />
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3">
+              <Search className="w-4 h-4 text-[#996909]" />
               <span>Collection SEO Metadata</span>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">SEO Title</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">SEO Title</label>
               <input
                 type="text"
                 value={collection.seoTitle || ""}
                 onChange={(e) => setCollection({ ...collection, seoTitle: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Meta Description</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Meta Description</label>
               <textarea
                 rows={2}
                 value={collection.metaDescription || ""}
                 onChange={(e) => setCollection({ ...collection, metaDescription: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               />
             </div>
           </div>
@@ -285,8 +285,8 @@ export default function AdminEditCollectionPage() {
 
         {/* Right 1 Column */}
         <div className="space-y-6">
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#12334a] border-b border-[#e7e9ee] pb-3">
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3">
               Media & Images
             </h3>
 
@@ -309,29 +309,29 @@ export default function AdminEditCollectionPage() {
             />
           </div>
 
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#12334a] border-b border-[#e7e9ee] pb-3">
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3">
               Status & Sorting
             </h3>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Status</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Status</label>
               <select
                 value={collection.status || "PUBLISHED"}
                 onChange={(e) => setCollection({ ...collection, status: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               >
                 <option value="PUBLISHED">Published</option>
                 <option value="DRAFT">Draft</option>
               </select>
             </div>
 
-            <label className="flex items-center gap-2.5 text-xs font-bold text-[#12334a] cursor-pointer pt-2">
+            <label className="flex items-center gap-2.5 text-xs font-bold text-[#10263c] cursor-pointer pt-2">
               <input
                 type="checkbox"
                 checked={!!collection.isFeatured}
                 onChange={(e) => setCollection({ ...collection, isFeatured: e.target.checked })}
-                className="w-4 h-4 text-[#ed6900] rounded-sm focus:ring-[#ed6900]"
+                className="w-4 h-4 text-[#996909] rounded-sm focus:ring-[#996909]"
               />
               <span>Featured on Homepage</span>
             </label>

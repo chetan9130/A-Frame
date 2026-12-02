@@ -118,7 +118,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
       <BombShelterModelDetailClient
         model={{ ...model, description: sanitizeRichHtml(model.description) }}
         relatedModels={relatedModels}
-        phone={settings.phone || "+1 (812) 595-4033"}
+        phone={settings.phone || "812-595-4033"}
         companyName={settings.companyName || "Amish Built Cabins"}
       />
 

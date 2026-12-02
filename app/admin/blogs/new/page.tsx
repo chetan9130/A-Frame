@@ -159,19 +159,19 @@ export default function AdminNewBlogPage() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6 animate-in fade-in pb-16">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e9ee] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce5ed] pb-5">
         <div className="flex items-center gap-3">
           <Link
             href="/admin/blogs"
-            className="p-2.5 rounded-xl border border-[#d5d9e0] bg-white text-[#12334a] hover:bg-[#f6f7f9] transition-all shadow-2xs cursor-pointer"
+            className="p-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#10263c] hover:bg-[#f3efe6] transition-all shadow-2xs cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <h1 className="text-2xl font-serif font-bold text-[#12334a] tracking-tight">
+            <h1 className="text-2xl font-serif font-bold text-[#10263c] tracking-tight">
               Create New Article &amp; Resource
             </h1>
-            <p className="text-xs text-[#6b7280] mt-0.5">
+            <p className="text-xs text-[#415a6b] mt-0.5">
               Publish editorial guides, cabin tours, floor plan breakdowns, and construction resources.
             </p>
           </div>
@@ -180,7 +180,7 @@ export default function AdminNewBlogPage() {
         <button
           type="submit"
           disabled={isSaving}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#ed6900] hover:bg-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
         >
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           <span>Publish Article</span>
@@ -189,7 +189,7 @@ export default function AdminNewBlogPage() {
 
       {error && (
         <div className="p-4 rounded-xl bg-red-50 text-red-900 border border-red-200 text-xs font-semibold flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0 text-[#ed6900]" />
+          <AlertCircle className="w-4 h-4 shrink-0 text-[#996909]" />
           <span>{error}</span>
         </div>
       )}
@@ -198,66 +198,66 @@ export default function AdminNewBlogPage() {
         {/* Left 2 Columns: Main Content, Specs, Pull Quotes, and Features */}
         <div className="lg:col-span-2 space-y-6">
           {/* 1. Core Article Details */}
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-            <h2 className="text-sm font-serif font-bold text-[#12334a] border-b border-[#e7e9ee] pb-3 flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[#ed6900]" />
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
+            <h2 className="text-sm font-serif font-bold text-[#10263c] border-b border-[#dce5ed] pb-3 flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-[#996909]" />
               <span>Article Details &amp; Headline</span>
             </h2>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Article Title *</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Article Title *</label>
               <input
                 type="text"
                 required
                 value={form.title}
                 onChange={(e) => handleTitleChange(e.target.value)}
                 placeholder="e.g. New Home: Amish-Built Modular Cabin Tour &amp; Specs"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Slug / URL Path *</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Slug / URL Path *</label>
               <input
                 type="text"
                 required
                 value={form.slug}
                 onChange={(e) => setForm({ ...form, slug: e.target.value })}
                 placeholder="new-home"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] font-mono text-[11px] text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] font-mono text-[11px] text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Subtitle / Short Summary</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Subtitle / Short Summary</label>
               <textarea
                 rows={2}
                 value={form.excerpt}
                 onChange={(e) => setForm({ ...form, excerpt: e.target.value, metaDescription: e.target.value })}
                 placeholder="Brief headline subtitle or overview..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               />
             </div>
           </div>
 
           {/* 2. Article Introduction (Screenshot Section) */}
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-            <div className="border-l-4 border-[#ed6900] pl-3 flex items-center justify-between">
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
+            <div className="border-l-4 border-[#996909] pl-3 flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-serif font-bold text-[#12334a]">
+                <h2 className="text-sm font-serif font-bold text-[#10263c]">
                   Article &amp; Resource Introduction
                 </h2>
-                <p className="text-[11px] text-[#6b7280]">
+                <p className="text-[11px] text-[#415a6b]">
                   Appears at the very top of the article body under the &ldquo;Introduction&rdquo; headline.
                 </p>
               </div>
-              <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-red-50 text-[#ed6900] border border-red-200">
+              <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#fdf8ec] text-[#996909] border border-[#e7d4a5]">
                 Introduction
               </span>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">
                 Introduction Paragraphs (Plain text with line breaks or HTML)
               </label>
               <textarea
@@ -267,107 +267,107 @@ export default function AdminNewBlogPage() {
                 placeholder={`The New Home is one of the most popular designs for families, vacation rentals, and full-time living. With 3 Bed, 2 Bath, and a spacious loft, this 1,750 Sq Ft modular cabin offers the perfect combination of rustic elegance and modern functionality.
 
 Amish-built with high-quality materials and expert craftsmanship, the New Home delivers timeless design, energy efficiency, and a comfortable open-concept layout — all at an incredible starting price of only $265,000.`}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] leading-relaxed"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] leading-relaxed"
               />
-              <p className="text-[11px] text-[#6b7280] mt-1">
+              <p className="text-[11px] text-[#415a6b] mt-1">
                 Leave empty to automatically generate from model title, specs, and price.
               </p>
             </div>
           </div>
 
           {/* 3. Key Specs & Ribbon Bar Settings */}
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-            <h2 className="text-sm font-serif font-bold text-[#12334a] border-b border-[#e7e9ee] pb-3 flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-[#ed6900]" />
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
+            <h2 className="text-sm font-serif font-bold text-[#10263c] border-b border-[#dce5ed] pb-3 flex items-center gap-2">
+              <Sliders className="w-4 h-4 text-[#996909]" />
               <span>Model Specs &amp; Ribbon Bar (Appears on Hero &amp; Sidebar)</span>
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#12334a] mb-1">Square Footage</label>
+                <label className="block text-xs font-bold text-[#10263c] mb-1">Square Footage</label>
                 <input
                   type="text"
                   value={form.sqft}
                   onChange={(e) => setForm({ ...form, sqft: e.target.value })}
                   placeholder="e.g. 1,750 Sq Ft"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] focus:bg-white focus:ring-2 focus:ring-[#ed6900]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] focus:bg-white focus:ring-2 focus:ring-[#996909]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#12334a] mb-1">Bedrooms</label>
+                <label className="block text-xs font-bold text-[#10263c] mb-1">Bedrooms</label>
                 <input
                   type="text"
                   value={form.bedrooms}
                   onChange={(e) => setForm({ ...form, bedrooms: e.target.value })}
                   placeholder="e.g. 3 Bed"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] focus:bg-white focus:ring-2 focus:ring-[#ed6900]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] focus:bg-white focus:ring-2 focus:ring-[#996909]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#12334a] mb-1">Bathrooms</label>
+                <label className="block text-xs font-bold text-[#10263c] mb-1">Bathrooms</label>
                 <input
                   type="text"
                   value={form.bathrooms}
                   onChange={(e) => setForm({ ...form, bathrooms: e.target.value })}
                   placeholder="e.g. 2 Bath"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] focus:bg-white focus:ring-2 focus:ring-[#ed6900]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] focus:bg-white focus:ring-2 focus:ring-[#996909]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#12334a] mb-1">Stories</label>
+                <label className="block text-xs font-bold text-[#10263c] mb-1">Stories</label>
                 <input
                   type="text"
                   value={form.stories}
                   onChange={(e) => setForm({ ...form, stories: e.target.value })}
                   placeholder="e.g. 1 Story"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] focus:bg-white focus:ring-2 focus:ring-[#ed6900]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] focus:bg-white focus:ring-2 focus:ring-[#996909]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#12334a] mb-1">Starting Price</label>
+                <label className="block text-xs font-bold text-[#10263c] mb-1">Starting Price</label>
                 <input
                   type="text"
                   value={form.price}
                   onChange={(e) => setForm({ ...form, price: e.target.value })}
                   placeholder="e.g. $265,000"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-bold text-[#ed6900] focus:bg-white focus:ring-2 focus:ring-[#ed6900]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-bold text-[#996909] focus:bg-white focus:ring-2 focus:ring-[#996909]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#12334a] mb-1">Architectural Style</label>
+                <label className="block text-xs font-bold text-[#10263c] mb-1">Architectural Style</label>
                 <input
                   type="text"
                   value={form.buildingStyle}
                   onChange={(e) => setForm({ ...form, buildingStyle: e.target.value })}
                   placeholder="e.g. Prefab Modular Home"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] focus:bg-white focus:ring-2 focus:ring-[#ed6900]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] focus:bg-white focus:ring-2 focus:ring-[#996909]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#12334a] mb-1">Build Type</label>
+                <label className="block text-xs font-bold text-[#10263c] mb-1">Build Type</label>
                 <input
                   type="text"
                   value={form.buildType}
                   onChange={(e) => setForm({ ...form, buildType: e.target.value })}
                   placeholder="e.g. Modular / Prefab"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] focus:bg-white focus:ring-2 focus:ring-[#ed6900]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] focus:bg-white focus:ring-2 focus:ring-[#996909]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#12334a] mb-1">Quality Badge</label>
+                <label className="block text-xs font-bold text-[#10263c] mb-1">Quality Badge</label>
                 <input
                   type="text"
                   value={form.qualityBadge}
                   onChange={(e) => setForm({ ...form, qualityBadge: e.target.value })}
                   placeholder="e.g. Amish-Built Quality"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] focus:bg-white focus:ring-2 focus:ring-[#ed6900]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] focus:bg-white focus:ring-2 focus:ring-[#996909]"
                 />
               </div>
 
@@ -377,9 +377,9 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   id="hasLoft"
                   checked={Boolean(form.hasLoft)}
                   onChange={(e) => setForm({ ...form, hasLoft: e.target.checked })}
-                  className="w-4 h-4 text-[#ed6900] rounded-md border-gray-300 focus:ring-[#ed6900] cursor-pointer"
+                  className="w-4 h-4 text-[#996909] rounded-md border-gray-300 focus:ring-[#996909] cursor-pointer"
                 />
-                <label htmlFor="hasLoft" className="text-xs font-bold text-[#12334a] cursor-pointer">
+                <label htmlFor="hasLoft" className="text-xs font-bold text-[#10263c] cursor-pointer">
                   Loft Included in Model
                 </label>
               </div>
@@ -387,45 +387,45 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
           </div>
 
           {/* 3. Editorial Pull Quote Card */}
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-            <h2 className="text-sm font-serif font-bold text-[#12334a] border-b border-[#e7e9ee] pb-3 flex items-center gap-2">
-              <Quote className="w-4 h-4 text-[#ed6900]" />
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
+            <h2 className="text-sm font-serif font-bold text-[#10263c] border-b border-[#dce5ed] pb-3 flex items-center gap-2">
+              <Quote className="w-4 h-4 text-[#996909]" />
               <span>Editorial Highlight / Pull Quote</span>
             </h2>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1">Quote Text</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1">Quote Text</label>
               <textarea
                 rows={2}
                 value={form.pullQuote}
                 onChange={(e) => setForm({ ...form, pullQuote: e.target.value })}
                 placeholder="e.g. A spacious, stylish, and affordable modular cabin — perfect for your forever home, vacation retreat, or rental property."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] italic focus:bg-white focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] italic focus:bg-white focus:ring-2 focus:ring-[#996909]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1">Quote Attribution / Author</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1">Quote Attribution / Author</label>
               <input
                 type="text"
                 value={form.pullQuoteAuthor}
                 onChange={(e) => setForm({ ...form, pullQuoteAuthor: e.target.value })}
                 placeholder="e.g. Amish Built Cabins Architectural Review"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:ring-2 focus:ring-[#996909]"
               />
             </div>
           </div>
 
           {/* 4. Key Features Grid Builder */}
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-            <div className="flex items-center justify-between border-b border-[#e7e9ee] pb-3">
-              <h2 className="text-sm font-serif font-bold text-[#12334a] flex items-center gap-2">
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
+            <div className="flex items-center justify-between border-b border-[#dce5ed] pb-3">
+              <h2 className="text-sm font-serif font-bold text-[#10263c] flex items-center gap-2">
                 <span>Key Features Grid Cards ({form.customFeatures.length})</span>
               </h2>
               <button
                 type="button"
                 onClick={handleAddFeature}
-                className="text-xs font-bold text-[#ed6900] hover:text-[#b91c1c] flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-[#996909] hover:text-[#795005] flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Feature Card</span>
@@ -436,10 +436,10 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
               {form.customFeatures.map((feat, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-xl border border-[#e7e9ee] bg-[#fcfcfd] space-y-2 relative group"
+                  className="p-3.5 rounded-xl border border-[#dce5ed] bg-[#fcfcfd] space-y-2 relative group"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-[#6b7280]">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-[#415a6b]">
                       Feature #{idx + 1}
                     </span>
                     <button
@@ -456,14 +456,14 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                     value={feat.title}
                     onChange={(e) => handleUpdateFeature(idx, "title", e.target.value)}
                     placeholder="Feature title (e.g. 1,750 Sq Ft)"
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-xs font-bold text-[#12334a] focus:ring-2 focus:ring-[#ed6900]"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#cbd8e4] bg-white text-xs font-bold text-[#10263c] focus:ring-2 focus:ring-[#996909]"
                   />
                   <textarea
                     rows={2}
                     value={feat.desc}
                     onChange={(e) => handleUpdateFeature(idx, "desc", e.target.value)}
                     placeholder="Short description..."
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-[11px] text-[#4b5563] focus:ring-2 focus:ring-[#ed6900]"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#cbd8e4] bg-white text-[11px] text-[#4b5563] focus:ring-2 focus:ring-[#996909]"
                   />
                 </div>
               ))}
@@ -471,8 +471,8 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
           </div>
 
           {/* 5. Full Article Body */}
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-            <h2 className="text-sm font-serif font-bold text-[#12334a] border-b border-[#e7e9ee] pb-3">
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
+            <h2 className="text-sm font-serif font-bold text-[#10263c] border-b border-[#dce5ed] pb-3">
               Full Article Body Content *
             </h2>
             <textarea
@@ -481,24 +481,24 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
               value={form.content}
               onChange={(e) => setForm({ ...form, content: e.target.value })}
               placeholder="Write detailed paragraphs, model walkthroughs, room descriptions, bullet points..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] font-mono text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] font-mono text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
             />
-            <p className="text-[11px] text-[#6b7280]">
+            <p className="text-[11px] text-[#415a6b]">
               Tip: Standard paragraphs, HTML tags (&lt;p&gt;, &lt;h2&gt;, &lt;ul&gt;, &lt;li&gt;), and markdown are automatically formatted with responsive typography.
             </p>
           </div>
 
           {/* 6. SEO Metadata */}
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-            <div className="flex items-center gap-2 text-sm font-serif font-bold text-[#12334a] border-b border-[#e7e9ee] pb-3">
-              <Search className="w-4 h-4 text-[#ed6900]" />
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
+            <div className="flex items-center gap-2 text-sm font-serif font-bold text-[#10263c] border-b border-[#dce5ed] pb-3">
+              <Search className="w-4 h-4 text-[#996909]" />
               <span>SEO &amp; Search Engine Optimization</span>
             </div>
 
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="text-xs font-bold text-[#12334a]">SEO Title</label>
-                <span className={`text-[10px] ${form.seoTitle?.length > 60 ? "text-[#ed6900] font-bold" : "text-[#6b7280]"}`}>
+                <label className="text-xs font-bold text-[#10263c]">SEO Title</label>
+                <span className={`text-[10px] ${form.seoTitle?.length > 60 ? "text-[#996909] font-bold" : "text-[#415a6b]"}`}>
                   {form.seoTitle?.length || 0} / 60 chars
                 </span>
               </div>
@@ -506,14 +506,14 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 type="text"
                 value={form.seoTitle}
                 onChange={(e) => setForm({ ...form, seoTitle: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               />
             </div>
 
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="text-xs font-bold text-[#12334a]">Meta Description</label>
-                <span className={`text-[10px] ${form.metaDescription?.length > 160 ? "text-[#ed6900] font-bold" : "text-[#6b7280]"}`}>
+                <label className="text-xs font-bold text-[#10263c]">Meta Description</label>
+                <span className={`text-[10px] ${form.metaDescription?.length > 160 ? "text-[#996909] font-bold" : "text-[#415a6b]"}`}>
                   {form.metaDescription?.length || 0} / 160 chars
                 </span>
               </div>
@@ -521,7 +521,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 rows={2}
                 value={form.metaDescription}
                 onChange={(e) => setForm({ ...form, metaDescription: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               />
             </div>
           </div>
@@ -529,17 +529,17 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
 
         {/* Right 1 Column: Publishing Settings, Category, Media & Visuals */}
         <div className="space-y-6">
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-            <h3 className="text-sm font-serif font-bold text-[#12334a] border-b border-[#e7e9ee] pb-3">
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
+            <h3 className="text-sm font-serif font-bold text-[#10263c] border-b border-[#dce5ed] pb-3">
               Publishing Settings
             </h3>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Publish Status</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Publish Status</label>
               <select
                 value={form.status}
                 onChange={(e) => setForm({ ...form, status: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] cursor-pointer"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] cursor-pointer"
               >
                 <option value="PUBLISHED">Published (Live on Site)</option>
                 <option value="DRAFT">Draft</option>
@@ -547,8 +547,8 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#ed6900]" />
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5 flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-[#996909]" />
                 <span>Publication Date</span>
               </label>
               <input
@@ -556,19 +556,19 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 required
                 value={form.publishedAt}
                 onChange={(e) => setForm({ ...form, publishedAt: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] cursor-pointer"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] cursor-pointer"
               />
-              <p className="text-[10px] text-[#6b7280] mt-1">
+              <p className="text-[10px] text-[#415a6b] mt-1">
                 Sets the display date and chronological sorting on the live website.
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Primary Category</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Primary Category</label>
               <select
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value, categories: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] cursor-pointer mb-2"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] cursor-pointer mb-2"
               >
                 {POPULAR_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -581,36 +581,36 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 value={form.categories}
                 onChange={(e) => setForm({ ...form, categories: e.target.value, category: e.target.value.split(",")[0]?.trim() || "Modular Cabins" })}
                 placeholder="Or custom category name..."
-                className="w-full px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:ring-2 focus:ring-[#996909]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Author Name</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Author Name</label>
               <input
                 type="text"
                 value={form.author}
                 onChange={(e) => setForm({ ...form, author: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Tags (comma-separated)</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Tags (comma-separated)</label>
               <input
                 type="text"
                 value={form.tags}
                 onChange={(e) => setForm({ ...form, tags: e.target.value })}
                 placeholder="Modular Cabins, Prefab, Price Guide"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               />
             </div>
           </div>
 
           {/* Media & Video */}
-          <div className="bg-white p-6 rounded-[18px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
-            <h3 className="text-sm font-serif font-bold text-[#12334a] border-b border-[#e7e9ee] pb-3 flex items-center gap-2">
-              <ImageIcon className="w-4 h-4 text-[#ed6900]" />
+          <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-5">
+            <h3 className="text-sm font-serif font-bold text-[#10263c] border-b border-[#dce5ed] pb-3 flex items-center gap-2">
+              <ImageIcon className="w-4 h-4 text-[#996909]" />
               <span>Media &amp; Video Tour</span>
             </h3>
 
@@ -624,8 +624,8 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
             />
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5 flex items-center gap-1.5">
-                <Video className="w-3.5 h-3.5 text-[#ed6900]" />
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5 flex items-center gap-1.5">
+                <Video className="w-3.5 h-3.5 text-[#996909]" />
                 <span>Embedded YouTube Video Tour URL</span>
               </label>
               <input
@@ -633,7 +633,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 value={form.embeddedVideoUrl}
                 onChange={(e) => setForm({ ...form, embeddedVideoUrl: e.target.value })}
                 placeholder="https://youtube.com/watch?v=..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               />
             </div>
           </div>

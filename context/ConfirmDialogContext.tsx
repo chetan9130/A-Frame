@@ -134,7 +134,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
     if (type === "success") {
       return "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white shadow-sm hover:shadow-md";
     }
-    return "bg-[#fcb907] hover:bg-[#e5a706] active:bg-[#d97706] text-[#101114] shadow-sm hover:shadow-md";
+    return "gold-finish shadow-sm hover:shadow-md";
   };
 
   return (
@@ -143,16 +143,15 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-in fade-in duration-150"
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[#0b223a]/65 backdrop-blur-sm animate-in fade-in duration-150"
           onClick={handleCancel}
           role="dialog"
           aria-modal="true"
           aria-labelledby="confirm-dialog-title"
         >
           <div
-            className="relative bg-white rounded-[22px] border border-[#e5e7eb] shadow-2xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+            className="relative bg-white rounded-[22px] border border-[#dce5ed] shadow-2xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
-            style={{ fontFamily: "var(--font-manrope), sans-serif" }}
           >
             {/* Header Accent Strip */}
             <div
@@ -161,7 +160,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
                   ? "bg-red-600"
                   : type === "success"
                   ? "bg-emerald-500"
-                  : "bg-[#fcb907]"
+                  : "bg-[#996909]"
               }`}
             />
 

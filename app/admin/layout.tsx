@@ -318,10 +318,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f8f9fa] flex items-center justify-center">
+      <div className="min-h-screen bg-[#f7f5ef] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-2 border-[#ed6900] border-t-transparent rounded-full animate-spin" />
-          <p className="text-zinc-600 font-mono text-xs tracking-wider uppercase font-bold">
+          <div className="w-10 h-10 border-2 border-[#996909] border-t-transparent rounded-full animate-spin" />
+          <p className="text-[#415a6b] font-mono text-xs tracking-wider uppercase font-bold">
             Verifying Clearance Credentials...
           </p>
         </div>
@@ -402,21 +402,21 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const isExpiringSoon = secondsRemaining <= 180 && secondsRemaining > 0;
 
   return (
-    <div className="fixed inset-0 w-screen h-screen bg-[#f8f9fa] flex flex-col text-[#12334a] font-sans selection:bg-[#ed6900] selection:text-white overflow-hidden z-10 antialiased">
-      {/* Imminent Expiration Warning Banner (Black & Red) */}
+    <div className="fixed inset-0 w-screen h-screen bg-[#f7f5ef] flex flex-col text-[#10263c] font-sans selection:bg-[#996909] selection:text-white overflow-hidden z-10 antialiased">
+      {/* Imminent Expiration Warning Banner (Amish Built Cabins Gold & Navy) */}
       {isExpiringSoon && (
-        <div className="bg-[#ed6900] text-white px-4 py-2 text-xs font-black flex items-center justify-between shadow-md shrink-0 z-50 animate-pulse">
+        <div className="bg-[#996909] text-white px-4 py-2 text-xs font-black flex items-center justify-between shadow-md shrink-0 z-50 animate-pulse">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-white" />
+            <AlertTriangle className="w-4 h-4 text-[#ffd56d]" />
             <span>
               Session Expiring in {minutes}m {seconds < 10 ? `0${seconds}` : seconds}s due to inactivity. You will be automatically logged out.
             </span>
           </div>
           <button
             onClick={extendSession}
-            className="px-3 py-1 bg-[#063b61] text-white hover:bg-[#052f4e] rounded-lg text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
+            className="px-3 py-1 bg-[#102d49] text-white hover:bg-[#0b223a] rounded-lg text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
           >
-            <RotateCw className="w-3.5 h-3.5 text-white" />
+            <RotateCw className="w-3.5 h-3.5 text-[#ffd56d]" />
             <span>Keep Working (Extend)</span>
           </button>
         </div>
@@ -426,21 +426,21 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {/* Mobile Sidebar Backdrop */}
         {sidebarOpen && (
           <div
-            className="fixed inset-0 z-40 bg-black/70 lg:hidden backdrop-blur-xs transition-opacity duration-300"
+            className="fixed inset-0 z-40 bg-[#0b223a]/70 lg:hidden backdrop-blur-xs transition-opacity duration-300"
             onClick={() => setSidebarOpen(false)}
           />
         )}
 
-        {/* Sidebar Navigation (Unified Navy #063b61) */}
+        {/* Sidebar Navigation (Storefront Deep Navy #102d49 / #0b223a + Gold #f4c653) */}
         <aside
-          className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#063b61] text-white flex flex-col transition-transform duration-300 ease-in-out border-r border-white/10 lg:static lg:h-full lg:shrink-0 ${
+          className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#102d49] text-white flex flex-col transition-transform duration-300 ease-in-out border-r border-[#a17b39]/25 lg:static lg:h-full lg:shrink-0 ${
             sidebarOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full lg:translate-x-0"
           }`}
         >
           {/* Brand Header */}
-          <div className="h-20 flex items-center justify-between px-6 border-b border-white/10 bg-[#063b61] shrink-0">
+          <div className="h-20 flex items-center justify-between px-6 border-b border-[#a17b39]/25 bg-[#0b223a] shrink-0">
             <Link href="/admin" className="flex items-center gap-3 group">
-              <div className="bg-white px-3 py-1.5 rounded-xl border border-white/20 shadow-xs group-hover:scale-102 transition-transform">
+              <div className="bg-white px-3 py-1.5 rounded-xl border border-[#f0c25d]/40 shadow-xs group-hover:scale-102 transition-transform">
                 <Image
                   src="/images/affordable/amish-built-cabins.webp"
                   alt="Amish Built Cabins Admin"
@@ -454,7 +454,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </Link>
             <button
               onClick={() => setSidebarOpen(false)}
-              className="lg:hidden p-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+              className="lg:hidden p-2 rounded-xl text-white/60 hover:text-white hover:bg-white/10 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -464,7 +464,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="flex-1 overflow-y-auto py-6 px-4 space-y-7 scrollbar-thin scrollbar-thumb-white/10">
             {navSections.map((group) => (
               <div key={group.group} className="space-y-1.5">
-                <div className="px-3 text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#ed6900]">
+                <div className="px-3 text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#f4c653]">
                   {group.group}
                 </div>
                 <div className="space-y-1">
@@ -482,18 +482,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                         onClick={() => setSidebarOpen(false)}
                         className={`group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                           isActive
-                            ? "bg-[#ed6900] text-white shadow-lg shadow-[#ed6900]/25 font-extrabold"
-                            : "text-gray-300 hover:text-white hover:bg-white/6"
+                            ? "gold-finish font-extrabold shadow-md"
+                            : "text-white/80 hover:text-white hover:bg-white/8"
                         }`}
                       >
                         <Icon
                           className={`w-4 h-4 transition-transform group-hover:scale-110 ${
-                            isActive ? "text-white" : "text-gray-400 group-hover:text-[#ed6900]"
+                            isActive ? "text-[#10263c]" : "text-white/55 group-hover:text-[#f4c653]"
                           }`}
                         />
                         <span className="flex-1 truncate">{item.label}</span>
                         {isActive && (
-                          <ChevronRight className="w-3.5 h-3.5 text-white opacity-90 shrink-0" />
+                          <ChevronRight className="w-3.5 h-3.5 text-[#10263c] opacity-90 shrink-0" />
                         )}
                       </Link>
                     );
@@ -504,17 +504,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
 
           {/* Footer Admin User Card */}
-          <div className="p-4 border-t border-white/10 bg-[#063b61] shrink-0">
+          <div className="p-4 border-t border-[#a17b39]/25 bg-[#0b223a] shrink-0">
             <div className="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-white/10">
               <div className="flex items-center gap-3 min-w-0 pr-2">
-                <div className="w-8 h-8 rounded-xl bg-[#ed6900] text-white flex items-center justify-center font-black text-xs shrink-0 shadow-xs font-mono">
+                <div className="w-8 h-8 rounded-xl gold-finish flex items-center justify-center font-black text-xs shrink-0 shadow-xs font-mono">
                   {user?.name ? user.name.charAt(0).toUpperCase() : "A"}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-bold text-white truncate font-sans">
                     {user?.name || "Administrator"}
                   </div>
-                  <div className="text-[10px] text-gray-400 truncate flex items-center gap-1.5 mt-0.5">
+                  <div className="text-[10px] text-white/60 truncate flex items-center gap-1.5 mt-0.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse shrink-0" />
                     <span className="uppercase tracking-wider font-semibold text-emerald-300/90 font-mono">
                       {!user?.role || user.role === "BOMBSHELTERS_ADMIN" ? "SUPER_ADMIN" : user.role}
@@ -525,7 +525,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <button
                 onClick={() => performLogout("manual")}
                 title="Sign Out of Admin"
-                className="p-2 rounded-xl text-gray-400 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer shrink-0"
+                className="p-2 rounded-xl text-white/60 hover:text-red-300 hover:bg-red-500/15 transition-colors cursor-pointer shrink-0"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -533,35 +533,35 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         </aside>
 
-        {/* Main Content Viewport (White & Clean) */}
-        <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-[#f8f9fa]">
-          {/* Top Fixed App Header (White) */}
-          <header className="h-20 bg-white border-b border-[#e7e9ee] shrink-0 flex items-center justify-between px-4 sm:px-6 lg:px-8 shadow-[0_2px_16px_rgba(16,24,40,0.03)] z-20">
+        {/* Main Content Viewport (Storefront Warm Cream #f7f5ef & White Cards) */}
+        <div className="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-[#f7f5ef]">
+          {/* Top Fixed App Header (White with Soft Navy Border) */}
+          <header className="h-20 bg-white border-b border-[#dce5ed] shrink-0 flex items-center justify-between px-4 sm:px-6 lg:px-8 shadow-[0_2px_16px_rgba(16,38,60,0.04)] z-20">
             <div className="flex items-center gap-4 min-w-0">
               {/* Mobile Hamburger */}
               <button
                 onClick={() => setSidebarOpen(true)}
-                className="lg:hidden p-2 rounded-xl text-[#12334a] hover:bg-[#f6f7f9] border border-[#e7e9ee] transition-colors"
+                className="lg:hidden p-2 rounded-xl text-[#10263c] hover:bg-[#f7f5ef] border border-[#dce5ed] transition-colors"
                 aria-label="Open sidebar menu"
               >
                 <Menu className="w-5 h-5" />
               </button>
 
               {/* Dynamic Breadcrumbs */}
-              <nav className="flex items-center gap-1.5 text-xs font-medium text-[#6b7280] truncate">
+              <nav className="flex items-center gap-1.5 text-xs font-medium text-[#415a6b] truncate">
                 {breadcrumbs.map((crumb, idx) => {
                   const isLast = idx === breadcrumbs.length - 1;
                   return (
                     <div key={crumb.href} className="flex items-center gap-1.5 truncate">
-                      {idx > 0 && <span className="text-gray-300">/</span>}
+                      {idx > 0 && <span className="text-[#cbd8e4]">/</span>}
                       {isLast ? (
-                        <span className="font-bold text-[#12334a] truncate font-sans">
+                        <span className="font-bold text-[#10263c] truncate font-sans">
                           {crumb.label}
                         </span>
                       ) : (
                         <Link
                           href={crumb.href}
-                          className="hover:text-[#ed6900] transition-colors truncate"
+                          className="hover:text-[#996909] transition-colors truncate"
                         >
                           {crumb.label}
                         </Link>
@@ -580,29 +580,29 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 title="Click to refresh and extend active session"
                 className={`hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-[11px] font-mono font-bold transition-all cursor-pointer ${
                   secondsRemaining < 300
-                    ? "bg-red-50 text-[#ed6900] border-red-200 animate-pulse"
-                    : "bg-red-50/70 hover:bg-red-100 text-[#ed6900] border-red-200/80"
+                    ? "bg-red-50 text-red-700 border-red-200 animate-pulse"
+                    : "bg-[#fdf8ec] hover:bg-[#f9efcf] text-[#795005] border-[#e7d4a5]"
                 }`}
               >
                 <Clock
                   className={`w-3.5 h-3.5 ${
-                    secondsRemaining < 300 ? "text-[#ed6900]" : "text-[#ed6900]"
+                    secondsRemaining < 300 ? "text-red-600" : "text-[#996909]"
                   }`}
                 />
                 <span>
                   {minutes}m {seconds < 10 ? `0${seconds}` : seconds}s Session
                 </span>
-                <RotateCw className="w-3 h-3 text-[#ed6900]/70 hover:rotate-180 transition-transform" />
+                <RotateCw className="w-3 h-3 text-[#996909]/80 hover:rotate-180 transition-transform" />
               </button>
 
               {/* View Live Store */}
               <Link
                 href="/"
                 target="_blank"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#063b61] hover:bg-[#052f4e] text-white text-xs font-bold transition-all shadow-sm hover:shadow-md"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#102d49] hover:bg-[#0b223a] text-white text-xs font-bold transition-all shadow-sm hover:shadow-md"
               >
                 <span>View Live Website</span>
-                <ExternalLink className="w-3.5 h-3.5 text-[#ed6900]" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#f4c653]" />
               </Link>
             </div>
           </header>

@@ -223,9 +223,9 @@ export default function AdminSettingsPage() {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center py-28 text-[#6b7280] space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#ed6900]" />
-        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#12334a]">
+      <div className="flex flex-col items-center justify-center py-28 text-[#415a6b] space-y-3">
+        <Loader2 className="w-8 h-8 animate-spin text-[#996909]" />
+        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#10263c]">
           Loading Global Configuration...
         </span>
       </div>
@@ -235,16 +235,16 @@ export default function AdminSettingsPage() {
   return (
     <form onSubmit={handleSave} className="space-y-8 animate-in fade-in duration-300 pb-16">
       {/* Top Sticky/Fixed Header Action Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e9ee] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce5ed] pb-5">
         <div>
           <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-[#b91c1c] text-[11px] font-black uppercase tracking-wider mb-2">
             <Globe className="w-3.5 h-3.5" />
             <span>Site-Wide Global Settings</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#12334a] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10263c] font-serif">
             Website Configuration & Brand Profile
           </h1>
-          <p className="text-xs sm:text-sm text-[#6b7280] mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-[#415a6b] mt-1 font-medium">
             Configure site-wide branding, direct customer channels, top announcement ribbon, social media accounts, and global SEO.
           </p>
         </div>
@@ -254,7 +254,7 @@ export default function AdminSettingsPage() {
             type="button"
             onClick={fetchSettings}
             disabled={isSaving}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-white hover:bg-[#f8f9fa] text-[#12334a] text-xs font-bold transition-all shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#cbd8e4] bg-white hover:bg-[#f7f5ef] text-[#10263c] text-xs font-bold transition-all shadow-2xs cursor-pointer"
             title="Reload settings from database"
           >
             <RefreshCw className="w-3.5 h-3.5 text-gray-500" />
@@ -265,7 +265,7 @@ export default function AdminSettingsPage() {
             id="save-settings-btn"
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#ed6900] hover:bg-[#b91c1c] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
           >
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>{isSaving ? "Saving..." : "Save Settings"}</span>
@@ -274,11 +274,11 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Settings Sub-routes navigation */}
-      <div className="flex items-center gap-2 border-b border-[#e7e9ee] pb-3 text-xs font-bold font-mono">
-        <a href="/admin/settings" className="px-3 py-1.5 rounded-lg bg-[#12334a] text-white">All Settings</a>
-        <a href="/admin/settings/header" className="px-3 py-1.5 rounded-lg text-[#6b7280] hover:text-[#12334a]">Header</a>
-        <a href="/admin/settings/navigation" className="px-3 py-1.5 rounded-lg text-[#6b7280] hover:text-[#12334a]">Navigation</a>
-        <a href="/admin/settings/footer" className="px-3 py-1.5 rounded-lg text-[#6b7280] hover:text-[#12334a]">Footer</a>
+      <div className="flex items-center gap-2 border-b border-[#dce5ed] pb-3 text-xs font-bold font-mono">
+        <a href="/admin/settings" className="px-3 py-1.5 rounded-lg bg-[#10263c] text-white">All Settings</a>
+        <a href="/admin/settings/header" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#10263c]">Header</a>
+        <a href="/admin/settings/navigation" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#10263c]">Navigation</a>
+        <a href="/admin/settings/footer" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#10263c]">Footer</a>
       </div>
 
       {message && (
@@ -300,20 +300,20 @@ export default function AdminSettingsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         {/* 1. Branding Section */}
-        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
-          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#12334a] border-b border-[#e7e9ee] pb-3 font-mono">
-            <Building className="w-4 h-4 text-[#ed6900]" />
+        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-5">
+          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3 font-mono">
+            <Building className="w-4 h-4 text-[#996909]" />
             <span>Company Branding</span>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#12334a] mb-1.5">Company Name</label>
+            <label className="block text-xs font-bold text-[#10263c] mb-1.5">Company Name</label>
             <input
               type="text"
               value={settings.companyName || ""}
               onChange={(e) => setSettings({ ...settings, companyName: e.target.value })}
               placeholder="e.g. Amish Built Cabins"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
             />
           </div>
 
@@ -340,99 +340,99 @@ export default function AdminSettingsPage() {
         </div>
 
         {/* 2. Direct Contact Channels */}
-        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
-          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#12334a] border-b border-[#e7e9ee] pb-3 font-mono">
-            <Phone className="w-4 h-4 text-[#ed6900]" />
+        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-5">
+          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3 font-mono">
+            <Phone className="w-4 h-4 text-[#996909]" />
             <span>Direct Contact Information</span>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#12334a] mb-1.5">Direct Phone Number</label>
+            <label className="block text-xs font-bold text-[#10263c] mb-1.5">Direct Phone Number</label>
             <input
               type="text"
               value={settings.phone || ""}
               onChange={(e) => setSettings({ ...settings, phone: e.target.value })}
               placeholder="e.g. +1 (812) 595-4033"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
             />
-            <p className="text-[11px] text-[#6b7280] mt-1">Displayed prominently in navbar header, footer, and quote pages.</p>
+            <p className="text-[11px] text-[#415a6b] mt-1">Displayed prominently in navbar header, footer, and quote pages.</p>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#12334a] mb-1.5">Public Support Email Address</label>
+            <label className="block text-xs font-bold text-[#10263c] mb-1.5">Public Support Email Address</label>
             <input
               type="email"
               value={settings.email || ""}
               onChange={(e) => setSettings({ ...settings, email: e.target.value })}
               placeholder="info@amishbuiltcabins.com"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#12334a] mb-1.5">Physical Address / Headquarters</label>
+            <label className="block text-xs font-bold text-[#10263c] mb-1.5">Physical Address / Headquarters</label>
             <input
               type="text"
               value={settings.address || ""}
               onChange={(e) => setSettings({ ...settings, address: e.target.value })}
               placeholder="e.g. Factory Headquarters, IN & Nationwide Delivery"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
             />
           </div>
         </div>
 
         {/* 3. Top Announcement Banner */}
-        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
-          <div className="flex items-center justify-between border-b border-[#e7e9ee] pb-3">
-            <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#12334a] font-mono">
-              <Megaphone className="w-4 h-4 text-[#ed6900]" />
+        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-5">
+          <div className="flex items-center justify-between border-b border-[#dce5ed] pb-3">
+            <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#10263c] font-mono">
+              <Megaphone className="w-4 h-4 text-[#996909]" />
               <span>Announcement Top Bar</span>
             </div>
-            <label className="flex items-center gap-2 text-xs font-bold text-[#12334a] cursor-pointer">
+            <label className="flex items-center gap-2 text-xs font-bold text-[#10263c] cursor-pointer">
               <input
                 type="checkbox"
                 checked={!!settings.announcementEnabled}
                 onChange={(e) => setSettings({ ...settings, announcementEnabled: e.target.checked })}
-                className="w-4 h-4 text-[#ed6900] rounded-sm focus:ring-[#ed6900]"
+                className="w-4 h-4 text-[#996909] rounded-sm focus:ring-[#996909]"
               />
               <span>Banner Active</span>
             </label>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#12334a] mb-1.5">Banner Message Text</label>
+            <label className="block text-xs font-bold text-[#10263c] mb-1.5">Banner Message Text</label>
             <textarea
               rows={3}
               value={settings.announcementText || ""}
               onChange={(e) => setSettings({ ...settings, announcementText: e.target.value })}
               placeholder="Enter the message shown in the announcement ribbon"
-              className="w-full min-h-20 px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs leading-relaxed text-[#12334a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] resize-y"
+              className="w-full min-h-20 px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs leading-relaxed text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] resize-y"
             />
-            <p className="mt-1.5 text-[11px] text-[#6b7280]">The full message is saved here; the public ribbon may shorten it on narrow screens to keep the phone and links together.</p>
+            <p className="mt-1.5 text-[11px] text-[#415a6b]">The full message is saved here; the public ribbon may shorten it on narrow screens to keep the phone and links together.</p>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#12334a] mb-1.5">Banner Target URL / Destination</label>
+            <label className="block text-xs font-bold text-[#10263c] mb-1.5">Banner Target URL / Destination</label>
             <input
               type="text"
               value={settings.announcementLink || ""}
               onChange={(e) => setSettings({ ...settings, announcementLink: e.target.value })}
               placeholder="/models"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
             />
           </div>
         </div>
 
         {/* 4. Social Media Channels */}
-        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
-          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#12334a] border-b border-[#e7e9ee] pb-3 font-mono">
-            <LinkIcon className="w-4 h-4 text-[#ed6900]" />
+        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-5">
+          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3 font-mono">
+            <LinkIcon className="w-4 h-4 text-[#996909]" />
             <span>Social Media Channels</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Facebook URL</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Facebook URL</label>
               <input
                 type="text"
                 value={settings.socialLinks?.facebook || ""}
@@ -443,12 +443,12 @@ export default function AdminSettingsPage() {
                   })
                 }
                 placeholder="https://facebook.com/modularhome"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Instagram URL</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Instagram URL</label>
               <input
                 type="text"
                 value={settings.socialLinks?.instagram || ""}
@@ -459,12 +459,12 @@ export default function AdminSettingsPage() {
                   })
                 }
                 placeholder="https://instagram.com/modularhome"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">YouTube Channel URL</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">YouTube Channel URL</label>
               <input
                 type="text"
                 value={settings.socialLinks?.youtube || ""}
@@ -475,12 +475,12 @@ export default function AdminSettingsPage() {
                   })
                 }
                 placeholder="https://youtube.com/@modularhome"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">TikTok Profile URL</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">TikTok Profile URL</label>
               <input
                 type="text"
                 value={settings.socialLinks?.tiktok || ""}
@@ -491,12 +491,12 @@ export default function AdminSettingsPage() {
                   })
                 }
                 placeholder="https://tiktok.com/@modularhome"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">X / Twitter URL</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">X / Twitter URL</label>
               <input
                 type="text"
                 value={settings.socialLinks?.twitter || ""}
@@ -507,12 +507,12 @@ export default function AdminSettingsPage() {
                   })
                 }
                 placeholder="https://x.com/modularhome"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">LinkedIn URL</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">LinkedIn URL</label>
               <input
                 type="text"
                 value={settings.socialLinks?.linkedin || ""}
@@ -523,73 +523,73 @@ export default function AdminSettingsPage() {
                   })
                 }
                 placeholder="https://linkedin.com/company/modularhome"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
               />
             </div>
           </div>
         </div>
 
         {/* 5. Footer Narrative / Bio */}
-        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5 lg:col-span-2">
-          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#12334a] border-b border-[#e7e9ee] pb-3 font-mono">
-            <FileText className="w-4 h-4 text-[#ed6900]" />
+        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-5 lg:col-span-2">
+          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3 font-mono">
+            <FileText className="w-4 h-4 text-[#996909]" />
             <span>Footer Brand Description</span>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#12334a] mb-1.5">Footer Brand Summary</label>
+            <label className="block text-xs font-bold text-[#10263c] mb-1.5">Footer Brand Summary</label>
             <textarea
               rows={3}
               value={settings.footerText || ""}
               onChange={(e) => setSettings({ ...settings, footerText: e.target.value })}
               placeholder="Amish Built Cabins leads the American prefabricated housing movement..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium leading-relaxed"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium leading-relaxed"
             />
-            <p className="text-[11px] text-[#6b7280] mt-1">Appears underneath the brand logo in the website footer.</p>
+            <p className="text-[11px] text-[#415a6b] mt-1">Appears underneath the brand logo in the website footer.</p>
           </div>
         </div>
 
         {/* 6. Primary Call To Action Button */}
-        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5 lg:col-span-2">
-          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#12334a] border-b border-[#e7e9ee] pb-3 font-mono">
+        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-5 lg:col-span-2">
+          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3 font-mono">
             <span>Primary Global CTA Configuration</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">Navbar & Global CTA Label</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Navbar & Global CTA Label</label>
               <input
                 type="text"
                 value={settings.ctaLabel || ""}
                 onChange={(e) => setSettings({ ...settings, ctaLabel: e.target.value })}
                 placeholder="Get Your Free Quote"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">CTA Target Destination URL</label>
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">CTA Target Destination URL</label>
               <input
                 type="text"
                 value={settings.ctaLink || ""}
                 onChange={(e) => setSettings({ ...settings, ctaLink: e.target.value })}
                 placeholder="/quote"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
               />
             </div>
           </div>
         </div>
 
         {/* 7. Default SEO Metadata */}
-        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5 lg:col-span-2">
-          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#12334a] border-b border-[#e7e9ee] pb-3 font-mono">
-            <Search className="w-4 h-4 text-[#ed6900]" />
+        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-5 lg:col-span-2">
+          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3 font-mono">
+            <Search className="w-4 h-4 text-[#996909]" />
             <span>Default Global SEO Metadata</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">
                 Default Meta Title ({settings.defaultSeoTitle?.length || 0}/60 chars)
               </label>
               <input
@@ -597,12 +597,12 @@ export default function AdminSettingsPage() {
                 value={settings.defaultSeoTitle || ""}
                 onChange={(e) => setSettings({ ...settings, defaultSeoTitle: e.target.value })}
                 placeholder="Amish Built Cabins | Modern Homes. A Smarter Way to Build."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#12334a] mb-1.5">
+              <label className="block text-xs font-bold text-[#10263c] mb-1.5">
                 Default Meta Description ({settings.defaultMetaDescription?.length || 0}/160 chars)
               </label>
               <textarea
@@ -610,17 +610,17 @@ export default function AdminSettingsPage() {
                 value={settings.defaultMetaDescription || ""}
                 onChange={(e) => setSettings({ ...settings, defaultMetaDescription: e.target.value })}
                 placeholder="Explore modular homes, prefab homes, cabins, ADUs, barndominiums, floor plans and custom home options."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#12334a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
               />
             </div>
           </div>
         </div>
 
         {/* 8. Resend Email Delivery & Gateway Status */}
-        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5 lg:col-span-2">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e7e9ee] pb-4">
-            <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#12334a] font-mono">
-              <MailCheck className="w-4 h-4 text-[#ed6900]" />
+        <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-5 lg:col-span-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#dce5ed] pb-4">
+            <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#10263c] font-mono">
+              <MailCheck className="w-4 h-4 text-[#996909]" />
               <span>Resend API Email Delivery & Diagnostics</span>
             </div>
             <div className="flex items-center gap-2">
@@ -631,7 +631,7 @@ export default function AdminSettingsPage() {
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[#b91c1c] text-[11px] font-bold">
-                  <AlertCircle className="w-3.5 h-3.5 text-[#ed6900]" />
+                  <AlertCircle className="w-3.5 h-3.5 text-[#996909]" />
                   <span>Simulated Mode (No API Key)</span>
                 </span>
               )}
@@ -639,29 +639,29 @@ export default function AdminSettingsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl bg-[#f8f9fa] border border-[#e7e9ee]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#6b7280] block mb-1">
+            <div className="p-4 rounded-xl bg-[#f7f5ef] border border-[#dce5ed]">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#415a6b] block mb-1">
                 Active Sender Address
               </span>
-              <span className="text-xs font-mono font-bold text-[#12334a] break-all">
+              <span className="text-xs font-mono font-bold text-[#10263c] break-all">
                 {emailInfo?.fromEmail || "Amish Built Cabins <onboarding@resend.dev>"}
               </span>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#f8f9fa] border border-[#e7e9ee]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#6b7280] block mb-1">
+            <div className="p-4 rounded-xl bg-[#f7f5ef] border border-[#dce5ed]">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#415a6b] block mb-1">
                 Resend API Key Status
               </span>
-              <span className="text-xs font-mono font-bold text-[#12334a]">
+              <span className="text-xs font-mono font-bold text-[#10263c]">
                 {emailInfo?.apiKeyMasked || "Not Set"}
               </span>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#f8f9fa] border border-[#e7e9ee]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#6b7280] block mb-1">
+            <div className="p-4 rounded-xl bg-[#f7f5ef] border border-[#dce5ed]">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#415a6b] block mb-1">
                 Delivery Stats
               </span>
-              <div className="flex items-center gap-3 text-xs font-semibold text-[#12334a]">
+              <div className="flex items-center gap-3 text-xs font-semibold text-[#10263c]">
                 <span className="text-emerald-700">✓ {emailInfo?.stats?.sent || 0} Sent</span>
                 <span className="text-gray-500">⚡ {emailInfo?.stats?.simulated || 0} Dev</span>
                 {Boolean(emailInfo?.stats?.failed) && (
@@ -674,11 +674,11 @@ export default function AdminSettingsPage() {
           {/* Interactive Test Email Tool */}
           <div className="pt-2">
             <div className="p-5 rounded-2xl bg-[#fafafa] border border-[#e2e8f0]">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#12334a] mb-2 font-mono">
-                <Send className="w-3.5 h-3.5 text-[#ed6900]" />
+              <div className="flex items-center gap-2 text-xs font-bold text-[#10263c] mb-2 font-mono">
+                <Send className="w-3.5 h-3.5 text-[#996909]" />
                 <span>Test Live Email Dispatch via Resend</span>
               </div>
-              <p className="text-xs text-[#6b7280] mb-4">
+              <p className="text-xs text-[#415a6b] mb-4">
                 Send a real branded test email to verify DNS, SPF, DKIM, and mailbox deliverability.
               </p>
 
@@ -688,22 +688,22 @@ export default function AdminSettingsPage() {
                   value={testEmailRecipient}
                   onChange={(e) => setTestEmailRecipient(e.target.value)}
                   placeholder="Enter recipient email (e.g. your email address)..."
-                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-white text-xs text-[#12334a] focus:outline-none focus:ring-2 focus:ring-[#ed6900] font-medium"
+                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-white text-xs text-[#10263c] focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
                 />
                 <button
                   type="button"
                   onClick={handleSendTestEmail}
                   disabled={isSendingTest || !testEmailRecipient}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#12334a] hover:bg-black text-white text-xs font-bold transition-all disabled:opacity-50 cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#10263c] hover:bg-black text-white text-xs font-bold transition-all disabled:opacity-50 cursor-pointer shrink-0"
                 >
                   {isSendingTest ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#ed6900]" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#996909]" />
                       <span>Sending Test...</span>
                     </>
                   ) : (
                     <>
-                      <Send className="w-3.5 h-3.5 text-[#ed6900]" />
+                      <Send className="w-3.5 h-3.5 text-[#996909]" />
                       <span>Send Test Email</span>
                     </>
                   )}

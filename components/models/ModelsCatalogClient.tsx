@@ -16,6 +16,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Share2,
+  Phone,
 } from "lucide-react";
 import { ExtendedProductModel } from "@/lib/productStore";
 import { SubPageHeader } from "@/components/ui/SubPageHeader";
@@ -350,25 +351,33 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
                           </span>
                         ) : (
                           <span className="font-display font-bold text-sm text-[#996909] uppercase tracking-wide">
-                            Call for Quote
+                            Call 812-595-4033
                           </span>
                         )}
                       </div>
 
                       {/* Action Buttons */}
-                      <div className="mt-5 pt-3.5 border-t border-gray-100 grid grid-cols-2 gap-2.5">
+                      <div className="mt-5 pt-3.5 border-t border-gray-100 flex items-center gap-2">
                         <Link
                           href={`/models/${model.id}`}
-                          className="h-10 px-3 rounded-md bg-white border border-[#cbdbe6] hover:bg-[#edf6fc] text-[#102d49] font-display font-semibold text-sm flex items-center justify-center transition-colors shadow-xs"
+                          className="flex-1 h-10 px-3 rounded-md bg-white border border-[#cbdbe6] hover:bg-[#edf6fc] text-[#102d49] font-display font-semibold text-sm flex items-center justify-center transition-colors shadow-xs"
                         >
                           View Details
                         </Link>
                         <Link
                           href={`/quote?model=${model.id}`}
-                          className="h-10 px-3 rounded-md gold-finish font-display font-semibold text-sm flex items-center justify-center transition-colors shadow-xs"
+                          className="flex-1 h-10 px-3 rounded-md gold-finish font-display font-semibold text-sm flex items-center justify-center transition-colors shadow-xs"
                         >
                           Get Quote
                         </Link>
+                        <a
+                          href="tel:+18125954033"
+                          className="h-10 w-10 shrink-0 rounded-md bg-[#102d49] hover:bg-[#0b223a] text-[#f4c653] flex items-center justify-center transition-colors shadow-xs"
+                          title="Call 812-595-4033"
+                          aria-label="Call 812-595-4033"
+                        >
+                          <Phone className="w-4 h-4" />
+                        </a>
                       </div>
                     </div>
                   </div>

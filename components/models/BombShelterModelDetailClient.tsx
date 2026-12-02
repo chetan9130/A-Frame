@@ -40,9 +40,14 @@ interface BombShelterModelDetailClientProps {
 export function BombShelterModelDetailClient({
   model,
   relatedModels = [],
-  phone = "+1 (812) 595-4033",
+  phone = "812-595-4033",
   currentCategory,
 }: BombShelterModelDetailClientProps) {
+  const phoneDigits = phone.replace(/\D/g, "").slice(-10);
+  const displayPhone =
+    phoneDigits.length === 10
+      ? `${phoneDigits.slice(0, 3)}-${phoneDigits.slice(3, 6)}-${phoneDigits.slice(6)}`
+      : phone || "812-595-4033";
   // Gallery setup
   const rawPrimary = model.primaryImageUrl || model.imageUrl || "/images/hillside-bunker.png";
   const rawGallery = Array.isArray(model.gallery) && model.gallery.length > 0 ? model.gallery : [rawPrimary];
@@ -487,11 +492,11 @@ export function BombShelterModelDetailClient({
                 {/* Secondary Actions */}
                 <div className="grid grid-cols-2 gap-2.5 pt-1">
                   <a
-                    href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-gray-300 hover:border-gray-800 bg-white text-xs font-bold text-[#10263c] transition-colors"
+                    href={`tel:${phoneDigits ? `+1${phoneDigits}` : phone.replace(/[^0-9+]/g, "")}`}
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-gray-300 hover:border-gray-800 bg-white text-xs font-bold text-[#10263c] transition-colors whitespace-nowrap"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#996909]" />
-                    <span>Call Our Team</span>
+                    <Phone className="w-3.5 h-3.5 text-[#996909] shrink-0" />
+                    <span>Call {displayPhone}</span>
                   </a>
 
                   <Link
@@ -862,11 +867,11 @@ export function BombShelterModelDetailClient({
                   </button>
 
                   <a
-                    href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
+                    href={`tel:${phoneDigits ? `+1${phoneDigits}` : phone.replace(/[^0-9+]/g, "")}`}
                     className="w-full py-2.5 px-4 rounded-lg border border-gray-300 hover:border-gray-800 bg-white text-[#10263c] font-display font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all"
                   >
                     <Phone className="w-3.5 h-3.5 text-[#996909]" />
-                    <span>Call {phone}</span>
+                    <span>Call {displayPhone}</span>
                   </a>
 
                   <ShareButton
