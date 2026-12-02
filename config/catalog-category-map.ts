@@ -131,17 +131,17 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
 
   "house-kits": {
     id: "house-kits",
-    label: "House Kits",
+    label: "Budget House Kits",
     href: "/house-kits",
     productType: "House Kits",
     badge: "Find the space that fits your life",
     headingTitle: "Build Your Own",
-    headingHighlight: "House Kit",
+    headingHighlight: "Budget House Kit",
     description:
-      "Explore house kits with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
-    metaTitle: "House Kits | Amish Built Cabins",
+      "Explore budget-friendly house kits with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
+    metaTitle: "Budget House Kits | Amish Built Cabins",
     metaDescription:
-      "Explore house kits with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
+      "Explore budget-friendly house kits with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
     keyPoints: [
       { title: "Explore Your Options", desc: "Browse available models, layouts, and living areas." },
       { title: "Compare Designs", desc: "Find a space that fits your needs and lifestyle." },
@@ -149,6 +149,52 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
       { title: "Get Personal Guidance", desc: "Discuss customization, site preparation, and delivery." },
     ],
     displayOrder: 4,
+    featuredInNav: true,
+  },
+
+  "sip-homes": {
+    id: "sip-homes",
+    label: "SIP Homes",
+    href: "/sip-homes",
+    productType: "SIP Homes",
+    badge: "HIGH-R ENERGY EFFICIENCY",
+    headingTitle: "High-R Structural",
+    headingHighlight: "SIP Homes",
+    description:
+      "Explore Structural Insulated Panel (SIP) homes engineered for superior thermal performance, airtight comfort, fast assembly, and lower utility costs year-round.",
+    metaTitle: "SIP Homes (High-R) | Amish Built Cabins",
+    metaDescription:
+      "Explore High-R Structural Insulated Panel (SIP) homes with exceptional insulation, energy efficiency, and factory-precision construction.",
+    keyPoints: [
+      { title: "Superior High-R Insulation", desc: "Continuous foam-core SIP panels reduce thermal bridging and cut heating and cooling bills." },
+      { title: "Faster Dry-In & Build Time", desc: "Precision factory-cut wall and roof panels assemble rapidly on your foundation." },
+      { title: "Four-Season Comfort", desc: "Airtight building envelopes built for extreme winter snow loads and summer heat." },
+      { title: "Nationwide Delivery", desc: "Shipped directly to your property with full support from our Amish Built Cabins specialists." },
+    ],
+    displayOrder: 4.5,
+    featuredInNav: true,
+  },
+
+  "steel-house-kits": {
+    id: "steel-house-kits",
+    label: "Steel House Kits",
+    href: "/steel-house-kits",
+    productType: "Steel House Kits",
+    badge: "INSTALLED NATIONWIDE",
+    headingTitle: "Engineered",
+    headingHighlight: "Steel House Kits",
+    description:
+      "Explore cold-formed steel house kits with optional turnkey installation. Built for unmatched structural strength, fire resistance, and long-term durability.",
+    metaTitle: "Steel House Kits (Installed) | Amish Built Cabins",
+    metaDescription:
+      "Explore precision-engineered steel house kits with nationwide delivery and installation options from Amish Built Cabins.",
+    keyPoints: [
+      { title: "Turnkey Installation Available", desc: "Coordinate factory-direct steel kit delivery with experienced installation crews." },
+      { title: "Heavy-Gauge Steel Strength", desc: "Resistant to rot, termites, warping, and severe wind or snow loads." },
+      { title: "Flexible Floor Plans", desc: "Open-span steel framing allows customizable interior walls and vaulted ceilings." },
+      { title: "Transparent Pricing", desc: "Compare models and request an itemized kit-only or installed project quote." },
+    ],
+    displayOrder: 4.8,
     featuredInNav: true,
   },
 

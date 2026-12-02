@@ -372,7 +372,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
                     aria-haspopup="true"
                     aria-expanded={activeDropdown === item.label}
                     onClick={() => setActiveDropdown(activeDropdown === item.label ? null : item.label)}
-                    className={`relative flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2 2xl:px-2.5 text-[10px] xl:text-[11px] 2xl:text-[11.5px] 3xl:text-[12px] font-display font-bold tracking-[0.03em] xl:tracking-[0.05em] uppercase whitespace-nowrap transition-colors hover:text-white after:absolute after:inset-x-1 xl:after:inset-x-1.5 after:bottom-0 after:h-[2px] after:bg-[#996909] after:origin-left after:transition-transform after:duration-200 group-hover:after:scale-x-100 ${
+                    className={`relative flex items-center gap-0.5 xl:gap-1 px-1 xl:px-1.5 2xl:px-2 text-[9.5px] xl:text-[10.5px] 2xl:text-[11px] 3xl:text-[11.5px] font-display font-bold tracking-[0.02em] xl:tracking-[0.04em] uppercase whitespace-nowrap transition-colors hover:text-white after:absolute after:inset-x-1 xl:after:inset-x-1.5 after:bottom-0 after:h-[2px] after:bg-[#996909] after:origin-left after:transition-transform after:duration-200 group-hover:after:scale-x-100 ${
                     item.href && item.href !== "/" && item.href !== "#" && pathname?.startsWith(item.href)
                       ? "text-white after:scale-x-100"
                       : "text-white/85 after:scale-x-0"
@@ -381,8 +381,8 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
                   <span>
                     {item.label === "ADUs & Granny Pods" ? (
                       <>
-                        <span className="hidden xl:inline">ADUs &amp; Granny Pods</span>
-                        <span className="xl:hidden">ADUs</span>
+                        <span className="hidden 2xl:inline">ADUs &amp; Granny Pods</span>
+                        <span className="2xl:hidden">ADUs</span>
                       </>
                     ) : (
                       item.label
@@ -395,7 +395,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
                 ) : (
                 <Link
                   href={item.href || "/"}
-                  className={`relative flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2 2xl:px-2.5 text-[10px] xl:text-[11px] 2xl:text-[11.5px] 3xl:text-[12px] font-display font-bold tracking-[0.03em] xl:tracking-[0.05em] uppercase whitespace-nowrap transition-colors hover:text-white after:absolute after:inset-x-1 xl:after:inset-x-1.5 after:bottom-0 after:h-[2px] after:bg-[#996909] after:origin-left after:transition-transform after:duration-200 group-hover:after:scale-x-100 ${
+                  className={`relative flex items-center gap-1 px-1 xl:px-1.5 2xl:px-2 text-[9.5px] xl:text-[10.5px] 2xl:text-[11px] 3xl:text-[11.5px] font-display font-bold tracking-[0.02em] xl:tracking-[0.04em] uppercase whitespace-nowrap transition-colors hover:text-white after:absolute after:inset-x-1 xl:after:inset-x-1.5 after:bottom-0 after:h-[2px] after:bg-[#996909] after:origin-left after:transition-transform after:duration-200 group-hover:after:scale-x-100 ${
                     item.href && item.href !== "/" && item.href !== "#" && pathname?.startsWith(item.href)
                       ? "text-white after:scale-x-100"
                       : "text-white/85 after:scale-x-0"
@@ -404,13 +404,18 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
                   <span>
                     {item.label === "ADUs & Granny Pods" ? (
                       <>
-                        <span className="hidden xl:inline">ADUs &amp; Granny Pods</span>
-                        <span className="xl:hidden">ADUs</span>
+                        <span className="hidden 2xl:inline">ADUs &amp; Granny Pods</span>
+                        <span className="2xl:hidden">ADUs</span>
                       </>
                     ) : (
                       item.label
                     )}
                   </span>
+                  {item.badge && (
+                    <span className="inline-flex items-center px-1.5 py-[2px] rounded-full bg-[#f4c653] text-[#10263c] font-sans font-extrabold text-[8.5px] xl:text-[9px] leading-none normal-case tracking-normal shadow-xs">
+                      {item.badge}
+                    </span>
+                  )}
                   {item.hasDropdown && (
                     <ChevronDown className="w-3 h-3 text-white/60 group-hover:text-white transition-transform duration-200 group-hover:rotate-180" />
                   )}
@@ -602,9 +607,14 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 text-sm font-display font-bold tracking-wider uppercase text-white hover:text-[#996909] hover:bg-white/5 rounded-md border-b border-[#1f2226] transition-colors"
+                  className="flex items-center justify-between px-3 py-2 text-sm font-display font-bold tracking-wider uppercase text-white hover:text-[#996909] hover:bg-white/5 rounded-md border-b border-[#1f2226] transition-colors"
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {item.badge && (
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#f4c653] text-[#10263c] font-sans font-extrabold text-[10px] leading-none normal-case tracking-normal">
+                      {item.badge}
+                    </span>
+                  )}
                 </Link>
               );
             })}

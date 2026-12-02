@@ -524,6 +524,9 @@ export async function getProductsByCategory(
         "a-frames": "a-frames",
         "barndominiums": "barndominiums",
         "house kits": "house-kits",
+        "budget house kits": "house-kits",
+        "sip homes": "sip-homes",
+        "steel house kits": "steel-house-kits",
         "commercial modular buildings": "commercial-modular-buildings",
         "bomb shelters": "bomb-shelters",
       };
@@ -690,6 +693,14 @@ export async function getProductsByCategory(
       } else if (cleanType.includes("barndo")) {
         query = query.or(
           "product_type.ilike.%Barndo%,title.ilike.%Barndo%"
+        );
+      } else if (cleanType.includes("steel house kit") || cleanType.includes("steel kit")) {
+        query = query.or(
+          "product_type.ilike.%Steel House Kit%,product_type.ilike.%Steel%,title.ilike.%Steel%"
+        );
+      } else if (cleanType.includes("sip")) {
+        query = query.or(
+          "product_type.ilike.%SIP%,title.ilike.%SIP%"
         );
       } else if (cleanType.includes("house kit")) {
         query = query.or(

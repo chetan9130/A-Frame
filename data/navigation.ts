@@ -2,6 +2,7 @@ export interface NavItem {
   label: string;
   href?: string; // omitted for items that only toggle a dropdown
   hasDropdown?: boolean;
+  badge?: string;
 }
 
 export interface MoreMenuOption {
@@ -15,7 +16,9 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Modular Homes", href: "/modular-homes" },
   { label: "Prefab Homes", href: "/prefab-homes" },
   { label: "Barndominiums", href: "/barndominiums" },
-  { label: "House Kits", href: "/house-kits" },
+  { label: "Budget House Kits", href: "/house-kits" },
+  { label: "SIP Homes", href: "/sip-homes" },
+  { label: "Steel House Kits", href: "/steel-house-kits" },
   { label: "Tiny Homes", href: "/tiny-homes" },
   { label: "Park Models", href: "/park-models" },
   { label: "Cabins", href: "/cabins" },

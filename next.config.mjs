@@ -110,6 +110,14 @@ const nextConfig = {
         destination: "/models/:slug",
       },
       {
+        source: "/sip-homes/:slug",
+        destination: "/models/:slug",
+      },
+      {
+        source: "/steel-house-kits/:slug",
+        destination: "/models/:slug",
+      },
+      {
         source: "/tiny-homes/:slug",
         destination: "/models/:slug",
       },
