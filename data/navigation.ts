@@ -2,6 +2,7 @@ export interface NavItem {
   label: string;
   href?: string; // omitted for items that only toggle a dropdown
   hasDropdown?: boolean;
+  children?: { label: string; href: string }[];
   badge?: string;
 }
 
@@ -21,11 +22,25 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Steel House Kits", href: "/steel-house-kits" },
   { label: "Tiny Homes", href: "/tiny-homes" },
   { label: "Park Models", href: "/park-models" },
+  { label: "Wood Cabins", href: "/wood-cabins" },
   { label: "Cabins", href: "/cabins" },
   { label: "ADUs & Granny Pods", href: "/adus" },
   { label: "A-Frames", href: "/a-frame-homes" },
   { label: "Commercial", href: "/commercial-modular-buildings" },
   { label: "Bomb Shelters", href: "/bomb-shelters" },
+  {
+    label: "Plans",
+    hasDropdown: true,
+    children: [
+      { label: "FAQs (Start Here)", href: "/faqs" },
+      { label: "Site Prep (Important)", href: "/plans/site-preparation" },
+      { label: "Layaway", href: "/plans/layaway" },
+      { label: "Areas We Serve", href: "/plans/service-areas" },
+      { label: "Cabin Buying Process", href: "/plans/cabin-buying-process" },
+      { label: "Reviews", href: "/plans/reviews" },
+      { label: "Prefab Cabin FAQs (Please Read)", href: "/plans/prefab-cabin-faqs" },
+    ],
+  },
   { label: "More", hasDropdown: true },
 ];
 

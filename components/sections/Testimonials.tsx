@@ -8,7 +8,7 @@ import { brandText } from "@/config/brand";
 
 const LEGACY_BUNKER_REVIEW_RE = /bomb\s*shelter|bunker|\bnbc\b|storm vault|underground steel shelter|excavation|blast/i;
 
-export async function Testimonials() {
+export async function Testimonials({ fullReviews = false }: { fullReviews?: boolean } = {}) {
   let reviewsToDisplay = TESTIMONIALS;
   try {
     const dynamicReviews = await getBombShelterReviews(true);
@@ -23,7 +23,7 @@ export async function Testimonials() {
         rating: r.rating || 5,
         avatarUrl: r.image_url || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
       }));
-    if (cleanReviews.length >= 3) {
+    if (cleanReviews.length >= (fullReviews ? 1 : 3)) {
       reviewsToDisplay = cleanReviews;
     }
   } catch (err) {
@@ -37,8 +37,8 @@ export async function Testimonials() {
           title="Real Customers."
           highlight="Real Peace of Mind."
           subtitle="Stories from families, homeowners, and businesses across America."
-          linkLabel="View All Reviews"
-          linkHref="#testimonials"
+          linkLabel={fullReviews ? undefined : "View All Reviews"}
+          linkHref="/plans/reviews"
         />
 
         <div className="relative">
@@ -57,7 +57,7 @@ export async function Testimonials() {
                       <Star key={i} className="w-4 h-4 fill-[#f59e0b] text-[#f59e0b]" />
                     ))}
                   </div>
-                  <p className="text-[13px] text-[#1e293b] leading-relaxed italic line-clamp-4">
+                  <p className={`text-[13px] text-[#1e293b] leading-relaxed italic ${fullReviews ? "" : "line-clamp-4"}`}>
                     &ldquo;{item.quote}&rdquo;
                   </p>
                   <p className="mt-3 text-[12px] text-[#64748b]">

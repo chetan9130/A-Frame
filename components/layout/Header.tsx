@@ -46,7 +46,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
   const [mounted, setMounted] = useState(false);
   const [headerQuery, setHeaderQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileMoreExpanded, setMobileMoreExpanded] = useState(false);
+  const [mobileDropdown, setMobileDropdown] = useState<string | null>(null);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [brandSettings, setBrandSettings] = useState<BombShelterSettings | null>(initialSettings);
   const [logoSrc, setLogoSrc] = useState<string>("/images/affordable/amish-built-cabins.webp");
@@ -343,8 +343,8 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
 
             {/* Mobile Hamburger Toggle */}
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-[#10263c] hover:text-[#996909] transition-colors"
+              onClick={() => { setMobileMenuOpen(!mobileMenuOpen); setMobileDropdown(null); }}
+              className="xl:hidden p-2 text-[#10263c] hover:text-[#996909] transition-colors"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -355,14 +355,14 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
       </div>
 
       {/* ── Navigation Bar Below (Dark, category links) ───────────────────────────── */}
-      <div className="hidden lg:block bg-[#102d49] border-b border-[#222429]">
-        <div className="site-container">
-          <div className="h-9 xl:h-10 flex items-stretch overflow-visible">
+      <div className="hidden xl:block bg-[#102d49] border-b border-[#222429]">
+        <div className="mx-auto w-full max-w-[1560px] px-3 2xl:px-6">
+          <div className="flex items-stretch overflow-visible">
             <nav className="flex-1 flex items-stretch justify-between flex-nowrap overflow-visible min-w-0">
-            {navItems.map((item: any) => (
+            {navItems.map((item) => (
               <div
                 key={item.label}
-                className="relative group shrink-0 flex"
+                className="relative group shrink-0 flex h-9 xl:h-10"
                 onMouseEnter={() => item.hasDropdown && setActiveDropdown(item.label)}
                 onMouseLeave={() => setActiveDropdown(null)}
               >
@@ -372,7 +372,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
                     aria-haspopup="true"
                     aria-expanded={activeDropdown === item.label}
                     onClick={() => setActiveDropdown(activeDropdown === item.label ? null : item.label)}
-                    className={`relative flex items-center gap-0.5 xl:gap-1 px-1 xl:px-1.5 2xl:px-2 text-[9.5px] xl:text-[10.5px] 2xl:text-[11px] 3xl:text-[11.5px] font-display font-bold tracking-[0.02em] xl:tracking-[0.04em] uppercase whitespace-nowrap transition-colors hover:text-white after:absolute after:inset-x-1 xl:after:inset-x-1.5 after:bottom-0 after:h-[2px] after:bg-[#996909] after:origin-left after:transition-transform after:duration-200 group-hover:after:scale-x-100 ${
+                    className={`relative flex items-center gap-0.5 xl:gap-1 px-0.5 2xl:px-1 text-[10px] 2xl:text-[11px] 3xl:text-[11.5px] font-display font-bold tracking-[0.02em] uppercase whitespace-nowrap transition-colors hover:text-white after:absolute after:inset-x-1 xl:after:inset-x-1.5 after:bottom-0 after:h-[2px] after:bg-[#996909] after:origin-left after:transition-transform after:duration-200 group-hover:after:scale-x-100 ${
                     item.href && item.href !== "/" && item.href !== "#" && pathname?.startsWith(item.href)
                       ? "text-white after:scale-x-100"
                       : "text-white/85 after:scale-x-0"
@@ -395,7 +395,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
                 ) : (
                 <Link
                   href={item.href || "/"}
-                  className={`relative flex items-center gap-1 px-1 xl:px-1.5 2xl:px-2 text-[9.5px] xl:text-[10.5px] 2xl:text-[11px] 3xl:text-[11.5px] font-display font-bold tracking-[0.02em] xl:tracking-[0.04em] uppercase whitespace-nowrap transition-colors hover:text-white after:absolute after:inset-x-1 xl:after:inset-x-1.5 after:bottom-0 after:h-[2px] after:bg-[#996909] after:origin-left after:transition-transform after:duration-200 group-hover:after:scale-x-100 ${
+                  className={`relative flex items-center gap-1 px-0.5 2xl:px-1 text-[10px] 2xl:text-[11px] 3xl:text-[11.5px] font-display font-bold tracking-[0.02em] uppercase whitespace-nowrap transition-colors hover:text-white after:absolute after:inset-x-1 xl:after:inset-x-1.5 after:bottom-0 after:h-[2px] after:bg-[#996909] after:origin-left after:transition-transform after:duration-200 group-hover:after:scale-x-100 ${
                     item.href && item.href !== "/" && item.href !== "#" && pathname?.startsWith(item.href)
                       ? "text-white after:scale-x-100"
                       : "text-white/85 after:scale-x-0"
@@ -424,13 +424,12 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
 
                 {/* Dropdown Menu */}
                 {item.hasDropdown && activeDropdown === item.label && (
-                  Array.isArray(item.children) && item.children.length > 0 ? (
-                    <div className="absolute top-full left-0 w-[260px] p-2 bg-white border border-gray-200/90 rounded-[6px] shadow-2xl z-50 text-[#10263c] animate-in fade-in zoom-in-95 duration-150">
+                  item.children?.length ? (
+                    <div className="absolute top-full right-0 w-[260px] p-2 bg-white border border-gray-200/90 rounded-[6px] shadow-2xl z-50 text-[#10263c] animate-in fade-in zoom-in-95 duration-150">
                       {item.children
-                        .filter((child: any) => child?.isVisible !== false && child?.label && child?.href)
-                        .map((child: any) => (
+                        .map((child) => (
                           <Link
-                            key={child.id || child.label}
+                            key={child.label}
                             href={child.href}
                             onClick={() => setActiveDropdown(null)}
                             className="flex items-center justify-between px-3 py-2 rounded hover:bg-gray-50 text-xs font-display font-bold uppercase tracking-wide text-[#10263c] hover:text-[#996909] transition-colors"
@@ -521,7 +520,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
 
       {/* ── Mobile Hamburger Drawer (Dark Background) ────────────────────────── */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#102d49] border-b border-white px-4 py-5 space-y-4 text-white">
+        <div className="xl:hidden max-h-[70dvh] overflow-y-auto bg-[#102d49] border-b border-white px-4 py-5 space-y-4 text-white">
           <form
             role="search"
             onSubmit={(e) => {
@@ -551,22 +550,37 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
           </form>
 
           <nav className="flex flex-col space-y-1">
-            {navItems.map((item: any) => {
+            {navItems.map((item) => {
               if (item.hasDropdown) {
                 return (
                   <div key={item.label} className="border-b border-[#1f2226] pb-1">
                     <button
-                      onClick={() => setMobileMoreExpanded(!mobileMoreExpanded)}
+                      aria-expanded={mobileDropdown === item.label}
+                      onClick={() => setMobileDropdown(mobileDropdown === item.label ? null : item.label)}
                       className="w-full flex items-center justify-between px-3 py-2 text-sm font-display font-bold tracking-wider uppercase text-white hover:text-[#996909] hover:bg-white/5 rounded-md transition-colors"
                     >
                       <span>{item.label}</span>
                       <ChevronDown
                         className={`w-4 h-4 text-[#71717a] transition-transform ${
-                          mobileMoreExpanded ? "rotate-180" : ""
+                          mobileDropdown === item.label ? "rotate-180" : ""
                         }`}
                       />
                     </button>
-                    {mobileMoreExpanded && (
+                    {mobileDropdown === item.label && item.children && (
+                      <div className="pl-3 pr-2 py-2 space-y-1">
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="block px-3 py-2 text-xs text-[#cbd5e1] hover:text-white"
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                    {mobileDropdown === item.label && !item.children && (
                       <div className="pl-3 pr-2 py-2 space-y-1 bg-[#102d49] rounded-lg mb-2 border border-[#2a2d31]">
                         <div className="text-[10px] font-display font-bold uppercase tracking-wider text-[#996909] px-2 py-1">
                           Buyer Guides &amp; Logistics
@@ -605,7 +619,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
               return (
                 <Link
                   key={item.label}
-                  href={item.href}
+                  href={item.href || "/"}
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center justify-between px-3 py-2 text-sm font-display font-bold tracking-wider uppercase text-white hover:text-[#996909] hover:bg-white/5 rounded-md border-b border-[#1f2226] transition-colors"
                 >
