@@ -1,70 +1,35 @@
-﻿"use client";
+"use client";
 
-import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Eye, Play, Search, X } from "lucide-react";
-import type { VideoItem } from "@/lib/videosStore";
+import { ChevronLeft, ChevronRight, Eye, Play, Search } from "lucide-react";
+import type { getGalleryPage } from "@/lib/videoGallery";
 import { formatVideoDate, formatVideoViews } from "@/lib/videoUtils";
 import { ShareTourButton } from "./ShareTourButton";
 
-const PAGE_SIZE = 12;
+type Props = {
+  gallery: Awaited<ReturnType<typeof getGalleryPage>>;
+  search: string;
+  category: string;
+  sort: string;
+};
 
-function categoriesFor(video: VideoItem) {
-  const category = video.category.trim() || "Building Tours";
-  return video.isShort && category !== "Shorts" ? [category, "Shorts"] : [category];
-}
-
-function numericViews(value = "") {
-  const count = value.replaceAll(",", "").trim();
-  const multiplier = /\d\s*m/i.test(count) ? 1_000_000 : /\d\s*k/i.test(count) ? 1_000 : 1;
-  return (parseFloat(count) || 0) * multiplier;
-}
-
-export default function VideoGalleryClient({ initialVideos }: { initialVideos: VideoItem[] }) {
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<string | null>(null);
-  const [sort, setSort] = useState("newest");
-  const [page, setPage] = useState(1);
-
-  const matches = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    return initialVideos.filter(video =>
-      [video.title, video.description, ...categoriesFor(video)].some(text => text.toLowerCase().includes(query))
-    );
-  }, [initialVideos, search]);
-
-  const counts = useMemo(() => {
-    const totals = new Map<string, number>();
-    for (const video of matches) {
-      for (const name of categoriesFor(video)) totals.set(name, (totals.get(name) || 0) + 1);
-    }
-    return totals;
-  }, [matches]);
-
-  const results = useMemo(() => {
-    const list = matches.filter(video => !category || categoriesFor(video).includes(category));
-    return list.sort((a, b) => {
-      if (sort === "title") return a.title.localeCompare(b.title);
-      if (sort === "views") return numericViews(b.views) - numericViews(a.views);
-      return (Date.parse(b.publishedAt || b.date || "") || 0) - (Date.parse(a.publishedAt || a.date || "") || 0);
-    });
-  }, [matches, category, sort]);
-
-  const pages = Math.ceil(results.length / PAGE_SIZE);
-  const start = (page - 1) * PAGE_SIZE;
+export default function VideoGalleryClient({ gallery, search, category, sort }: Props) {
+  const router = useRouter();
+  const { videos, all, total, page, pages, start, pageSize } = gallery;
+  const counts = new Map(gallery.counts);
   const filters = Array.from(counts.keys());
   if (category && !counts.has(category)) filters.push(category);
 
-  function changeSearch(value: string) {
-    setSearch(value);
-    setPage(1);
-  }
-
-  function changePage(value: number) {
-    setPage(value);
-    document.getElementById("tour-results")?.focus({ preventScroll: true });
-    document.getElementById("tour-results")?.scrollIntoView({ block: "start" });
+  function href(changes: { q?: string; category?: string; sort?: string; page?: number }) {
+    const values = { q: search, category, sort, page: 1, ...changes };
+    const params = new URLSearchParams();
+    if (values.q) params.set("q", values.q);
+    if (values.category) params.set("category", values.category);
+    if (values.sort !== "newest") params.set("sort", values.sort);
+    if (values.page > 1) params.set("page", String(values.page));
+    return params.size ? `/videos?${params}` : "/videos";
   }
 
   return (
@@ -78,35 +43,37 @@ export default function VideoGalleryClient({ initialVideos }: { initialVideos: V
           </nav>
           <h1 className="font-display text-4xl font-bold leading-tight sm:text-6xl">Cabin &amp; Factory Video Tours</h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90">Step inside Amish-built cabins, explore floor plans, and see how our homes come together.</p>
-          <div className="relative mt-7 max-w-xl text-[#10263c]">
+          <form action="/videos" className="relative mt-7 flex max-w-xl gap-2 text-[#10263c]">
+            {category && <input type="hidden" name="category" value={category} />}
+            <input type="hidden" name="sort" value={sort} />
             <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2" />
-            <input aria-label="Search video tours" placeholder="Search tours by keyword or model" value={search} onChange={e => changeSearch(e.target.value)}
+            <input aria-label="Search video tours" placeholder="Search tours by keyword or model" key={search} name="q" defaultValue={search} maxLength={100}
               className="w-full rounded-lg bg-white py-3.5 pl-12 pr-12 text-base focus-visible:outline-[#f4c653]" />
-            {search && <button type="button" aria-label="Clear search" onClick={() => changeSearch("")} className="absolute inset-y-0 right-0 px-4"><X size={18} /></button>}
-          </div>
+            <button className="rounded-lg bg-white px-4 font-semibold">Search</button>
+          </form>
         </div>
       </header>
 
       <section aria-label="Video tour library" className="site-container py-8 sm:py-12">
         <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2 border-b border-[#d8d6cb] pb-6">
-          {[null, ...filters].map(name => (
-            <button key={name ?? "__all"} aria-pressed={category === name} onClick={() => { setCategory(name); setPage(1); }}
+          {["", ...filters].map(name => (
+            <button key={name ?? "__all"} aria-pressed={category === name} onClick={() => router.push(href({ category: name }), { scroll: false })}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold ${category === name ? "border-[#10263c] bg-[#10263c] text-white" : "border-[#d8d6cb] bg-white hover:border-[#996909]"}`}>
-              {name ?? "All"} <span className="text-xs opacity-80">{(name === null ? matches.length : counts.get(name) || 0).toLocaleString("en-US")}</span>
+              {name || "All"} <span className="text-xs opacity-80">{(!name ? all : counts.get(name) || 0).toLocaleString("en-US")}</span>
             </button>
           ))}
         </div>
         <div id="tour-results" tabIndex={-1} className="flex scroll-mt-36 flex-wrap items-center justify-between gap-3 py-5 text-sm text-[#415a6b]">
-          <p role="status">{results.length ? `Showing ${start + 1}–${Math.min(start + PAGE_SIZE, results.length)} of ${results.length.toLocaleString("en-US")} video tours` : "0 video tours"}</p>
+          <p role="status">{total ? `Showing ${start + 1}–${Math.min(start + pageSize, total)} of ${total.toLocaleString("en-US")} video tours` : "0 video tours"}</p>
           <label className="flex items-center gap-2">Sort by
-            <select value={sort} onChange={e => { setSort(e.target.value); setPage(1); }} className="rounded-md border border-[#d8d6cb] bg-white px-2 py-2 text-[#10263c]">
+            <select value={sort} onChange={e => router.push(href({ sort: e.target.value }), { scroll: false })} className="rounded-md border border-[#d8d6cb] bg-white px-2 py-2 text-[#10263c]">
               <option value="newest">Newest first</option><option value="views">Most viewed</option><option value="title">Title (A–Z)</option>
             </select>
           </label>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {results.slice(start, start + PAGE_SIZE).map(video => {
+          {videos.map(video => {
             const href = `/videos/${video.slug}`;
             return (
               <article key={video.id || video.slug} className="relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#deddd4] bg-white">
@@ -131,14 +98,22 @@ export default function VideoGalleryClient({ initialVideos }: { initialVideos: V
             );
           })}
         </div>
-        {!results.length && <div className="py-16 text-center">
+        {!total && <div className="py-16 text-center">
           <h2 className="font-display text-2xl font-bold">No video tours found</h2>
-          {(search || category) && <button onClick={() => { changeSearch(""); setCategory(null); }} className="mt-3 underline">Clear filters</button>}
+          {(search || category) && <button onClick={() => router.push(href({ q: "", category: "" }))} className="mt-3 underline">Clear filters</button>}
         </div>}
-        {pages > 1 && <nav aria-label="Video tour pages" className="mt-10 flex items-center justify-center gap-4 text-sm">
-          <button disabled={page === 1} onClick={() => changePage(page - 1)} className="inline-flex items-center gap-1 rounded-md border bg-white px-3 py-2 disabled:opacity-40"><ChevronLeft size={16} />Previous</button>
-          <span>Page {page} of {pages}</span>
-          <button disabled={page === pages} onClick={() => changePage(page + 1)} className="inline-flex items-center gap-1 rounded-md border bg-white px-3 py-2 disabled:opacity-40">Next<ChevronRight size={16} /></button>
+        {pages > 1 && <nav aria-label="Video tour pages" className="mt-10 flex flex-wrap items-center justify-center gap-3 text-sm">
+          <button disabled={page === 1} onClick={() => router.push(href({ page: page - 1 }) + "#tour-results")} className="inline-flex items-center gap-1 rounded-md border bg-white px-3 py-2 disabled:opacity-40"><ChevronLeft size={16} />Previous</button>
+          <form className="flex items-center gap-2" onSubmit={event => {
+            event.preventDefault();
+            const requested = Number(new FormData(event.currentTarget).get("page"));
+            router.push(href({ page: requested }) + "#tour-results");
+          }}>
+            <label>Page <input key={page} name="page" type="number" min={1} max={pages} required defaultValue={page}
+              className="w-20 rounded-md border px-2 py-2" /> of {pages.toLocaleString("en-US")}</label>
+            <button className="rounded-md border bg-white px-3 py-2">Go</button>
+          </form>
+          <button disabled={page === pages} onClick={() => router.push(href({ page: page + 1 }) + "#tour-results")} className="inline-flex items-center gap-1 rounded-md border bg-white px-3 py-2 disabled:opacity-40">Next<ChevronRight size={16} /></button>
         </nav>}
       </section>
     </div>

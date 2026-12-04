@@ -1,8 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import { CtaBanner } from "@/components/ui/CtaBanner";
-import { VIDEOS } from "@/data/videos";
-import { getBombShelterVideos, normalizeVideoItem } from "@/lib/videosStore";
+import { getGalleryPage } from "@/lib/videoGallery";
 import { triggerAutoSyncIfDue } from "@/lib/youtubeSync";
 import VideoGalleryClient from "@/components/videos/VideoGalleryClient";
 
@@ -14,21 +13,19 @@ export const metadata: Metadata = {
     "Watch Amish Built Cabins walkthroughs, modular home factory tours, delivery timelapses, and customer showcases.",
 };
 
-export default async function VideosPage() {
+type Query = { [key: string]: string | string[] | undefined };
+
+export default async function VideosPage({ searchParams }: { searchParams: Query }) {
   triggerAutoSyncIfDue();
-  let videosToDisplay = VIDEOS.map(normalizeVideoItem);
-  try {
-    const dynamicList = await getBombShelterVideos(200);
-    if (dynamicList && dynamicList.length > 0) {
-      videosToDisplay = dynamicList;
-    }
-  } catch (err) {
-    console.warn("VideosPage fallback:", err);
-  }
+  const param = (name: string) => typeof searchParams[name] === "string" ? searchParams[name] as string : "";
+  const search = param("q").slice(0, 100);
+  const category = param("category");
+  const sort = param("sort") || "newest";
+  const gallery = await getGalleryPage(search, category, sort, parseInt(param("page"), 10) || 1);
 
   return (
     <>
-      <VideoGalleryClient initialVideos={videosToDisplay} />
+      <VideoGalleryClient gallery={gallery} search={search} category={category} sort={sort} />
 
       <CtaBanner
         title="Ready to Plan Your New Home?"
