@@ -1,6 +1,5 @@
 import React from "react";
 import { Metadata } from "next";
-import { SubPageHeader } from "@/components/ui/SubPageHeader";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { VIDEOS } from "@/data/videos";
 import { getBombShelterVideos, normalizeVideoItem } from "@/lib/videosStore";
@@ -29,14 +28,6 @@ export default async function VideosPage() {
 
   return (
     <>
-      <SubPageHeader
-        badge="MEDIA & DOCUMENTATION"
-        title="VIDEO GALLERY &"
-        highlight="FACTORY TOURS"
-        description="Explore model walkthroughs, factory tours, and project videos to get to know your options."
-        breadcrumbs={[{ label: "Video Gallery" }]}
-      />
-
       <VideoGalleryClient initialVideos={videosToDisplay} />
 
       <CtaBanner

@@ -3,12 +3,12 @@
 import React, { useState } from "react";
 import { Share2, Check } from "lucide-react";
 
-export function ShareTourButton({ title }: { title: string }) {
+export function ShareTourButton({ title, href }: { title: string; href?: string }) {
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
+    const url = new URL(href || window.location.href, window.location.origin).href;
     try {
-      const url = window.location.href;
       if (navigator.share) {
         await navigator.share({ title, url });
         return;
@@ -18,9 +18,10 @@ export function ShareTourButton({ title }: { title: string }) {
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
       }
-    } catch {
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
       try {
-        await navigator.clipboard?.writeText(window.location.href);
+        await navigator.clipboard.writeText(url);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
       } catch {}
