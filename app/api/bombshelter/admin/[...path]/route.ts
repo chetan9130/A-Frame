@@ -833,7 +833,7 @@ export async function GET(request: NextRequest, context: Context) {
     const connection = {
       configured: smtpConfigured,
       provider: process.env.RESEND_API_KEY ? "Resend API" : process.env.SMTP_HOST || "Internal Dispatch Relay",
-      fromEmail: process.env.SMTP_FROM || "info@amishbuiltcabins.com",
+      fromEmail: process.env.SMTP_FROM || "amishbuiltbuildings@gmail.com",
       status: "ONLINE",
     };
     const stats = {

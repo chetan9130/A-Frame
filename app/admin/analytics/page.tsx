@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { currentBrandName } from "@/config/brand";
 import {
   TrendingUp,
   DollarSign,
@@ -368,7 +369,7 @@ export default function AdminAnalyticsPage() {
                 {d.attribution.map((attr: any) => (
                   <div key={attr.source} className="p-4 bg-gray-50 rounded-2xl border border-gray-100 space-y-1">
                     <div className="text-xs font-bold text-gray-500 uppercase tracking-wider">
-                      {attr.source.replace(/_/g, " ")}
+                      {currentBrandName(attr.source.replace(/_/g, " "))}
                     </div>
                     <div className="text-lg font-black text-[#10263c]">{attr.count} orders</div>
                     <div className="text-[11px] text-[#996909] font-bold">

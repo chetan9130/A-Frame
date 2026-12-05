@@ -7,8 +7,8 @@ import { getProductsByCategory } from "@/lib/productStore";
 const config = CATALOG_CATEGORIES["barndominiums"];
 
 export const metadata: Metadata = {
-  title: config?.metaTitle || "barndominiums | Amish Built Cabins",
-  description: config?.metaDescription || "Engineered steel structures and shelters by Amish Built Cabins.",
+  title: config?.metaTitle || "barndominiums | Amish Made Homes",
+  description: config?.metaDescription || "Engineered steel structures and shelters by Amish Made Homes.",
 };
 
 export default async function BarndominiumsPage() {

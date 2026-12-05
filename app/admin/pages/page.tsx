@@ -80,7 +80,7 @@ export default function AdminPagesPage() {
       ...prev,
       title: val,
       slug: prev.slug === "" || prev.slug === autoSlug.slice(0, -1) ? autoSlug : prev.slug,
-      seoTitle: prev.seoTitle === "" || prev.seoTitle === `${prev.title} | Amish Built Cabins` ? `${val} | Amish Built Cabins` : prev.seoTitle,
+      seoTitle: prev.seoTitle === "" || prev.seoTitle === `${prev.title} | Amish Made Homes` ? `${val} | Amish Made Homes` : prev.seoTitle,
     }));
   };
 

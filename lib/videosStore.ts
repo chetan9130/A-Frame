@@ -1,3 +1,4 @@
+import { currentBrandName } from "@/config/brand";
 import fs from "fs";
 import path from "path";
 import { randomUUID } from "crypto";
@@ -56,12 +57,12 @@ export function normalizeVideoItem(v: any): VideoItem {
     slug: String(slug),
     youtubeId: String(youtubeId),
     youtubeVideoId: String(youtubeId),
-    title: v.title || "Untitled Video",
+    title: currentBrandName(v.title || "Untitled Video"),
     category: v.category || "Building Tours",
     duration: v.duration || "10:00",
     imageUrl: thumb,
     thumbnail: thumb,
-    description: v.description || "",
+    description: currentBrandName(v.description || ""),
     publishedAt,
     date: v.date || publishedAt.slice(0, 10),
     views,

@@ -203,7 +203,7 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
 
                     <div className="pt-4 border-t border-[#e7e9ee] flex items-center justify-between mt-auto">
                       <span className="text-[11px] font-bold text-[#6b7280] truncate max-w-[160px]">
-                        By {article.author || "Amish Built Cabins Team"}
+                        By {article.author || "Amish Made Homes Team"}
                       </span>
                       <span className="inline-flex items-center gap-1.5 font-extrabold text-xs text-[#10263c] group-hover:text-[#795005] transition-colors">
                         Read Article{" "}

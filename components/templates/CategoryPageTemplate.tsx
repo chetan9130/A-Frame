@@ -290,11 +290,17 @@ export function CategoryPageTemplate({
     }
 
     if (parts.length > 0) return parts.join(" | ");
-    return model.specs || model.capacity || "Commercial Structural Steel";
+    return model.specs || model.capacity || "Custom Floor Plan Available";
   };
 
-  // Helper to format clean display title
-  const cleanCategoryName = title.replace(/&amp;/g, "&").replace(/&/g, "").replace(/\s+/g, " ").trim();
+  // Helper to format clean display title for the CTA banner
+  const cleanCategoryName = (
+    breadcrumbs?.[breadcrumbs.length - 1]?.label ||
+    [title, highlight].filter(Boolean).join(" ")
+  )
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
 
   // Generate pagination page numbers with ellipsis
   const getPageNumbers = () => {
@@ -718,7 +724,7 @@ export function CategoryPageTemplate({
       </section>
 
       <CtaBanner
-        title={`Ready to Build Your ${cleanCategoryName}?`}
+        title={`Ready to Plan Your ${cleanCategoryName} Project?`}
         subtitle="Talk with our team about models, available options, site planning, and delivery."
         ctaText="Request Free Consultation"
         ctaHref="/contact"

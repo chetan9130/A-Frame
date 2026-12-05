@@ -161,7 +161,7 @@ export default function AdminHeaderSettingsPage() {
 
           <ImageUpload
             label="Header Brand Logo"
-            value={settings?.logoUrl || "/images/affordable/amish-built-cabins.webp"}
+            value={settings?.logoUrl || "/images/affordable/amish-made-homes.webp"}
             onChange={(url) => setSettings({ ...settings, logoUrl: url })}
             folder="branding"
             aspectRatio="logo"
@@ -269,7 +269,7 @@ export default function AdminHeaderSettingsPage() {
                 type="email"
                 value={settings?.email || ""}
                 onChange={(e) => setSettings({ ...settings, email: e.target.value })}
-                placeholder="info@amishbuiltcabins.com"
+                placeholder="amishbuiltbuildings@gmail.com"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
               />
             </div>

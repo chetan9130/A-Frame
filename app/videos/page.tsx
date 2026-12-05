@@ -8,9 +8,9 @@ import VideoGalleryClient from "@/components/videos/VideoGalleryClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Video Gallery & Factory Tours | Amish Built Cabins",
+  title: "Video Gallery & Factory Tours | Amish Made Homes",
   description:
-    "Watch Amish Built Cabins walkthroughs, modular home factory tours, delivery timelapses, and customer showcases.",
+    "Watch Amish Made Homes walkthroughs, modular home factory tours, delivery timelapses, and customer showcases.",
 };
 
 type Query = { [key: string]: string | string[] | undefined };

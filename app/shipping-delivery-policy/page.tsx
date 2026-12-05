@@ -3,8 +3,8 @@ import { Metadata } from "next";
 import { SubPageHeader } from "@/components/ui/SubPageHeader";
 
 export const metadata: Metadata = {
-  title: "Freight, Shipping & Delivery Policy | Amish Built Cabins",
-  description: "Official shipping, heavy-haul transit permits, crane staging, and on-site delivery terms for Amish Built Cabins.",
+  title: "Freight, Shipping & Delivery Policy | Amish Made Homes",
+  description: "Official shipping, heavy-haul transit permits, crane staging, and on-site delivery terms for Amish Made Homes.",
 };
 
 export default function ShippingDeliveryPolicyPage() {
@@ -24,7 +24,7 @@ export default function ShippingDeliveryPolicyPage() {
 
           <h3 className="font-display font-bold text-xl uppercase text-[#10263c]">1. Nationwide Transit Coverage</h3>
           <p>
-            Amish Built Cabins delivers to all 50 U.S. states and Canadian border territories. Delivery is conducted via commercial lowboy carriers specializing in oversized and heavy-haul industrial freight.
+            Amish Made Homes delivers to all 50 U.S. states and Canadian border territories. Delivery is conducted via commercial lowboy carriers specializing in oversized and heavy-haul industrial freight.
           </p>
 
           <h3 className="font-display font-bold text-xl uppercase text-[#10263c]">2. Transit Permits &amp; Pilot Escorts</h3>

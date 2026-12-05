@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!model) {
     return {
-      title: "Model Not Found | Amish Built Cabins",
+      title: "Model Not Found | Amish Made Homes",
     };
   }
 
@@ -29,25 +29,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     model.seoDescription ||
     model.metaDescription ||
     (model.description || "").replace(/<[^>]*>/g, "").slice(0, 160) ||
-    "Explore this model?s layout, features, pricing, and available options with Amish Built Cabins.";
+    "Explore this model?s layout, features, pricing, and available options with Amish Made Homes.";
 
   const imgUrl =
     "primaryImageUrl" in model && model.primaryImageUrl
       ? String(model.primaryImageUrl)
       : model.imageUrl;
 
-  const pageTitle = brandText(model.seoTitle || `${model.name} | Amish Built Cabins`);
+  const pageTitle = brandText(model.seoTitle || `${model.name} | Amish Made Homes`);
 
   return {
     title: pageTitle,
     description: cleanDescription,
     alternates: {
-      canonical: `https://amishbuiltcabins.com/models/${model.id}`,
+      canonical: `https://amishmadehomes.com/models/${model.id}`,
     },
     openGraph: {
       title: pageTitle,
       description: cleanDescription,
-      url: `https://amishbuiltcabins.com/models/${model.id}`,
+      url: `https://amishmadehomes.com/models/${model.id}`,
       type: "website",
       images: [
         {
@@ -92,7 +92,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
         : model.imageUrl,
     brand: {
       "@type": "Brand",
-      name: settings.companyName || "Amish Built Cabins",
+      name: settings.companyName || "Amish Made Homes",
     },
     category: model.category,
     ...(model.rawPrice && model.rawPrice > 0
@@ -102,7 +102,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
             price: model.rawPrice,
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
-            url: `https://amishbuiltcabins.com/models/${model.id}`,
+            url: `https://amishmadehomes.com/models/${model.id}`,
           },
         }
       : {}),
@@ -119,12 +119,12 @@ export default async function ModelDetailPage({ params }: PageProps) {
         model={{ ...model, description: sanitizeRichHtml(model.description) }}
         relatedModels={relatedModels}
         phone={settings.phone || "812-595-4033"}
-        companyName={settings.companyName || "Amish Built Cabins"}
+        companyName={settings.companyName || "Amish Made Homes"}
       />
 
       <CtaBanner
         title="READY TO PLAN YOUR NEW HOME?"
-        subtitle="Speak with our Amish Built Cabins specialists today. We coordinate factory craftsmanship, custom layouts, and nationwide turnkey delivery."
+        subtitle="Speak with our Amish Made Homes specialists today. We coordinate factory craftsmanship, custom layouts, and nationwide turnkey delivery."
         ctaText="Request Itemized Quote"
         ctaHref={`/quote?model=${encodeURIComponent(model.id)}`}
       />

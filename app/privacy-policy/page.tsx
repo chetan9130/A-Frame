@@ -3,8 +3,8 @@ import { Metadata } from "next";
 import { SubPageHeader } from "@/components/ui/SubPageHeader";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy & Discretion Guarantee | Amish Built Cabins",
-  description: "Learn how Amish Built Cabins encrypts and protects customer information, parcel coordinates, and custom shelter blueprints.",
+  title: "Privacy Policy & Discretion Guarantee | Amish Made Homes",
+  description: "Learn how Amish Made Homes encrypts and protects customer information, parcel coordinates, and custom shelter blueprints.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
 
           <h3 className="font-display font-bold text-xl uppercase text-[#10263c]">1. Introduction &amp; Commitment to Discretion</h3>
           <p>
-            At Amish Built Cabins, we recognize the sensitive and confidential nature of purchasing defense structures, subterranean fallout shelters, and safe rooms. We are fundamentally committed to protecting your personal privacy, property coordinates, architectural layouts, and payment data.
+            At Amish Made Homes, we recognize the sensitive and confidential nature of purchasing defense structures, subterranean fallout shelters, and safe rooms. We are fundamentally committed to protecting your personal privacy, property coordinates, architectural layouts, and payment data.
           </p>
 
           <h3 className="font-display font-bold text-xl uppercase text-[#10263c]">2. Information We Collect</h3>
@@ -49,12 +49,12 @@ export default function PrivacyPolicyPage() {
 
           <h3 className="font-display font-bold text-xl uppercase text-[#10263c]">5. Non-Disclosure Agreements (NDAs)</h3>
           <p>
-            For institutional, commercial, or high-profile residential projects requiring absolute anonymity, Amish Built Cabins routinely executes formal bilateral Non-Disclosure Agreements prior to site visits or blueprint exchange.
+            For institutional, commercial, or high-profile residential projects requiring absolute anonymity, Amish Made Homes routinely executes formal bilateral Non-Disclosure Agreements prior to site visits or blueprint exchange.
           </p>
 
           <h3 className="font-display font-bold text-xl uppercase text-[#10263c]">6. Contact Privacy Officer</h3>
           <p>
-            To request information deletion or discuss privacy requirements, contact our privacy desk at <strong>info@amishbuiltcabins.com</strong> or call <strong>812-595-4033</strong>.
+            To request information deletion or discuss privacy requirements, contact our privacy desk at <strong>amishbuiltbuildings@gmail.com</strong> or call <strong>812-595-4033</strong>.
           </p>
         </div>
       </section>

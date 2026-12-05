@@ -24,7 +24,7 @@ export function CtaBanner({
         <div className="max-w-2xl text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 text-orange-200 text-xs font-display font-bold uppercase tracking-wider mb-2">
             <ShieldCheck className="w-4 h-4 text-[#996909]" />
-            <span>Amish Built Cabins | Built around your life</span>
+            <span>Amish Made Homes | Built around your life</span>
           </div>
           <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-white">
             {title}

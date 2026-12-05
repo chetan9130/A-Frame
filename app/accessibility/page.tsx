@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { SubPageHeader } from "@/components/ui/SubPageHeader";
 
 export const metadata: Metadata = {
-  title: "Accessibility Statement | Amish Built Cabins",
+  title: "Accessibility Statement | Amish Made Homes",
   description: "Our ongoing commitment to digital accessibility, ADA conformance, and inclusive web standards for all users.",
 };
 
@@ -14,7 +14,7 @@ export default function AccessibilityPage() {
         badge="DIGITAL INCLUSION"
         title="ACCESSIBILITY"
         highlight="STATEMENT"
-        description="Amish Built Cabins is committed to digital accessibility and ensuring our website is usable for all individuals, including people with disabilities."
+        description="Amish Made Homes is committed to digital accessibility and ensuring our website is usable for all individuals, including people with disabilities."
         breadcrumbs={[{ label: "Accessibility" }]}
       />
 
@@ -49,7 +49,7 @@ export default function AccessibilityPage() {
             If you encounter any difficulty accessing any part of this website, or if you need assistance submitting an inquiry or reviewing a floor plan, please contact our support desk:
           </p>
           <p>
-            Email: <strong>accessibility@amishbuiltcabins.com</strong><br />
+            Email: <strong>amishbuiltbuildings@gmail.com</strong><br />
             Phone: <strong>812-595-4033</strong>
           </p>
         </div>

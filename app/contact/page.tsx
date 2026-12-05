@@ -107,16 +107,16 @@ export default function ContactPage() {
                   </div>
                 </a>
 
-                <div className="flex items-start gap-4 p-4 rounded-lg border border-gray-200">
+                <a href="mailto:amishbuiltbuildings@gmail.com" className="flex items-start gap-4 p-4 rounded-lg border border-gray-200 hover:border-[#996909]/50 transition-colors">
                   <div className="w-10 h-10 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="text-xs uppercase font-bold text-gray-400">Confidential Email</div>
-                    <div className="text-sm font-semibold text-[#10263c]">info@amishbuiltcabins.com</div>
+                    <div className="text-sm font-semibold text-[#10263c]">amishbuiltbuildings@gmail.com</div>
                     <div className="text-xs text-gray-500 mt-0.5">Send your project questions to our team</div>
                   </div>
-                </div>
+                </a>
 
                 <div className="flex items-start gap-4 p-4 rounded-lg border border-gray-200">
                   <div className="w-10 h-10 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center shrink-0">
@@ -159,7 +159,7 @@ export default function ContactPage() {
                     </div>
                     <h4 className="font-display font-bold text-lg">Inquiry Successfully Received</h4>
                     <p className="text-xs sm:text-sm text-green-800 max-w-md mx-auto">
-                      Thank you for contacting Amish Built Cabins. Your inquiry has been routed to our structural engineering department. An advisor will contact you shortly.
+                      Thank you for contacting Amish Made Homes. Your inquiry has been routed to our structural engineering department. An advisor will contact you shortly.
                     </p>
                     <Button
                       onClick={() => {

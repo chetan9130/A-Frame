@@ -68,7 +68,7 @@ export default function AdminNewProductPage() {
       ...form,
       name: val,
       slug,
-      seoTitle: `${val} | Amish Built Cabins`,
+      seoTitle: `${val} | Amish Made Homes`,
       metaDescription: `Explore ${val} factory-engineered home with modern architectural design.`,
       imageAltText: val,
     });

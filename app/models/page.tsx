@@ -6,7 +6,7 @@ import { ModelsCatalogClient } from "@/components/models/ModelsCatalogClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Home Models, Modular Homes & Cabins | Amish Built Cabins",
+  title: "Home Models, Modular Homes & Cabins | Amish Made Homes",
   description:
     "Explore modular homes, prefab designs, cabins, tiny homes, house kits, and specialty buildings. Compare models and find your next home.",
 };

@@ -7,7 +7,7 @@ import BlogsCatalog from "@/components/BlogsCatalog";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "All Blogs, Building Guides & Cabin Tours | Amish Built Cabins",
+  title: "All Blogs, Building Guides & Cabin Tours | Amish Made Homes",
   description:
     "Explore our complete library of 189+ modular home construction guides, Amish cabin walkthroughs, cost breakdowns, and building articles.",
 };

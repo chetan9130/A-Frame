@@ -222,7 +222,7 @@ export function BombShelterModelDetailClient({
   const formattedStories = model.stories ? `${model.stories} ${model.stories === 1 ? "Level" : "Levels"}` : "Sub-Surface Single Level";
 
   const modelShareData = {
-    title: `${model.name} | Amish Built Cabins`,
+    title: `${model.name} | Amish Made Homes`,
     url: `/models/${model.id}`,
     description: `${model.name} - ${model.specs}. ${model.sqft ? `${model.sqft} SQ FT` : ""} home model. Starting at $${totalCalculatedPrice.toLocaleString("en-US")}.`,
     image: rawPrimary,
@@ -359,7 +359,7 @@ export function BombShelterModelDetailClient({
             <div className="product-summary p-6 sm:p-7 bg-white border border-[#dce5ed] rounded-xl shadow-sm space-y-5">
               <div>
                 <span className="text-[11px] font-display font-bold uppercase tracking-[0.18em] text-[#996909] block">
-                  Amish Built Cabins • {model.category?.toUpperCase()}
+                  Amish Made Homes • {model.category?.toUpperCase()}
                 </span>
                 <h1 className="font-sans font-extrabold text-2xl sm:text-3xl text-[#102d49] tracking-tight mt-1 leading-tight">
                   {model.name}

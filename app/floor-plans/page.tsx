@@ -8,7 +8,7 @@ import { FloorPlansCatalog } from "@/components/floor-plans/FloorPlansCatalog";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Home Floor Plans & Cabin Designs | Amish Built Cabins",
+  title: "Home Floor Plans & Cabin Designs | Amish Made Homes",
   description:
     "Browse home floor plans, cabin layouts, and design packages. Compare available spaces and find inspiration for your project.",
 };

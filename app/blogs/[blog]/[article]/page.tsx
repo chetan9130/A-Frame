@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const article = await getBombShelterBlogBySlug(slug, true);
 
   if (!article) {
-    return { title: "Article Not Found | Amish Built Cabins" };
+    return { title: "Article Not Found | Amish Made Homes" };
   }
 
   const cleanTitle = formatEditorialTitle(article.seoTitle || article.title);
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const imgSrc = article.image || article.image_url || article.featuredImage || "/images/hero-bunker.png";
 
   return {
-    title: `${cleanTitle} | Amish Built Cabins`,
+    title: `${cleanTitle} | Amish Made Homes`,
     description: cleanDesc,
     alternates: {
       canonical: `/blogs/${catSlug}/${article.slug || article.handle}`,
@@ -180,11 +180,11 @@ export default async function BlogDetailPage({ params }: PageProps) {
     dateModified: article.published_at || article.created_at || new Date().toISOString(),
     author: {
       "@type": "Organization",
-      name: article.author || "Amish Built Cabins Engineering Team",
+      name: article.author || "Amish Made Homes Engineering Team",
     },
     publisher: {
       "@type": "Organization",
-      name: "Amish Built Cabins",
+      name: "Amish Made Homes",
     },
   };
 

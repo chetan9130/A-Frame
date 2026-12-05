@@ -12,6 +12,10 @@ export const BOMBSHELTER_VENDOR = "BombShelters.com";
 const DATA_DIR = path.join(process.cwd(), "data");
 const PRODUCTS_FILE = path.join(DATA_DIR, "custom_products.json");
 
+export function usesSupabaseProductCatalog(): boolean {
+  return process.env.PRODUCT_CATALOG_SOURCE !== "local" && isSupabaseConfigured();
+}
+
 function ensureDataDirectory() {
   if (process.env.VERCEL) return;
   try {
@@ -23,7 +27,7 @@ function ensureDataDirectory() {
   }
 }
 
-export function readLocalProducts(): ProductModel[] {
+export function readLocalProducts(): ExtendedProductModel[] {
   try {
     ensureDataDirectory();
     if (!fs.existsSync(PRODUCTS_FILE)) {
@@ -397,7 +401,7 @@ function mapDatabaseRowToModel(row: any): ExtendedProductModel {
  */
 export async function getBombShelterProducts(onlyActive = true): Promise<ExtendedProductModel[]> {
   noStore();
-  if (isSupabaseConfigured()) {
+  if (usesSupabaseProductCatalog()) {
     try {
       let query = (supabaseAdmin || supabase)
         .from("products")
@@ -453,12 +457,14 @@ export async function getBombShelterProducts(onlyActive = true): Promise<Extende
     }
   }
 
-  return readLocalProducts().map((p) => ({
+  return brandedContent(readLocalProducts())
+    .filter((p) => !onlyActive || (p.isPublished !== false && (!p.status || p.status === "active")))
+    .map((p) => ({
     ...p,
     startingPrice: p.rawPrice,
-    primaryImageUrl: p.imageUrl,
-    gallery: [p.imageUrl],
-    mediaGallery: [{ url: p.imageUrl, alt: p.name }],
+    primaryImageUrl: p.primaryImageUrl || p.imageUrl,
+    gallery: p.gallery?.length ? p.gallery : [p.imageUrl],
+    mediaGallery: p.mediaGallery?.length ? p.mediaGallery : (p.gallery?.length ? p.gallery : [p.imageUrl]).map((url) => ({ url, alt: p.name })),
     variants: [
       { id: `${p.id}-std`, title: "Standard Shell Package", price: p.rawPrice, sku: "STD-SHELL" },
       {
@@ -510,7 +516,7 @@ export async function getProductsByCategory(
       .slice(0, limit);
   }
 
-  if (isSupabaseConfigured()) {
+  if (usesSupabaseProductCatalog()) {
     try {
       // Map category routes to their curated collection handles when available
       const COLLECTION_HANDLE_MAP: Record<string, string> = {
@@ -765,7 +771,7 @@ export async function getBombShelterProductById(
   onlyActive = false
 ): Promise<ExtendedProductModel | null> {
   noStore();
-  if (isSupabaseConfigured()) {
+  if (usesSupabaseProductCatalog()) {
     try {
       const clean = idOrSlug.trim();
       const isUuid =
@@ -833,7 +839,7 @@ export async function getBombShelterProductById(
  * Count active products grouped by product_type
  */
 export async function getCategoryCounts(): Promise<Record<string, number>> {
-  if (isSupabaseConfigured()) {
+  if (usesSupabaseProductCatalog()) {
     try {
       const { data, error } = await (supabaseAdmin || supabase)
         .from("products")
@@ -853,18 +859,11 @@ export async function getCategoryCounts(): Promise<Record<string, number>> {
     }
   }
 
-  return {
-    "Modular Homes": 35,
-    Barndominiums: 114,
-    "House Kits": 269,
-    Cabins: 75,
-    "Tiny Homes": 9,
-    "A-Frames": 8,
-    "ADUs & Granny Pods": 4,
-    "Commercial Modular Buildings": 2,
-    "Prefab Homes": 1,
-    "Park Models": 1,
-  };
+  const counts: Record<string, number> = {};
+  for (const product of await getBombShelterProducts(true)) {
+    counts[product.category] = (counts[product.category] || 0) + 1;
+  }
+  return counts;
 }
 
 /**
@@ -906,7 +905,7 @@ export async function saveBombShelterProduct(
     value,
   }));
 
-  if (isSupabaseConfigured()) {
+  if (usesSupabaseProductCatalog()) {
     let findQuery = supabaseAdmin.from("products").select("id");
     if (isUuid) {
       findQuery = findQuery.or(`handle.eq.${filterSafe(lookupKey)},id.eq.${filterSafe(lookupKey)}`);
@@ -1065,7 +1064,7 @@ export async function saveBombShelterProduct(
  * Delete a product (Admin use)
  */
 export async function deleteBombShelterProduct(id: string): Promise<boolean> {
-  if (isSupabaseConfigured()) {
+  if (usesSupabaseProductCatalog()) {
     const clean = id.trim();
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(clean);
     try {

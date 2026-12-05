@@ -3,7 +3,7 @@ import { SubPageHeader } from "@/components/ui/SubPageHeader";
 
 export const metadata = {
   title: "Customer Reviews",
-  description: "Read customer experiences with Amish Built Cabins.",
+  description: "Read customer experiences with Amish Made Homes.",
 };
 
 export default function ReviewsPage() {

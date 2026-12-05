@@ -7,10 +7,10 @@ import { getProductsByCategory } from "@/lib/productStore";
 const config = CATALOG_CATEGORIES["steel-house-kits"];
 
 export const metadata: Metadata = {
-  title: config?.metaTitle || "Steel House Kits (Installed) | Amish Built Cabins",
+  title: config?.metaTitle || "Steel House Kits (Installed) | Amish Made Homes",
   description:
     config?.metaDescription ||
-    "Explore engineered steel house kits with nationwide delivery and installation options from Amish Built Cabins.",
+    "Explore engineered steel house kits with nationwide delivery and installation options from Amish Made Homes.",
 };
 
 export const dynamic = "force-dynamic";

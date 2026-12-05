@@ -37,7 +37,7 @@ const FOOTER_COLUMNS = [
   {
     title: "Company & Media",
     links: [
-      { label: "About Amish Built Cabins", href: "/about" },
+      { label: "About Amish Made Homes", href: "/about" },
       { label: "Technical Blogs", href: "/blogs" },
       { label: "Frequently Asked Questions", href: "/faqs" },
       { label: "Factory Video Gallery", href: "/videos" },
@@ -106,14 +106,18 @@ export function Footer({ initialSettings }: { initialSettings: BombShelterSettin
   }
 
   const phone = brandSettings?.phone || "812-595-4033";
-  const email = brandSettings?.email && !/bombshelters/i.test(brandSettings.email) ? brandSettings.email : "info@amishbuiltcabins.com";
+  const email =
+    brandSettings?.email &&
+    !/bombshelters|affordablehouses|amishbuiltcabins|amishmadehomes/i.test(brandSettings.email)
+      ? brandSettings.email
+      : "amishbuiltbuildings@gmail.com";
   const socialLinks = brandSettings?.social_links || brandSettings?.socialLinks || {};
   const footerColumns = Array.isArray(brandSettings?.footerColumns) && brandSettings.footerColumns.length
     ? brandSettings.footerColumns
     : FOOTER_COLUMNS;
   const footerLinks = Array.isArray(brandSettings?.footerLinks) ? brandSettings.footerLinks : [];
   const configuredCompanyName = brandSettings?.company_name || brandSettings?.companyName;
-  const companyName = !configuredCompanyName || /bombshelters/i.test(configuredCompanyName) ? "Amish Built Cabins" : configuredCompanyName;
+  const companyName = !configuredCompanyName || /bombshelters/i.test(configuredCompanyName) ? "Amish Made Homes" : configuredCompanyName;
 
   const dynamicSocials = [
     { label: "Facebook", icon: Facebook, href: socialLinks.facebook },
@@ -132,14 +136,13 @@ export function Footer({ initialSettings }: { initialSettings: BombShelterSettin
           {/* Brand & Blurb */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
             <Link href="/" className="inline-block group">
-              {/* 3D logo straight on black; a thin light outline keeps the dark "SHELTERS" readable */}
               <Image
-                src="/images/affordable/amish-built-cabins.webp"
-                alt="Amish Built Cabins"
-                width={720}
-                height={240}
+                src="/images/affordable/amish-made-homes.webp"
+                alt="Amish Made Homes"
+                width={1021}
+                height={233}
                 unoptimized
-                className="h-auto w-[220px] brightness-0 invert object-contain transition-transform group-hover:scale-[1.02]"
+                className="h-auto w-[265px] sm:w-[290px] max-w-full brightness-0 invert object-contain transition-transform group-hover:scale-[1.02]"
               />
               <span className="block text-[9px] font-display font-semibold uppercase tracking-[0.12em] whitespace-nowrap text-slate-300 mt-1.5">
                 {companyName}
@@ -275,7 +278,7 @@ export function Footer({ initialSettings }: { initialSettings: BombShelterSettin
           </div>
         </div>
         <p className="text-center text-[11px] text-slate-300 pb-5">
-          &copy; 2026 Amish Built Cabins. All rights reserved.
+          &copy; 2026 Amish Made Homes. All rights reserved.
         </p>
       </div>
     </footer>

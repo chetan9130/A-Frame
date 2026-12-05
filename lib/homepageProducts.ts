@@ -111,7 +111,7 @@ export function partitionHomepageProducts(products: HomepageProduct[]): Homepage
 
   const used = new Set<string>();
 
-  // 1. Amish Built Cabins Available Right Now (10 products): prioritize Affordable House Kits & under-$100k residential homes
+  // 1. Amish Made Homes Available Right Now (10 products): prioritize Affordable House Kits & under-$100k residential homes
   const affordablePool = [...residentialProducts].sort((a, b) => {
     const aAff = /affordable|budget|house kit/i.test(`${a.name} ${a.category}`) ? 1 : 0;
     const bAff = /affordable|budget|house kit/i.test(`${b.name} ${b.category}`) ? 1 : 0;

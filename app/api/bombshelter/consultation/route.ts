@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
     const rawNotes = validated.notes || validated.message || "";
 
     const detailParts = [
-      `[Amish Built Cabins Consultation] Selected Interest: ${selectedInterest}`,
+      `[Amish Made Homes Consultation] Selected Interest: ${selectedInterest}`,
       `Customer Phone: ${validated.phone}`,
       location ? `Location: ${location}` : null,
       validated.timeline ? `Timeline: ${validated.timeline}` : null,
@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
       project_type: selectedInterest,
       budget: validated.budget || null,
       enquiry_details: validated.enquiry_details || detailParts.join(" | "),
-      notes: rawNotes || "Inquiry received via Amish Built Cabins consultation form.",
+      notes: rawNotes || "Inquiry received via Amish Made Homes consultation form.",
       status: "NEW",
     });
 

@@ -466,7 +466,7 @@ select:focus-visible {
   margin: 1.5rem 0;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
-/* Amish Built Cabins: reference-led storefront presentation. */
+/* Amish Made Homes: reference-led storefront presentation. */
 .home-hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 480px; overflow: hidden; background: #112634; }
 .home-hero-image { object-fit: cover; object-position: 58% center; }
 .home-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #070e13d9, #0e182086 40%, transparent 72%); }
@@ -551,7 +551,7 @@ select:focus-visible {
   #featured-models, #financing { scroll-margin-top: 125px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .home-action { transition: none; } .home-action:hover { transform: none; } }
-/* Shared Amish Built Cabins catalog and detail-page system. */
+/* Shared Amish Made Homes catalog and detail-page system. */
 .catalog-page-heading { position: relative; isolation: isolate; overflow: hidden; background: #f7f5ef; border-bottom: 1px solid #dce7ef; }
 .catalog-heading-photo { position: absolute; inset: 0 0 0 55%; opacity: .9; }
 .catalog-heading-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #f7f5ef, transparent 65%); }

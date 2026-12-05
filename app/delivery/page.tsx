@@ -19,9 +19,9 @@ import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Nationwide Delivery & Crane Setting | Amish Built Cabins",
+  title: "Nationwide Delivery & Crane Setting | Amish Made Homes",
   description:
-    "Complete guide to nationwide Amish Built Cabins and modular home delivery, site preparation, foundation readiness, and professional crane setting.",
+    "Complete guide to nationwide Amish Made Homes and modular home delivery, site preparation, foundation readiness, and professional crane setting.",
 };
 
 export default function DeliveryPage() {
@@ -54,7 +54,7 @@ export default function DeliveryPage() {
     {
       step: "06",
       title: "Final Inspection & Walkthrough",
-      desc: "Every door, window, roof seal, and interior finish is inspected so your Amish Built Cabin or modular home is move-in ready.",
+      desc: "Every door, window, roof seal, and interior finish is inspected so your Amish Made Home or modular home is move-in ready.",
     },
   ];
 
@@ -89,7 +89,7 @@ export default function DeliveryPage() {
                 Engineered for Direct Property Delivery Across America
               </h2>
               <p className="mt-4 text-gray-700 leading-relaxed text-sm sm:text-base">
-                Delivering and setting a factory-crafted Amish Built Cabin or modular home requires careful logistical coordination. Amish Built Cabins coordinates the full journey — freight transit, DOT oversized transport permits, crane staging, and on-site placement.
+                Delivering and setting a factory-crafted Amish Made Home or modular home requires careful logistical coordination. Amish Made Homes coordinates the full journey — freight transit, DOT oversized transport permits, crane staging, and on-site placement.
               </p>
               <p className="mt-3 text-gray-700 leading-relaxed text-sm sm:text-base">
                 Whether you are installing on an urban residential lot, rural homestead, or isolated mountain ridge, our certified logistics network reaches all 50 states with zero guesswork.

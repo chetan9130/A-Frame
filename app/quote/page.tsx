@@ -33,66 +33,48 @@ interface ModelChoice {
   previewImage?: string;
 }
 
+const FALLBACK_MODEL_IMAGE = "/images/affordable/cabin-hero.webp";
+
 const DEFAULT_MODEL_CHOICES: ModelChoice[] = [
   {
-    id: "standard-bomb-1",
-    name: "Standard Subterranean Bomb Shelter",
-    category: "Bomb Shelters",
-    basePrice: 49900,
-    sqft: 200,
-    capacity: "6-8 Occupants",
-    desc: "ASTM A36 corrugated steel shell with Swiss NBC air filtration.",
-    previewImage: "/images/models/standard-bomb.jpg",
+    id: "tiny-tim-cabin-old-order-amish-rustic-build",
+    name: "Tiny Tim Cabin (Old Order Amish Rustic Build)",
+    category: "Wood Cabins",
+    basePrice: 29900,
+    sqft: 320,
+    capacity: "1 Bed / 1 Bath",
+    desc: "Handcrafted Old Order Amish rustic wood cabin with customizable shell and turnkey options.",
+    previewImage: "/images/affordable/cabin-hero.webp",
   },
   {
-    id: "storm-safe-1",
-    name: "Residential EF5 Storm Shelter",
-    category: "Storm Shelters",
-    basePrice: 14900,
-    sqft: 80,
-    capacity: "4-6 Occupants",
-    desc: "FEMA P-320 compliant above or below ground storm shelter.",
-    previewImage: "/images/models/storm-safe.jpg",
-  },
-  {
-    id: "safe-room-1",
-    name: "Interior Ballistic Safe Room",
-    category: "Safe Rooms",
-    basePrice: 24900,
-    sqft: 120,
-    capacity: "4-6 Occupants",
-    desc: "Level 4 ballistic panic room with biometric secure entrance.",
-    previewImage: "/images/models/safe-room.jpg",
-  },
-  {
-    id: "luxury-bunker-1",
-    name: "Luxury Subterranean Estate Bunker",
-    category: "Luxury Bunkers",
-    basePrice: 199900,
+    id: "modular-home-default",
+    name: "Amish Built Modular Home",
+    category: "Modular Homes",
+    basePrice: 99900,
     sqft: 1200,
-    capacity: "8-16 Occupants",
-    desc: "Autonomous multi-room bunker with kitchen & living suites.",
-    previewImage: "/images/models/luxury-bunker.jpg",
+    capacity: "2-3 Bed / 2 Bath",
+    desc: "Factory-built modular home delivered nationwide with customizable floor plans.",
+    previewImage: "/images/affordable/prefab.webp",
   },
   {
-    id: "steel-cabin-1",
-    name: "Resilient Modular Steel Cabin",
-    category: "Cabins",
-    basePrice: 89900,
-    sqft: 650,
-    capacity: "Family Living",
-    desc: "Class-A fire-resistant steel exterior with solar microgrid.",
-    previewImage: "/images/models/steel-cabin.jpg",
+    id: "tiny-home-default",
+    name: "Amish Built Tiny Home",
+    category: "Tiny Homes",
+    basePrice: 44900,
+    sqft: 380,
+    capacity: "1 Bed / 1 Bath",
+    desc: "Compact turnkey tiny home crafted for full-time living, guest suites, or rental income.",
+    previewImage: "/images/affordable/tiny.webp",
   },
   {
-    id: "steel-barndo-1",
-    name: "Hardened Steel Barndominium",
-    category: "Barndominiums",
-    basePrice: 129000,
-    sqft: 1600,
-    capacity: "Residential Estate",
-    desc: "Engineered rigid steel framing with integrated underground safe room.",
-    previewImage: "/images/models/barndominium.jpg",
+    id: "adu-guest-home-default",
+    name: "ADU & Backyard Guest Home",
+    category: "ADUs & Granny Pods",
+    basePrice: 64900,
+    sqft: 600,
+    capacity: "1-2 Bed / 1 Bath",
+    desc: "Thoughtfully designed accessory dwelling unit built for comfort and fast site installation.",
+    previewImage: "/images/affordable/adu.webp",
   },
 ];
 
@@ -211,7 +193,7 @@ export default function QuotePage() {
               .replace(/\s+/g, " ")
               .trim()
               .slice(0, 110) || "Custom engineered steel structure.",
-            previewImage: p.imageUrl || (Array.isArray(p.images) ? p.images[0] : undefined),
+            previewImage: p.imageUrl || p.primaryImage || p.primaryImageUrl || p.image || (Array.isArray(p.images) ? p.images[0] : undefined) || FALLBACK_MODEL_IMAGE,
           });
         }
       }
@@ -245,7 +227,7 @@ export default function QuotePage() {
         setModelChoices(combined);
       }
 
-      // Match requested model if passed
+      // Match requested model if passed; otherwise select the first real catalog model with a preview image
       if (requestedModel) {
         const norm = requestedModel.toLowerCase().trim();
         const normNoPrefix = norm.replace(/^the-/, "");
@@ -269,12 +251,12 @@ export default function QuotePage() {
                 const newModel: ModelChoice = {
                   id: p.id || p.slug || requestedModel,
                   name: p.name || p.title,
-                  category: p.category || "Bomb Shelters",
+                  category: p.category || "Modular Homes",
                   basePrice: Number(p.rawPrice || p.startingPrice || 49900),
                   sqft: Number(p.sqft || 300),
                   capacity: p.capacity || p.specs || "Custom Occupancy",
                   desc: (p.description || "").replace(/<[^>]*>?/gm, " ").trim().slice(0, 110),
-                  previewImage: p.imageUrl || (Array.isArray(p.images) ? p.images[0] : undefined),
+                  previewImage: p.imageUrl || (Array.isArray(p.images) ? p.images[0] : undefined) || FALLBACK_MODEL_IMAGE,
                 };
                 setModelChoices((prev) => [newModel, ...prev]);
                 setSelectedModel(newModel);
@@ -282,6 +264,12 @@ export default function QuotePage() {
             })
             .catch(() => {});
         }
+      } else if (fetchedChoices.length > 0) {
+        const defaultLive =
+          fetchedChoices.find((m) => m.previewImage && !/bomb/i.test(m.category)) ||
+          fetchedChoices.find((m) => m.previewImage) ||
+          fetchedChoices[0];
+        if (defaultLive) setSelectedModel(defaultLive);
       }
     });
   }, []);
@@ -468,7 +456,7 @@ export default function QuotePage() {
                 <div className="p-6 rounded-3xl bg-white border border-gray-200 shadow-sm space-y-5">
                   <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                     <span className="text-[11px] font-display font-bold uppercase tracking-wider text-gray-500">
-                      1. Selected Shelter Model
+                      1. Selected Home / Cabin Model
                     </span>
                     <button
                       type="button"
@@ -488,7 +476,7 @@ export default function QuotePage() {
                   {showModelPicker && (
                     <div className="p-3 bg-gray-50 rounded-2xl border border-gray-200 space-y-1.5 max-h-72 overflow-y-auto animate-in fade-in duration-150">
                       <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 px-2 py-1">
-                        Select Any Shelter or Blueprint:
+                        Select Any Home, Cabin, or Floor Plan:
                       </div>
                       {modelChoices.map((choice) => (
                         <button
@@ -524,23 +512,20 @@ export default function QuotePage() {
 
                   {/* Model Visual & Details */}
                   <div className="space-y-4">
-                    <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-white border border-gray-200/80 flex items-center justify-center p-2">
-                      {selectedModel.previewImage ? (
-                        <img
-                          src={selectedModel.previewImage}
-                          alt={selectedModel.name}
-                          className="w-full h-full object-contain"
-                          onError={(e) => {
-                            // Fallback if image fails to load
-                            (e.target as HTMLElement).style.display = "none";
-                          }}
-                        />
-                      ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center text-gray-400 gap-2 p-4 text-center">
-                          <Layers className="w-10 h-10 text-gray-300" />
-                          <span className="text-xs font-semibold">Engineered Blueprint &amp; Specs</span>
-                        </div>
-                      )}
+                    <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-gray-100 border border-gray-200/80 flex items-center justify-center">
+                      <img
+                        key={selectedModel.id}
+                        src={selectedModel.previewImage || FALLBACK_MODEL_IMAGE}
+                        alt={selectedModel.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          const img = e.currentTarget;
+                          if (!img.dataset.fallbackApplied) {
+                            img.dataset.fallbackApplied = "1";
+                            img.src = FALLBACK_MODEL_IMAGE;
+                          }
+                        }}
+                      />
                       <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#10263c]/85 backdrop-blur-sm text-white text-[10px] font-display font-bold uppercase tracking-wider">
                         {selectedModel.category}
                       </span>

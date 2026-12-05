@@ -7,7 +7,7 @@ import { Search, SlidersHorizontal } from "lucide-react";
 
 const HOME_TYPES = [
   { label: "All Types", href: "/models", value: "" },
-  { label: "Budget House Kits / Amish Built Cabins", href: "/house-kits", value: "House Kits" },
+  { label: "Budget House Kits / Amish Made Homes", href: "/house-kits", value: "House Kits" },
   { label: "Modular Homes", href: "/modular-homes", value: "Modular Homes" },
   { label: "Prefab Homes", href: "/prefab-homes", value: "Prefab Homes" },
   { label: "Barndominiums", href: "/barndominiums", value: "Barndominiums" },

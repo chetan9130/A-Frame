@@ -42,7 +42,7 @@ export default function VideoGalleryClient({ gallery, search, category, sort }: 
             <Link href="/" className="hover:underline">Home</Link><ChevronRight size={14} />Video tours
           </nav>
           <h1 className="font-display text-4xl font-bold leading-tight sm:text-6xl">Cabin &amp; Factory Video Tours</h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90">Step inside Amish-built cabins, explore floor plans, and see how our homes come together.</p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90">Step inside Amish Made Homes, explore floor plans, and see how our homes come together.</p>
           <form action="/videos" className="relative mt-7 flex max-w-xl gap-2 text-[#10263c]">
             {category && <input type="hidden" name="category" value={category} />}
             <input type="hidden" name="sort" value={sort} />

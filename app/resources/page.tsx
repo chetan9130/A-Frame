@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { RESOURCES } from "@/data/resources";
 
 export const metadata: Metadata = {
-  title: "Engineering Resources & Buyer Guides | Amish Built Cabins",
+  title: "Engineering Resources & Buyer Guides | Amish Made Homes",
   description:
     "Download technical guides, subterranean soil evaluation checklists, Swiss NBC maintenance manuals, and FEMA storm shelter standards.",
 };

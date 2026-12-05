@@ -88,11 +88,11 @@ function CustomerLoginForm() {
       <div className="text-center space-y-3">
         <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
           <Image
-            src="/images/affordable/amish-built-cabins.webp"
-            alt="Amish Built Cabins"
-            width={320}
-            height={80}
-            className="h-10 sm:h-11 w-auto mx-auto object-contain"
+            src="/images/affordable/amish-made-homes.webp"
+            alt="Amish Made Homes"
+            width={400}
+            height={91}
+            className="h-14 sm:h-16 w-auto mx-auto object-contain"
             priority
           />
         </Link>

@@ -49,7 +49,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
   const [mobileDropdown, setMobileDropdown] = useState<string | null>(null);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [brandSettings, setBrandSettings] = useState<BombShelterSettings | null>(initialSettings);
-  const [logoSrc, setLogoSrc] = useState<string>("/images/affordable/amish-built-cabins.webp");
+  const [logoSrc, setLogoSrc] = useState<string>("/images/affordable/amish-made-homes.webp");
   const [logoError, setLogoError] = useState(false);
 
   useEffect(() => {
@@ -61,7 +61,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
       if (rawLogo && !/bomb|logo\.png|newmodularlogo/i.test(rawLogo)) {
         setLogoSrc(rawLogo);
       } else {
-        setLogoSrc("/images/affordable/amish-built-cabins.webp");
+        setLogoSrc("/images/affordable/amish-made-homes.webp");
       }
     };
 
@@ -249,7 +249,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
       <div className="w-full bg-white text-[#10263c] border-b border-gray-200">
         <div className="site-container h-[72px] sm:h-[88px] lg:h-[96px] flex items-center justify-between gap-2 sm:gap-5 xl:gap-8">
           {/* Logo */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <Link href="/" className="inline-block group">
               {logoError ? (
                 <div className="flex items-center gap-2 py-1 select-none">
@@ -258,7 +258,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
                   </div>
                   <div className="flex flex-col">
                     <span className="font-display font-black text-lg sm:text-xl tracking-tighter text-[#10263c] leading-none">
-                      Amish Built <span className="text-[#996909]">Cabins</span>
+                      Amish Made <span className="text-[#996909]">Homes</span>
                     </span>
                     <span className="text-[9px] font-mono tracking-widest text-gray-500 uppercase mt-0.5">
                       Find your place to call home
@@ -268,20 +268,19 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
               ) : (
                 <Image
                   src={logoSrc}
-                  alt="Amish Built Cabins"
-                  width={720}
-                  height={240}
+                  alt="Amish Made Homes"
+                  width={1021}
+                  height={233}
                   priority
                   unoptimized
                   onError={() => {
-                    if (logoSrc !== "/images/affordable/amish-built-cabins.webp") {
-                      setLogoSrc("/images/affordable/amish-built-cabins.webp");
+                    if (logoSrc !== "/images/affordable/amish-made-homes.webp") {
+                      setLogoSrc("/images/affordable/amish-made-homes.webp");
                     } else {
                       setLogoError(true);
                     }
                   }}
-                  // The spark sits above the lettering, so nudge up ~18% to centre the letters on the row
-                  className="h-12 xs:h-14 sm:h-16 lg:h-[72px] xl:h-[76px] w-auto max-w-[150px] xs:max-w-[180px] sm:max-w-none object-contain object-left transition-transform group-hover:scale-[1.02]"
+                  className="h-12 xs:h-14 sm:h-16 lg:h-[74px] xl:h-[80px] w-auto max-w-[215px] xs:max-w-[245px] sm:max-w-[290px] lg:max-w-[330px] xl:max-w-[365px] object-contain object-left transition-transform group-hover:scale-[1.02]"
                 />
               )}
             </Link>

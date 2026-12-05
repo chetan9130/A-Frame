@@ -57,14 +57,14 @@ const now = () => new Date().toISOString();
 
 export const DEFAULT_SETTINGS: BombShelterSettings = {
   id: BOMBSHELTER_SETTINGS_ID,
-  company_name: "Amish Built Cabins",
-  companyName: "Amish Built Cabins",
+  company_name: "Amish Made Homes",
+  companyName: "Amish Made Homes",
   phone: "812-595-4033",
   emergency_hotline: "812-595-4033",
-  email: "info@amishbuiltcabins.com",
+  email: "amishbuiltbuildings@gmail.com",
   address: "Indiana Manufacturing Plant & Nationwide Delivery",
-  logo_url: "/images/affordable/amish-built-cabins.webp",
-  logoUrl: "/images/affordable/amish-built-cabins.webp",
+  logo_url: "/images/affordable/amish-made-homes.webp",
+  logoUrl: "/images/affordable/amish-made-homes.webp",
   faviconUrl: "/favicon.png",
   banner_message: "Factory-Direct Affordable Modular Homes, Prefab Cabins & ADUs — Nationwide Delivery & Turnkey Support.",
   announcementText: "Factory-Direct Affordable Modular Homes, Prefab Cabins & ADUs — Nationwide Delivery & Turnkey Support.",
@@ -98,7 +98,7 @@ export const DEFAULT_SETTINGS: BombShelterSettings = {
   footerText: "America's trusted direct manufacturer network for affordable modular homes, prefab cabins, ADUs, and custom floor plans delivered nationwide.",
   ctaLabel: "Get a Quote",
   ctaLink: "/quote",
-  defaultSeoTitle: "Amish Built Cabins | Modular Homes, Prefab Cabins & Custom Floor Plans",
+  defaultSeoTitle: "Amish Made Homes | Modular Homes, Prefab Cabins & Custom Floor Plans",
   defaultMetaDescription: "Explore thoughtfully designed modular homes, prefab cabins, ADUs, and custom floor plans with transparent factory-direct pricing and nationwide delivery.",
   updated_at: now(),
 };
@@ -115,8 +115,21 @@ function normalizeSettings(row: Record<string, any>, fallback: BombShelterSettin
   const companyName = pick(source.company_name, source.companyName, fallback.companyName)!;
   const configuredLogoUrl = pick(source.logo_url, source.logoUrl, fallback.logoUrl)!;
   // Replace logos saved by the previous ModularHome/BombShelter setup with the
-  // current Amish Built Cabins brand asset. Both header and footer consume this value.
-  const logoUrl = ["/bomb_logo.png", "/newmodularlogo.png", "/logo.png", "/bombshelters-logo-header.png", "/bombshelters-logo.png"].includes(configuredLogoUrl)
+  // current Amish Made Homes brand asset. Both header and footer consume this value.
+  const logoUrl = [
+    "/images/affordable/affordable-houses-logo.png",
+    "/images/affordable/amish-built-cabins.webp",
+    "/images/affordable/logo-transparent.webp",
+    "/images/affordable/logo-transparent.png",
+    "/images/affordable/logo.webp",
+    "/images/affordable/logo.png",
+    "/images/affordable/heritage-logo.webp",
+    "/bomb_logo.png",
+    "/newmodularlogo.png",
+    "/logo.png",
+    "/bombshelters-logo-header.png",
+    "/bombshelters-logo.png",
+  ].includes(configuredLogoUrl)
     ? DEFAULT_SETTINGS.logoUrl
     : configuredLogoUrl;
   const bannerMessage = pick(source.announcement_text, source.banner_message, source.announcementText, fallback.announcementText)!;
@@ -134,7 +147,10 @@ function normalizeSettings(row: Record<string, any>, fallback: BombShelterSettin
     phone: pick(source.phone, fallback.phone)!,
     emergency_hotline: pick(source.emergency_hotline, source.emergencyHotline, fallback.emergency_hotline)!,
     emergencyHotline: pick(source.emergency_hotline, source.emergencyHotline, fallback.emergency_hotline)!,
-    email: pick(source.email, fallback.email)!.replace(/@affordablehouses\.com$/i, "@amishbuiltcabins.com"),
+    email: pick(source.email, fallback.email)!.replace(
+      /^info@(affordablehouses|amishbuiltcabins|amishmadehomes)\.com$/i,
+      "amishbuiltbuildings@gmail.com"
+    ),
     address: pick(source.address, fallback.address)!,
     logo_url: logoUrl,
     logoUrl,

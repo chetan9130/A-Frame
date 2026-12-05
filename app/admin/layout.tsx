@@ -68,8 +68,8 @@ function getStoredLastActivity(): number {
 }
 
 function getAdminPageTitle(pathname: string): string {
-  if (!pathname || pathname === "/admin") return "Admin Dashboard | Amish Built Cabins";
-  if (pathname === "/admin/login") return "Admin Sign In | Amish Built Cabins";
+  if (!pathname || pathname === "/admin") return "Admin Dashboard | Amish Made Homes";
+  if (pathname === "/admin/login") return "Admin Sign In | Amish Made Homes";
   if (pathname === "/admin/products") return "Home Models Catalog | Admin Dashboard";
   if (pathname === "/admin/products/new") return "New Home Model | Admin Dashboard";
   if (pathname.startsWith("/admin/products/")) return "Edit Home Model | Admin Dashboard";
@@ -105,7 +105,7 @@ function getAdminPageTitle(pathname: string): string {
   if (pathname === "/admin/users") return "Clearance Users & Roles | Admin Dashboard";
   if (pathname === "/admin/security") return "Security & DEFCON Lockout | Admin Dashboard";
   if (pathname === "/admin/logs") return "Activity Audit Logs | Admin Dashboard";
-  return "Amish Built Cabins Admin";
+  return "Amish Made Homes Admin";
 }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -403,7 +403,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <div className="fixed inset-0 w-screen h-screen bg-[#f7f5ef] flex flex-col text-[#10263c] font-sans selection:bg-[#996909] selection:text-white overflow-hidden z-10 antialiased">
-      {/* Imminent Expiration Warning Banner (Amish Built Cabins Gold & Navy) */}
+      {/* Imminent Expiration Warning Banner (Amish Made Homes Gold & Navy) */}
       {isExpiringSoon && (
         <div className="bg-[#996909] text-white px-4 py-2 text-xs font-black flex items-center justify-between shadow-md shrink-0 z-50 animate-pulse">
           <div className="flex items-center gap-2">
@@ -440,13 +440,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           {/* Brand Header */}
           <div className="h-20 flex items-center justify-between px-6 border-b border-[#a17b39]/25 bg-[#0b223a] shrink-0">
             <Link href="/admin" className="flex items-center gap-3 group">
-              <div className="bg-white px-3 py-1.5 rounded-xl border border-[#f0c25d]/40 shadow-xs group-hover:scale-102 transition-transform">
+              <div className="bg-white px-3.5 py-2 rounded-xl border border-[#f0c25d]/40 shadow-xs group-hover:scale-102 transition-transform">
                 <Image
-                  src="/images/affordable/amish-built-cabins.webp"
-                  alt="Amish Built Cabins Admin"
-                  width={160}
-                  height={36}
-                  className="h-7 sm:h-8 w-auto object-contain"
+                  src="/images/affordable/amish-made-homes.webp"
+                  alt="Amish Made Homes Admin"
+                  width={220}
+                  height={50}
+                  className="h-10 sm:h-11 w-auto object-contain"
                   priority
                   unoptimized
                 />

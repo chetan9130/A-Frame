@@ -312,7 +312,7 @@ export default function AdminSettingsPage() {
               type="text"
               value={settings.companyName || ""}
               onChange={(e) => setSettings({ ...settings, companyName: e.target.value })}
-              placeholder="e.g. Amish Built Cabins"
+              placeholder="e.g. Amish Made Homes"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
             />
           </div>
@@ -364,7 +364,7 @@ export default function AdminSettingsPage() {
               type="email"
               value={settings.email || ""}
               onChange={(e) => setSettings({ ...settings, email: e.target.value })}
-              placeholder="info@amishbuiltcabins.com"
+              placeholder="amishbuiltbuildings@gmail.com"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
             />
           </div>
@@ -542,7 +542,7 @@ export default function AdminSettingsPage() {
               rows={3}
               value={settings.footerText || ""}
               onChange={(e) => setSettings({ ...settings, footerText: e.target.value })}
-              placeholder="Amish Built Cabins leads the American prefabricated housing movement..."
+              placeholder="Amish Made Homes leads the American prefabricated housing movement..."
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium leading-relaxed"
             />
             <p className="text-[11px] text-[#415a6b] mt-1">Appears underneath the brand logo in the website footer.</p>
@@ -596,7 +596,7 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.defaultSeoTitle || ""}
                 onChange={(e) => setSettings({ ...settings, defaultSeoTitle: e.target.value })}
-                placeholder="Amish Built Cabins | Modern Homes. A Smarter Way to Build."
+                placeholder="Amish Made Homes | Modern Homes. A Smarter Way to Build."
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] font-medium"
               />
             </div>
@@ -644,7 +644,7 @@ export default function AdminSettingsPage() {
                 Active Sender Address
               </span>
               <span className="text-xs font-mono font-bold text-[#10263c] break-all">
-                {emailInfo?.fromEmail || "Amish Built Cabins <onboarding@resend.dev>"}
+                {emailInfo?.fromEmail || "Amish Made Homes <onboarding@resend.dev>"}
               </span>
             </div>
 

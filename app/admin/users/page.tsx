@@ -314,7 +314,7 @@ export default function AdminUsersPage() {
                   type="email"
                   required
                   disabled={!!editingUser}
-                  placeholder="name@amishbuiltcabins.com"
+                  placeholder="name@amishmadehomes.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-mono disabled:opacity-60"

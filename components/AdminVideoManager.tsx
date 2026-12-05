@@ -107,7 +107,7 @@ export default function AdminVideoManager() {
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
 
   // Dynamic Domain configuration for copying SEO links
-  const [currentDomain, setCurrentDomain] = useState("https://amishbuiltcabins.com");
+  const [currentDomain, setCurrentDomain] = useState("https://amishmadehomes.com");
   const [copyDomainMode, setCopyDomainMode] = useState<"current" | "production" | "relative">("current");
 
   useEffect(() => {
@@ -574,7 +574,7 @@ export default function AdminVideoManager() {
   const getFullVideoUrl = (slugText: string, mode: "current" | "production" | "relative" = copyDomainMode) => {
     const clean = slugText || "tour";
     if (mode === "relative") return `/videos/${clean}`;
-    if (mode === "production") return `https://amishbuiltcabins.com/videos/${clean}`;
+    if (mode === "production") return `https://amishmadehomes.com/videos/${clean}`;
     return `${currentDomain}/videos/${clean}`;
   };
 
@@ -921,7 +921,7 @@ export default function AdminVideoManager() {
                 className="bg-transparent font-medium text-[#10263c] focus:outline-none cursor-pointer pr-1"
               >
                 <option value="current">Current Host ({currentDomain.replace(/^https?:\/\//, "")})</option>
-                <option value="production">Production (amishbuiltcabins.com)</option>
+                <option value="production">Production (amishmadehomes.com)</option>
                 <option value="relative">Relative Path (/videos/...)</option>
               </select>
             </div>

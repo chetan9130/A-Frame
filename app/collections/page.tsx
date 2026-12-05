@@ -12,9 +12,9 @@ import { getBombShelterCollections } from "@/lib/collectionsStore";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Curated Home, Cabin & House Kit Collections | Amish Built Cabins",
+  title: "Curated Home, Cabin & House Kit Collections | Amish Made Homes",
   description:
-    "Browse curated collections of budget-friendly house kits, modular homes, prefab homes, Amish-built cabins, barndominiums, tiny homes, park models, and ADUs.",
+    "Browse curated collections of budget-friendly house kits, modular homes, prefab homes, Amish Made Homes, barndominiums, tiny homes, park models, and ADUs.",
 };
 
 export default async function CollectionsPage() {

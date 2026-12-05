@@ -119,11 +119,11 @@ function CustomerSignupForm() {
       <div className="text-center space-y-3">
         <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
           <Image
-            src="/images/affordable/amish-built-cabins.webp"
-            alt="Amish Built Cabins"
-            width={320}
-            height={80}
-            className="h-10 sm:h-11 w-auto mx-auto object-contain"
+            src="/images/affordable/amish-made-homes.webp"
+            alt="Amish Made Homes"
+            width={400}
+            height={91}
+            className="h-14 sm:h-16 w-auto mx-auto object-contain"
             priority
           />
         </Link>
@@ -272,7 +272,7 @@ function CustomerSignupForm() {
             className="mt-1 rounded border-gray-300 text-[#996909] focus:ring-[#996909] cursor-pointer"
           />
           <label htmlFor="terms" className="text-xs text-gray-600 cursor-pointer">
-            I agree to Amish Built Cabins{" "}
+            I agree to Amish Made Homes{" "}
             <Link href="/terms-of-service" className="text-[#996909] font-semibold hover:underline">
               Terms of Service
             </Link>{" "}

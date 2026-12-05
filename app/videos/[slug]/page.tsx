@@ -18,10 +18,10 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const vid = await getBombShelterVideoBySlug(params.slug);
-  if (!vid) return { title: "Video Not Found | Amish Built Cabins" };
+  if (!vid) return { title: "Video Not Found | Amish Made Homes" };
 
   return {
-    title: `${vid.title} | Amish Built Cabins Video Tours`,
+    title: `${vid.title} | Amish Made Homes Video Tours`,
     description: (vid.description || "").slice(0, 160),
     openGraph: {
       title: vid.title,
@@ -116,7 +116,7 @@ export default async function VideoDetailPage({ params }: PageProps) {
               </h2>
               <div className="text-sm text-[#415a6b] leading-relaxed whitespace-pre-line break-words">
                 {vid.description ||
-                  "Watch this full home walkthrough and factory tour from Amish Built Cabins. Contact our team for pricing, floor plans, and nationwide delivery options."}
+                  "Watch this full home walkthrough and factory tour from Amish Made Homes. Contact our team for pricing, floor plans, and nationwide delivery options."}
               </div>
             </div>
           </div>

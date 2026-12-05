@@ -24,7 +24,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const res = RESOURCES.find((r) => r.slug === params.slug);
-  if (!res) return { title: "Resource Not Found | Amish Built Cabins" };
+  if (!res) return { title: "Resource Not Found | Amish Made Homes" };
 
   return {
     title: `${res.title} | Technical Documentation`,
@@ -63,7 +63,7 @@ export default function ResourceDetailPage({ params }: PageProps) {
             </h2>
 
             <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-              {res.description} This publication has been released by the Amish Built Cabins Technical Advisory Board for certified contractors, site excavation crews, and private homeowners seeking compliance with international structural defense codes.
+              {res.description} This publication has been released by the Amish Made Homes Technical Advisory Board for certified contractors, site excavation crews, and private homeowners seeking compliance with international structural defense codes.
             </p>
 
             <div className="p-6 rounded-xl bg-white border border-gray-200 space-y-3">

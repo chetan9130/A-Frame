@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { SubPageHeader } from "@/components/ui/SubPageHeader";
 
 export const metadata: Metadata = {
-  title: "Lifetime Structural Warranty & Protection | Amish Built Cabins",
+  title: "Lifetime Structural Warranty & Protection | Amish Made Homes",
   description: "Comprehensive details on our Lifetime Structural Steel Warranty, 100-year subterranean corrosion protection, and equipment coverage.",
 };
 
@@ -24,7 +24,7 @@ export default function WarrantyPage() {
 
           <h3 className="font-display font-bold text-xl uppercase text-[#10263c]">1. Lifetime Structural Steel Shell Warranty</h3>
           <p>
-            Amish Built Cabins warrants the structural steel shell and welded seams of all subterranean bunkers and steel residences against structural collapse, seam separation, or catastrophic failure for the lifetime of the original property installation.
+            Amish Made Homes warrants the structural steel shell and welded seams of all subterranean bunkers and steel residences against structural collapse, seam separation, or catastrophic failure for the lifetime of the original property installation.
           </p>
 
           <h3 className="font-display font-bold text-xl uppercase text-[#10263c]">2. 100-Year Subterranean Corrosion Protection</h3>
@@ -44,7 +44,7 @@ export default function WarrantyPage() {
 
           <h3 className="font-display font-bold text-xl uppercase text-[#10263c]">5. Warranty Claim Support</h3>
           <p>
-            For warranty claims or cathodic inspection scheduling, contact our engineering service desk at <strong>support@amishbuiltcabins.com</strong> or call <strong>812-595-4033</strong>.
+            For warranty claims or cathodic inspection scheduling, contact our engineering service desk at <strong>amishbuiltbuildings@gmail.com</strong> or call <strong>812-595-4033</strong>.
           </p>
         </div>
       </section>

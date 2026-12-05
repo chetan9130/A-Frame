@@ -28,11 +28,11 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const col = await getBombShelterCollectionBySlug(params.slug);
   if (!col || String(col.status || "").toUpperCase() === "DRAFT") {
-    return { title: "Collection Not Found | Amish Built Cabins" };
+    return { title: "Collection Not Found | Amish Made Homes" };
   }
 
   return {
-    title: `${col.name} Collection | Amish Built Cabins`,
+    title: `${col.name} Collection | Amish Made Homes`,
     description: (col.description || "").slice(0, 160),
     openGraph: {
       title: col.name,

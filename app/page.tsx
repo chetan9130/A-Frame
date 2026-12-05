@@ -52,7 +52,7 @@ export default async function HomePage() {
       {/* 4. Shop by Category (All 12 Categories) */}
       <ShopByCategory />
 
-      {/* 5. Amish Built Cabins & Budget Homes Available Right Now */}
+      {/* 5. Amish Made Homes & Budget Homes Available Right Now */}
       <AffordableHousesSection
         models={buckets.affordableNow}
         totalAffordableCount={buckets.categoryCounts["budget-kits"] || buckets.affordableNow.length}

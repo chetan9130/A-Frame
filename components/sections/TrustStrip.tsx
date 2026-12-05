@@ -9,7 +9,7 @@ const benefits = [
 ];
 
 export function TrustStrip() {
-  return <section className="home-benefits" aria-label="The Amish Built Cabins difference"><div className="site-container home-benefits-grid">
+  return <section className="home-benefits" aria-label="The Amish Made Homes difference"><div className="site-container home-benefits-grid">
     {benefits.map(({ Icon, title, description }) => <div className="home-benefit" key={title}><Icon size={33} strokeWidth={1.6} aria-hidden="true" /><div><h2>{title}</h2><p>{description}</p></div></div>)}
   </div></section>;
 }

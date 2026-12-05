@@ -38,7 +38,7 @@ export async function FeaturedModels({
         <SectionHeading
           title="Homes Available"
           highlight="Right Now"
-          subtitle="Move-in ready and quick-ship modular homes, prefabs, barndominiums, and Amish built cabins nationwide."
+          subtitle="Move-in ready and quick-ship modular homes, prefabs, barndominiums, and Amish Made Homes nationwide."
           linkLabel={`View All Models (${modelsToDisplay.length.toLocaleString("en-US")})`}
           linkHref="/models"
         />

@@ -30,7 +30,7 @@ const EXTENDED_FAQS: CategorizedFaq[] = [
   {
     category: "General & Craftsmanship",
     id: "gen-1",
-    question: "How are Amish Built Cabins and modular homes constructed?",
+    question: "How are Amish Made Homes and modular homes constructed?",
     answer:
       "Our cabins and modular homes are built indoors in climate-controlled American facilities using quality structural lumber, heavy-gauge fasteners, and precision joinery. Building indoors protects materials from weather exposure and ensures consistent quality from framing to interior trim.",
   },
@@ -44,7 +44,7 @@ const EXTENDED_FAQS: CategorizedFaq[] = [
   {
     category: "General & Craftsmanship",
     id: "gen-3",
-    question: "Are Amish Built Cabins designed for year-round, four-season living?",
+    question: "Are Amish Made Homes designed for year-round, four-season living?",
     answer:
       "Yes. Our modular homes, cabins, barndominiums, and ADUs are engineered for four-season residential comfort with high R-value insulation packages, energy-efficient double-pane windows, durable metal or architectural shingle roofing, and full HVAC systems.",
   },
@@ -62,7 +62,7 @@ const EXTENDED_FAQS: CategorizedFaq[] = [
     id: "inst-2",
     question: "Do you deliver nationwide across the United States?",
     answer:
-      "Yes. Amish Built Cabins coordinates nationwide freight delivery and crane setting across the continental United States. Before delivery, our logistics team reviews your property access, driveway width, and utility staging so setup goes smoothly.",
+      "Yes. Amish Made Homes coordinates nationwide freight delivery and crane setting across the continental United States. Before delivery, our logistics team reviews your property access, driveway width, and utility staging so setup goes smoothly.",
   },
   {
     category: "Site Prep & Delivery",
@@ -85,7 +85,7 @@ const EXTENDED_FAQS: CategorizedFaq[] = [
     id: "air-2",
     question: "Can I submit my own floor plan or purchase construction blueprints?",
     answer:
-      "Yes. You can browse our Floor Plan Store for ready-to-build architectural blueprints or upload your own floor plan sketch or CAD file for a custom Amish Built Cabins estimate.",
+      "Yes. You can browse our Floor Plan Store for ready-to-build architectural blueprints or upload your own floor plan sketch or CAD file for a custom Amish Made Homes estimate.",
   },
 
   // Permits & Zoning
@@ -108,7 +108,7 @@ const EXTENDED_FAQS: CategorizedFaq[] = [
   {
     category: "Pricing & Financing",
     id: "price-1",
-    question: "What is the starting price for an Amish Built Cabin or modular home?",
+    question: "What is the starting price for an Amish Made Home or modular home?",
     answer:
       "Compact cabins, tiny homes, and house kits start around $35,000–$65,000, while turnkey modular homes, prefab homes, and barndominiums range from $85,000 to $350,000+ depending on square footage, finish tier, and delivery distance.",
   },
@@ -167,8 +167,8 @@ export default function FaqsPage() {
             return {
               category,
               id: item.id,
-              question: String(item.question || "").replace(/BombShelters?\.com|BombShelters/gi, "Amish Built Cabins"),
-              answer: String(item.answer || "").replace(/BombShelters?\.com|BombShelters/gi, "Amish Built Cabins"),
+              question: String(item.question || "").replace(/BombShelters?\.com|BombShelters/gi, "Amish Made Homes"),
+              answer: String(item.answer || "").replace(/BombShelters?\.com|BombShelters/gi, "Amish Made Homes"),
             };
           });
           setFaqsList(dynamicList);
@@ -194,7 +194,7 @@ export default function FaqsPage() {
         badge="KNOWLEDGE BASE"
         title="FREQUENTLY ASKED"
         highlight="QUESTIONS"
-        description="Clear answers covering Amish Built Cabins craftsmanship, modular home delivery, foundations, customization, permits, and financing."
+        description="Clear answers covering Amish Made Homes craftsmanship, modular home delivery, foundations, customization, permits, and financing."
         breadcrumbs={[{ label: "FAQs" }]}
       />
 
@@ -296,7 +296,7 @@ export default function FaqsPage() {
                 Have a specific site engineering question?
               </h4>
               <p className="text-xs text-gray-600 mt-0.5">
-                Our Amish Built Cabins home specialists are available to review your project plans directly.
+                Our Amish Made Homes home specialists are available to review your project plans directly.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">

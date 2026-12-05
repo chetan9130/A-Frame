@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
               },
             ],
             attribution: {
-              source: "Amish Built Cabins",
+              source: "Amish Made Homes",
               lead_id: lead.id,
               plan_slug: v.plan_slug || "",
             },

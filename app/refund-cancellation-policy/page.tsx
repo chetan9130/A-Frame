@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { SubPageHeader } from "@/components/ui/SubPageHeader";
 
 export const metadata: Metadata = {
-  title: "Refund & Cancellation Policy | Amish Built Cabins",
+  title: "Refund & Cancellation Policy | Amish Made Homes",
   description: "Terms governing custom structural steel manufacturing deposits, engineering drafting fees, and cancellation milestones.",
 };
 
@@ -24,7 +24,7 @@ export default function RefundCancellationPolicyPage() {
 
           <h3 className="font-display font-bold text-xl uppercase text-[#10263c]">1. Custom Capital Manufacturing Nature</h3>
           <p>
-            Every bomb shelter, storm bunker, and hardened steel cabin produced by Amish Built Cabins is a custom-engineered, build-to-order structural asset fabricated to specific soil, threat, and parcel dimensions. Because raw ASTM steel is laser-cut and welded specifically for each order, cancellation terms reflect committed manufacturing milestones.
+            Every bomb shelter, storm bunker, and hardened steel cabin produced by Amish Made Homes is a custom-engineered, build-to-order structural asset fabricated to specific soil, threat, and parcel dimensions. Because raw ASTM steel is laser-cut and welded specifically for each order, cancellation terms reflect committed manufacturing milestones.
           </p>
 
           <h3 className="font-display font-bold text-xl uppercase text-[#10263c]">2. Preliminary Consultation &amp; Drafting Phase</h3>
@@ -44,7 +44,7 @@ export default function RefundCancellationPolicyPage() {
 
           <h3 className="font-display font-bold text-xl uppercase text-[#10263c]">4. Defect &amp; Warranty Remediations</h3>
           <p>
-            In the rare event that a shelter does not meet contracted structural specifications, Amish Built Cabins will immediately repair, replace, or rectify the issue under our Lifetime Structural Warranty.
+            In the rare event that a shelter does not meet contracted structural specifications, Amish Made Homes will immediately repair, replace, or rectify the issue under our Lifetime Structural Warranty.
           </p>
         </div>
       </section>

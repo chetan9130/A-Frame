@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 import { requireBombShelterAdminRole } from "@/lib/auth";
-import { isSupabaseConfigured, supabaseAdmin } from "@/lib/supabase";
-import { getBombShelterProducts } from "@/lib/productStore";
+import { supabaseAdmin } from "@/lib/supabase";
+import { getBombShelterProducts, usesSupabaseProductCatalog } from "@/lib/productStore";
 
 export const dynamic = "force-dynamic";
 
 export async function POST() {
   const auth = await requireBombShelterAdminRole(["SUPER_ADMIN", "CONTENT_ADMIN", "BOMBSHELTERS_ADMIN"]);
   if (auth instanceof NextResponse) return auth;
-  if (!isSupabaseConfigured()) {
+  if (!usesSupabaseProductCatalog()) {
     const products = await getBombShelterProducts(true);
     return NextResponse.json({
       success: true,

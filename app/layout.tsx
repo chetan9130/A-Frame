@@ -42,14 +42,14 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getBombShelterSettings();
   const title = settings.defaultSeoTitle && !/bomb|bunker|shelter/i.test(settings.defaultSeoTitle) ? brandText(settings.defaultSeoTitle) : `${BRAND_NAME} | Modular, Prefab & Tiny Homes`;
   const description = settings.defaultMetaDescription && !/bomb|bunker|blast/i.test(settings.defaultMetaDescription) ? brandText(settings.defaultMetaDescription) : BRAND_DESCRIPTION;
-  const favicon = "/images/affordable/heritage-icon.png";
+  const favicon = "/favicon.png";
 
   return {
-    metadataBase: new URL("https://amishbuiltcabins.com"),
+    metadataBase: new URL("https://amishmadehomes.com"),
     title,
     description,
     keywords: [
-      "Amish Built Cabins",
+      "Amish Made Homes",
       "modular homes",
       "prefab homes",
       "tiny homes",
@@ -63,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: "en_US",
-      url: "https://amishbuiltcabins.com",
+      url: "https://amishmadehomes.com",
       siteName: BRAND_NAME,
       title,
       description,
@@ -72,7 +72,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: "/images/affordable/cabin-hero.webp",
           width: 1200,
           height: 630,
-          alt: "Amish Built Cabins timber cabin at sunset",
+          alt: "Amish Made Homes timber cabin at sunset",
         },
       ],
     },
@@ -96,11 +96,11 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://amishbuiltcabins.com/#organization",
-      "name": "Amish Built Cabins",
-      "url": "https://amishbuiltcabins.com",
-      "logo": "https://amishbuiltcabins.com/images/affordable/amish-built-cabins.webp",
-      "description": "Explore affordable modular homes, prefab homes, Amish built cabins, tiny homes, barndominiums, and house kits delivered nationwide.",
+      "@id": "https://amishmadehomes.com/#organization",
+      "name": "Amish Made Homes",
+      "url": "https://amishmadehomes.com",
+      "logo": "https://amishmadehomes.com/images/affordable/amish-made-homes.webp",
+      "description": "Explore affordable modular homes, prefab homes, Amish Made Homes, tiny homes, barndominiums, and house kits delivered nationwide.",
       "telephone": "+1-812-595-4033",
       "address": {
         "@type": "PostalAddress",
@@ -124,7 +124,7 @@ export default async function RootLayout({
       {
         ...organization,
         name: BRAND_NAME,
-        logo: new URL(BRAND_LOGO, "https://amishbuiltcabins.com").toString(),
+        logo: new URL(BRAND_LOGO, "https://amishmadehomes.com").toString(),
         telephone: initialSettings.phone,
         address: { ...organization.address, streetAddress: initialSettings.address },
       },

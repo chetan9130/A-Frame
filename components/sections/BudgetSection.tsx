@@ -46,7 +46,7 @@ export function BudgetSection({
         <SectionHeading
           title="Find a Home in"
           highlight="Your Budget"
-          subtitle="Explore engineered Amish built cabins, modular homes, and building kits matched to your target price range."
+          subtitle="Explore engineered Amish Made Homes, modular homes, and building kits matched to your target price range."
           linkLabel="Explore All Price Ranges"
           linkHref="/pricing"
         />

@@ -336,7 +336,7 @@ export function mapDatabaseBlog(row: any): BombShelterBlogPost {
     publishedAt: publishedAt || undefined,
     created_at: createdAt,
     updated_at: item.updated_at || createdAt,
-    author: item.author || migratedMatch?.author || "Amish Built Cabins Team",
+    author: item.author || migratedMatch?.author || "Amish Made Homes Team",
     seoTitle: item.seo_title || meta.seoTitle || item.seoTitle || migratedMatch?.seoTitle || `${item.title || "Article"} | Guide`,
     metaDescription: item.seo_description || meta.metaDescription || item.metaDescription || summary,
     embeddedVideoUrl:
@@ -528,7 +528,7 @@ export async function saveBombShelterBlog(
     image_url: imageUrl,
     image: imageUrl,
     featuredImage: imageUrl,
-    author: blog.author || "Amish Built Cabins Team",
+    author: blog.author || "Amish Made Homes Team",
     status,
     published: isPublished,
     published_at: publishedAt || blog.created_at || now,

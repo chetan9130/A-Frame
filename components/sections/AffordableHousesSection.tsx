@@ -21,13 +21,13 @@ export function AffordableHousesSection({
     >
       <div className="site-container">
         <SectionHeading
-          title="Amish Built Cabins"
+          title="Amish Made Homes"
           highlight="Available Right Now"
           subtitle="Budget-friendly house kits, low-cost modular residences, and value-engineered homes ready for nationwide delivery."
           linkLabel={
             totalAffordableCount > 0
-              ? `View All Amish Built Cabins (${totalAffordableCount.toLocaleString("en-US")})`
-              : "View All Amish Built Cabins"
+              ? `View All Amish Made Homes (${totalAffordableCount.toLocaleString("en-US")})`
+              : "View All Amish Made Homes"
           }
           linkHref="/house-kits"
         />

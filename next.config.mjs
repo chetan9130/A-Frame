@@ -1,4 +1,7 @@
+import { createRequire } from "node:module";
 import { URL } from "node:url";
+
+const shelterImageLogos = createRequire(import.meta.url)("./config/shelter-image-logos.json");
 
 // Pin the Supabase image host to this project instead of allowing every *.supabase.co tenant.
 function supabaseHost() {
@@ -68,7 +71,7 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    return [
+    const aliases = [
       {
         source: "/api/admin/:path*",
         destination: "/api/bombshelter/admin/:path*",
@@ -142,6 +145,14 @@ const nextConfig = {
         destination: "/models/:slug",
       },
     ];
+    return {
+      beforeFiles: Object.keys(shelterImageLogos).map((filename) => ({
+        source: `/images/shelter-plans/${filename}`,
+        destination: `/branded-shelter-images/${filename}`,
+      })),
+      afterFiles: aliases,
+      fallback: [],
+    };
   },
 };
 

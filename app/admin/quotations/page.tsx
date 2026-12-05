@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { currentBrandName } from "@/config/brand";
 import {
   FileSpreadsheet,
   Search,
@@ -81,7 +82,7 @@ export default function AdminQuotationsPage() {
         "Estimated Cost": quote.estimated_amount ?? quote.estimatedAmount ?? "",
         Status: quote.status || "PENDING",
         Timeline: quote.timeline || "",
-        Source: quote.source || "",
+        Source: currentBrandName(quote.source || "Amish Made Homes"),
         "Submitted Date": quote.created_at || quote.createdAt || "",
         "Assigned To": quote.assigned_to || quote.assignedTo || "",
         "Follow-up Date": quote.follow_up_date || quote.followUpDate || "",
@@ -392,7 +393,7 @@ export default function AdminQuotationsPage() {
                           <span>{modelName}</span>
                         </div>
                         <div className="text-[11px] text-[#415a6b] font-mono mt-0.5">
-                          {timeline ? `Timeline: ${timeline}` : quote.source ? `Source: ${quote.source}` : ""}
+                          {timeline ? `Timeline: ${timeline}` : quote.source ? `Source: ${currentBrandName(quote.source)}` : ""}
                         </div>
                       </td>
                       <td className="py-4 px-5 text-[#10263c] text-[11px]">

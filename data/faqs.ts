@@ -7,7 +7,7 @@ export interface FaqItem {
 export const FAQS: FaqItem[] = [
   {
     id: "faq-1",
-    question: "How much does an Amish Built Cabin or modular home cost?",
+    question: "How much does an Amish Made Home or modular home cost?",
     answer:
       "Pricing varies by size, layout, and finish package. Compact tiny homes, ADUs, and cabins start around $35,000–$65,000, while full-size turnkey modular homes, prefab homes, and steel barndominiums range from $85,000 to $350,000+ depending on square footage, custom finishes, and site delivery.",
   },
@@ -21,7 +21,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-3",
     question: "Do I need permits or a foundation before delivery?",
     answer:
-      "Permit and foundation requirements depend on your county and municipality. Amish Built Cabins provides detailed floor plans, stamped engineering drawings, and guidance to help you work with your local building department and prepare a concrete slab, crawlspace, or basement foundation.",
+      "Permit and foundation requirements depend on your county and municipality. Amish Made Homes provides detailed floor plans, stamped engineering drawings, and guidance to help you work with your local building department and prepare a concrete slab, crawlspace, or basement foundation.",
   },
   {
     id: "faq-4",
@@ -33,6 +33,6 @@ export const FAQS: FaqItem[] = [
     id: "faq-5",
     question: "Do you offer financing and nationwide delivery?",
     answer:
-      "Yes. Amish Built Cabins delivers nationwide across the United States and partners with lending specialists offering fixed-rate construction loans, modular home mortgages, and personal financing options with flexible terms.",
+      "Yes. Amish Made Homes delivers nationwide across the United States and partners with lending specialists offering fixed-rate construction loans, modular home mortgages, and personal financing options with flexible terms.",
   },
 ];

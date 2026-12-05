@@ -187,7 +187,7 @@ export default function AdminFooterSettingsPage() {
               rows={4}
               value={settings?.footerText || ""}
               onChange={(e) => setSettings({ ...settings, footerText: e.target.value })}
-              placeholder="e.g. Amish Built Cabins leads the American prefabricated housing movement..."
+              placeholder="e.g. Amish Made Homes leads the American prefabricated housing movement..."
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
             />
           </div>

@@ -15,7 +15,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     roleOrContext: "Homeowner",
     location: "Newnan, Texas",
     quote:
-      "The craftsmanship on our Amish Built Cabin exceeded every expectation. From selecting the floor plan to nationwide delivery and crane placement, the team made the entire process smooth and stress-free.",
+      "The craftsmanship on our Amish Made Home exceeded every expectation. From selecting the floor plan to nationwide delivery and crane placement, the team made the entire process smooth and stress-free.",
     rating: 5,
     avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
   },
@@ -35,7 +35,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     roleOrContext: "Property Owner",
     location: "Florida",
     quote:
-      "Amish Built Cabins handled everything from layout customization to transport and setup. Transparent factory-direct pricing, genuine American craftsmanship, and straightforward financing with no hidden fees.",
+      "Amish Made Homes handled everything from layout customization to transport and setup. Transparent factory-direct pricing, genuine American craftsmanship, and straightforward financing with no hidden fees.",
     rating: 5,
     avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
   },

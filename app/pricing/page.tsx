@@ -18,9 +18,9 @@ import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Pricing & Packages: Modular Homes & Cabins | Amish Built Cabins",
+  title: "Pricing & Packages: Modular Homes & Cabins | Amish Made Homes",
   description:
-    "Explore transparent factory-direct pricing tiers for Amish Built Cabins, modular homes, tiny homes, barndominiums, and house kits.",
+    "Explore transparent factory-direct pricing tiers for Amish Made Homes, modular homes, tiny homes, barndominiums, and house kits.",
 };
 
 export default function PricingPage() {
@@ -44,7 +44,7 @@ export default function PricingPage() {
       popular: false,
     },
     {
-      name: "Amish Built Cabins",
+      name: "Amish Made Homes",
       price: "$59,900",
       period: "Most popular tier",
       badge: "SIGNATURE SERIES",

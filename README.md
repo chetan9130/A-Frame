@@ -1,8 +1,8 @@
-# Amish Built Cabins Frontend Application
+# Amish Made Homes Frontend Application
 
-Production-quality, pixel-faithful Next.js 14+ frontend for **Amish Built Cabins**.
+Production-quality, pixel-faithful Next.js 14+ frontend for **Amish Made Homes**.
 
-The customer-facing brand is Amish Built Cabins. Existing API namespaces, database identifiers, contact addresses, and integration source identifiers remain unchanged for compatibility.
+The customer-facing brand is Amish Made Homes. Existing API namespaces, database identifiers, contact addresses, and integration source identifiers remain unchanged for compatibility.
 
 ## Architecture & ModularHome Backend Integration
 - **Isolated Standalone App**: Runs independently on port `3001` without touching or modifying the ModularHome website codebase.
@@ -27,7 +27,7 @@ cp .env.example .env.local
 
 ### 1. Install Dependencies
 ```bash
-cd amish-built-cabins
+cd amish-made-homes
 npm install
 ```
 

@@ -1,5 +1,5 @@
 /**
- * Amish Built Cabins — Central Catalog Category & Navbar Mapping Configuration
+ * Amish Made Homes — Central Catalog Category & Navbar Mapping Configuration
  * Single source of truth for taxonomy, routing, product_type matching, and SEO defaults.
  */
 
@@ -35,7 +35,7 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
     headingHighlight: "SURVIVAL BUNKERS",
     description:
       "Defcon-rated underground bomb shelters, nuclear fallout bunkers, and reinforced storm vaults engineered with heavy structural steel. Built to safeguard your family against blast waves, radiation, extreme weather, and civil collapse.",
-    metaTitle: "Underground Bomb Shelters & Survival Bunkers | Amish Built Cabins",
+    metaTitle: "Underground Bomb Shelters & Survival Bunkers | Amish Made Homes",
     metaDescription:
       "Explore American-engineered underground bomb shelters, NBC fallout bunkers, and ballistic safe rooms. Direct from the manufacturer with nationwide installation.",
     keyPoints: [
@@ -70,7 +70,7 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
     headingHighlight: "Homes",
     description:
       "Explore modular homes with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
-    metaTitle: "Modular Homes | Amish Built Cabins",
+    metaTitle: "Modular Homes | Amish Made Homes",
     metaDescription:
       "Explore modular homes with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
     keyPoints: [
@@ -93,7 +93,7 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
     headingHighlight: "Homes",
     description:
       "Explore prefab homes with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
-    metaTitle: "Prefab Homes | Amish Built Cabins",
+    metaTitle: "Prefab Homes | Amish Made Homes",
     metaDescription:
       "Explore prefab homes with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
     keyPoints: [
@@ -116,7 +116,7 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
     headingHighlight: "Barndominiums",
     description:
       "Explore barndominiums with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
-    metaTitle: "Barndominiums | Amish Built Cabins",
+    metaTitle: "Barndominiums | Amish Made Homes",
     metaDescription:
       "Explore barndominiums with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
     keyPoints: [
@@ -139,7 +139,7 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
     headingHighlight: "Budget House Kit",
     description:
       "Explore budget-friendly house kits with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
-    metaTitle: "Budget House Kits | Amish Built Cabins",
+    metaTitle: "Budget House Kits | Amish Made Homes",
     metaDescription:
       "Explore budget-friendly house kits with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
     keyPoints: [
@@ -162,14 +162,14 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
     headingHighlight: "SIP Homes",
     description:
       "Explore Structural Insulated Panel (SIP) homes engineered for superior thermal performance, airtight comfort, fast assembly, and lower utility costs year-round.",
-    metaTitle: "SIP Homes (High-R) | Amish Built Cabins",
+    metaTitle: "SIP Homes (High-R) | Amish Made Homes",
     metaDescription:
       "Explore High-R Structural Insulated Panel (SIP) homes with exceptional insulation, energy efficiency, and factory-precision construction.",
     keyPoints: [
       { title: "Superior High-R Insulation", desc: "Continuous foam-core SIP panels reduce thermal bridging and cut heating and cooling bills." },
       { title: "Faster Dry-In & Build Time", desc: "Precision factory-cut wall and roof panels assemble rapidly on your foundation." },
       { title: "Four-Season Comfort", desc: "Airtight building envelopes built for extreme winter snow loads and summer heat." },
-      { title: "Nationwide Delivery", desc: "Shipped directly to your property with full support from our Amish Built Cabins specialists." },
+      { title: "Nationwide Delivery", desc: "Shipped directly to your property with full support from our Amish Made Homes specialists." },
     ],
     displayOrder: 4.5,
     featuredInNav: true,
@@ -185,9 +185,9 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
     headingHighlight: "Steel House Kits",
     description:
       "Explore cold-formed steel house kits with optional turnkey installation. Built for unmatched structural strength, fire resistance, and long-term durability.",
-    metaTitle: "Steel House Kits (Installed) | Amish Built Cabins",
+    metaTitle: "Steel House Kits (Installed) | Amish Made Homes",
     metaDescription:
-      "Explore precision-engineered steel house kits with nationwide delivery and installation options from Amish Built Cabins.",
+      "Explore precision-engineered steel house kits with nationwide delivery and installation options from Amish Made Homes.",
     keyPoints: [
       { title: "Turnkey Installation Available", desc: "Coordinate factory-direct steel kit delivery with experienced installation crews." },
       { title: "Heavy-Gauge Steel Strength", desc: "Resistant to rot, termites, warping, and severe wind or snow loads." },
@@ -208,7 +208,7 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
     headingHighlight: "Big Possibilities.",
     description:
       "Explore tiny homes with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
-    metaTitle: "Tiny Homes | Amish Built Cabins",
+    metaTitle: "Tiny Homes | Amish Made Homes",
     metaDescription:
       "Explore tiny homes with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
     keyPoints: [
@@ -231,7 +231,7 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
     headingHighlight: "Park Models",
     description:
       "Explore park models with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
-    metaTitle: "Park Models | Amish Built Cabins",
+    metaTitle: "Park Models | Amish Made Homes",
     metaDescription:
       "Explore park models with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
     keyPoints: [
@@ -254,7 +254,7 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
     headingHighlight: "Retreats",
     description:
       "Explore cabins with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
-    metaTitle: "Cabins | Amish Built Cabins",
+    metaTitle: "Cabins | Amish Made Homes",
     metaDescription:
       "Explore cabins with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
     keyPoints: [
@@ -277,7 +277,7 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
     headingHighlight: "Guest Homes",
     description:
       "Explore adus & granny pods with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
-    metaTitle: "ADUs & Granny Pods | Amish Built Cabins",
+    metaTitle: "ADUs & Granny Pods | Amish Made Homes",
     metaDescription:
       "Explore adus & granny pods with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
     keyPoints: [
@@ -300,7 +300,7 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
     headingHighlight: "A-Frame Homes",
     description:
       "Explore a-frames with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
-    metaTitle: "A-Frames | Amish Built Cabins",
+    metaTitle: "A-Frames | Amish Made Homes",
     metaDescription:
       "Explore a-frames with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
     keyPoints: [
@@ -323,7 +323,7 @@ export const CATALOG_CATEGORIES: Record<string, CategoryConfig> = {
     headingHighlight: "Modular Buildings",
     description:
       "Explore commercial modular buildings with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
-    metaTitle: "Commercial Modular Buildings | Amish Built Cabins",
+    metaTitle: "Commercial Modular Buildings | Amish Made Homes",
     metaDescription:
       "Explore commercial modular buildings with practical layouts and options for your project. Compare available models, review pricing, and talk with our team about the next steps.",
     keyPoints: [

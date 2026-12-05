@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { currentBrandName } from "@/config/brand";
 import {
   Users,
   Search,
@@ -22,10 +23,64 @@ import {
   X,
   UserCheck,
   Send,
-  Plus
+  Plus,
+  ExternalLink,
+  Home
 } from "lucide-react";
 import * as XLSX from "xlsx";
 import { useConfirm } from "@/context/ConfirmDialogContext";
+
+interface CatalogLookupItem {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  price?: number;
+  imageUrl: string;
+  href: string;
+}
+
+function findMatchedCatalogItem(lead: any, catalog: CatalogLookupItem[]): CatalogLookupItem | null {
+  if (!lead || !catalog.length) return null;
+  const projectType = String(lead.project_type || "").trim();
+  const details = String(lead.enquiry_details || lead.enquiryDetails || lead.message || "").trim();
+  const combined = `${projectType} ${details}`.toLowerCase();
+  if (!combined.trim()) return null;
+
+  // 1. Direct slug match inside parentheses, e.g. "(the-ridgeview)"
+  const parenMatches = [...combined.matchAll(/\(([a-z0-9-]+)\)/g)].map((m) => m[1]);
+  for (const slugCandidate of parenMatches) {
+    const exact = catalog.find(
+      (item) => item.slug.toLowerCase() === slugCandidate || item.id.toLowerCase() === slugCandidate
+    );
+    if (exact) return exact;
+  }
+
+  // 2. Clean project_type (strip trailing "Quotation" / "Quote" / "Inquiry")
+  const cleanedProject = projectType
+    .replace(/\b(quotation|quote|inquiry|order request|request)\b/gi, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+
+  if (cleanedProject.length >= 4) {
+    const byProject = catalog
+      .filter((item) => {
+        const t = item.title.toLowerCase();
+        return t === cleanedProject || t.includes(cleanedProject) || cleanedProject.includes(t);
+      })
+      .sort((a, b) => b.title.length - a.title.length);
+    if (byProject.length > 0) return byProject[0];
+  }
+
+  // 3. Longest title match inside combined inquiry text
+  const byDetails = catalog
+    .filter((item) => item.title.length >= 5 && combined.includes(item.title.toLowerCase()))
+    .sort((a, b) => b.title.length - a.title.length);
+  if (byDetails.length > 0) return byDetails[0];
+
+  return null;
+}
 
 export default function AdminLeadsPage() {
   const [leads, setLeads] = useState<any[]>([]);
@@ -37,6 +92,7 @@ export default function AdminLeadsPage() {
 
   // Selected Lead Drawer
   const [selectedLead, setSelectedLead] = useState<any | null>(null);
+  const [catalogLookup, setCatalogLookup] = useState<CatalogLookupItem[]>([]);
   const [newNote, setNewNote] = useState("");
   const [savingNote, setSavingNote] = useState(false);
   const [assignee, setAssignee] = useState("");
@@ -79,6 +135,48 @@ export default function AdminLeadsPage() {
     fetchLeads();
   }, [statusFilter, sourceFilter]);
 
+  useEffect(() => {
+    Promise.all([
+      fetch("/api/bombshelter/products").then((r) => r.json()).catch(() => ({ data: [] })),
+      fetch("/api/bombshelter/floor-plans").then((r) => r.json()).catch(() => ({ data: [] })),
+    ]).then(([productsJson, plansJson]) => {
+      const items: CatalogLookupItem[] = [];
+      if (productsJson?.success && Array.isArray(productsJson.data)) {
+        for (const p of productsJson.data) {
+          const slug = p.slug || p.id || "";
+          const title = p.name || p.title || "";
+          if (!slug || !title) continue;
+          items.push({
+            id: String(p.id || slug),
+            slug: String(slug),
+            title: String(title),
+            category: String(p.category || "Home Model"),
+            price: Number(p.rawPrice || p.startingPrice || 0) || undefined,
+            imageUrl: p.imageUrl || p.primaryImage || p.primaryImageUrl || p.image || (Array.isArray(p.images) ? p.images[0] : "") || "/images/affordable/cabin-hero.webp",
+            href: `/models/${slug}`,
+          });
+        }
+      }
+      if (plansJson?.success && Array.isArray(plansJson.data)) {
+        for (const plan of plansJson.data) {
+          const slug = plan.slug || plan.id || "";
+          const title = plan.title || plan.name || "";
+          if (!slug || !title) continue;
+          items.push({
+            id: String(plan.id || slug),
+            slug: String(slug),
+            title: String(title),
+            category: String(plan.category || "Floor Plan"),
+            price: Number(plan.sale_price ?? plan.salePrice ?? plan.price ?? 0) || undefined,
+            imageUrl: plan.preview_image || plan.imageUrl || plan.previewImage || "/images/affordable/cabin-hero.webp",
+            href: `/floor-plans/${slug}`,
+          });
+        }
+      }
+      setCatalogLookup(items);
+    });
+  }, []);
+
   const handleExportLeads = () => {
     try {
       const rows = leads.map((lead) => ({
@@ -89,7 +187,7 @@ export default function AdminLeadsPage() {
         Location: lead.location || "",
         ZIP: lead.zip || "",
         "Inquiry Details": lead.enquiry_details || lead.enquiryDetails || lead.message || "",
-        "Intake Source": lead.source || "WEBSITE",
+        "Intake Source": currentBrandName(lead.source || "Amish Made Homes"),
         Status: lead.status || "NEW",
         "Date Received": lead.created_at || lead.createdAt || "",
         Notes: lead.notes || "",
@@ -408,9 +506,9 @@ export default function AdminLeadsPage() {
                           <div className="text-[10px] text-[#415a6b] mt-1 font-mono">Note: {lead.notes}</div>
                         )}
                       </td>
-                      <td className="py-4 px-5">
-                        <span className="px-2.5 py-1 rounded-md bg-[#f7f5ef] border border-[#cbd8e4] text-[#10263c] font-mono text-[10px] font-bold">
-                          {lead.source || "WEBSITE"}
+                      <td className="py-4 px-5 whitespace-nowrap">
+                        <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-md bg-[#f7f5ef] border border-[#cbd8e4] text-[#10263c] font-mono text-[10px] font-bold">
+                          {currentBrandName(lead.source || "Amish Made Homes")}
                         </span>
                       </td>
                       <td className="py-4 px-5">
@@ -528,7 +626,7 @@ export default function AdminLeadsPage() {
               </div>
               <div>
                 <span className="text-[#415a6b] block font-mono text-[10px] uppercase">Intake Source</span>
-                <span className="font-mono font-bold text-[#10263c]">{selectedLead.source || "WEBSITE"}</span>
+                <span className="font-mono font-bold text-[#10263c]">{currentBrandName(selectedLead.source || "Amish Made Homes")}</span>
               </div>
               {selectedLead.project_type && (
                 <div>
@@ -555,6 +653,60 @@ export default function AdminLeadsPage() {
                 </div>
               )}
             </div>
+
+            {/* Matched Product / Model Preview */}
+            {(() => {
+              const matchedProduct = findMatchedCatalogItem(selectedLead, catalogLookup);
+              if (!matchedProduct) return null;
+              return (
+                <div className="space-y-2">
+                  <h3 className="text-xs font-bold text-[#10263c] uppercase tracking-wider font-mono flex items-center gap-1.5">
+                    <Home className="w-3.5 h-3.5 text-[#996909]" />
+                    <span>Requested Product / Model</span>
+                  </h3>
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-3.5 rounded-2xl bg-white border border-[#dce5ed] shadow-xs">
+                    <div className="w-full sm:w-32 h-24 rounded-xl overflow-hidden bg-gray-100 border border-gray-200 shrink-0">
+                      <img
+                        src={matchedProduct.imageUrl}
+                        alt={matchedProduct.title}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          const img = e.currentTarget;
+                          if (!img.dataset.fallbackApplied) {
+                            img.dataset.fallbackApplied = "1";
+                            img.src = "/images/affordable/cabin-hero.webp";
+                          }
+                        }}
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <span className="inline-block px-2 py-0.5 rounded-md bg-[#10263c]/10 text-[#10263c] text-[10px] font-mono font-bold uppercase tracking-wider">
+                        {matchedProduct.category}
+                      </span>
+                      <div className="font-display font-bold text-sm text-[#10263c] leading-snug">
+                        {matchedProduct.title}
+                      </div>
+                      <div className="flex items-center gap-3 pt-0.5 text-xs">
+                        {matchedProduct.price ? (
+                          <span className="font-bold text-emerald-800">
+                            ${matchedProduct.price.toLocaleString("en-US")}
+                          </span>
+                        ) : null}
+                        <a
+                          href={matchedProduct.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-semibold text-[#996909] hover:underline"
+                        >
+                          <span>View Product</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Customer Message / Inquiry */}
             {(selectedLead.enquiry_details || selectedLead.enquiryDetails || selectedLead.message) && (

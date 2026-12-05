@@ -109,7 +109,7 @@ export const MORE_SERVICES_RESOURCES: MoreMenuOption[] = [
     iconName: "Play",
   },
   {
-    label: "About Amish Built Cabins",
+    label: "About Amish Made Homes",
     href: "/about",
     desc: "Our history, building standards & warranty",
     iconName: "Info",
@@ -135,7 +135,7 @@ export const MORE_SERVICES_RESOURCES: MoreMenuOption[] = [
   {
     label: "Contact & Consultations",
     href: "/contact",
-    desc: "Speak with an Amish Built Cabins specialist",
+    desc: "Speak with an Amish Made Homes specialist",
     iconName: "PhoneCall",
   },
 ];
@@ -203,7 +203,7 @@ export const WHY_CHOOSE_ITEMS = [
   },
   {
     title: "Expert Guidance",
-    desc: "One-on-one consultation with our Amish Built Cabins home advisors.",
+    desc: "One-on-one consultation with our Amish Made Homes home advisors.",
     icon: "Compass",
   },
   {
@@ -217,7 +217,7 @@ export const HOW_IT_WORKS_STEPS = [
   {
     step: 1,
     title: "Browse Models",
-    desc: "Explore modular homes, Amish built cabins, tiny homes, barndominiums, and house kits.",
+    desc: "Explore modular homes, Amish Made Homes, tiny homes, barndominiums, and house kits.",
   },
   {
     step: 2,
