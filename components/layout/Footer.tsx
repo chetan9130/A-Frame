@@ -135,9 +135,9 @@ export function Footer({ initialSettings }: { initialSettings: BombShelterSettin
             <Link href="/" className="inline-block group">
               <Image
                 src="/images/a-frame/wordmark.svg"
-                alt="A Frame"
-                width={1021}
-                height={233}
+                alt="A Frame.com"
+                width={204}
+                height={36}
                 unoptimized
                 className="h-auto w-[265px] sm:w-[290px] max-w-full brightness-0 invert object-contain transition-transform group-hover:scale-[1.02]"
               />

@@ -126,7 +126,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
       </div>
       <div className={styles.mainRow}>
         <Link href="/" className={styles.brand} aria-label={BRAND_NAME + " home"}>
-          <Image src={BRAND_LOGO} alt={BRAND_NAME} width={152} height={36} priority />
+          <Image src={BRAND_LOGO} alt={BRAND_NAME + ".com"} width={204} height={36} priority />
         </Link>
         {visibility.showSearch !== false && <form role="search" action="/models" className={styles.search}>
           <Search aria-hidden="true" size={19}/>
