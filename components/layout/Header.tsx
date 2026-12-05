@@ -13,12 +13,11 @@ import type { BombShelterSettings } from "@/lib/settingsStore";
 import { toTelHref } from "@/utils/telHref";
 
 const categories = NAV_ITEMS.flatMap(item =>
-  item.href && item.href !== "/wood-cabins" ? [{ label: item.label, href: item.href }] : []
+  item.href ? [{ label: item.label, href: item.href }] : []
 );
-const badges: Record<string, string> = { "/sip-homes": "High-R", "/steel-house-kits": "Installed" };
 const sections = [
   { title: "Explore", links: [
-    { label: "All Models", href: "/models" }, { label: "Wood Cabins", href: "/wood-cabins" },
+    { label: "All Models", href: "/models" },
     { label: "Multi-Family Homes", href: "/models?q=multi-family" }, ...MORE_SERVICES_RESOURCES,
   ] },
   { title: "Plan Your Build", links: MORE_BUYER_GUIDES },
@@ -102,7 +101,7 @@ export function Header({ initialSettings }: { initialSettings: BombShelterSettin
   const displayPhone = toTelHref(phone).replace(/^tel:\+1(\d{3})(\d{3})(\d{4})$/, "+1 ($1) $2-$3");
   const renderCategory = ({ label, href }: { label: string; href: string }) => (
     <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
-      {label}{badges[href] && <small>{badges[href]}</small>}
+      {label}
     </Link>
   );
   return (
