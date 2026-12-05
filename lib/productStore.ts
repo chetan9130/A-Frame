@@ -592,58 +592,6 @@ export async function getProductsByCategory(
               .limit(limit);
 
             if (!colProdErr && Array.isArray(colProducts) && colProducts.length > 0) {
-              // For Modular Homes, show ONLY active residential products with "Modular" in the
-              // title (excluding bomb shelters/bunkers/commercial), and prioritize "Modular Home"
-              // / "Modular Residence" / "Modular Villa" products at the very top, newest first.
-              if (mappedHandle === "modular-homes") {
-                const { data: extraModular } = await client
-                  .from("products")
-                  .select(selectFields)
-                  .eq("status", "active")
-                  .ilike("title", "%Modular%")
-                  .not("product_type", "ilike", "%Bomb%")
-                  .not("product_type", "ilike", "%Shelter%")
-                  .not("product_type", "ilike", "%Bunker%")
-                  .not("product_type", "ilike", "%Commercial%")
-                  .not("title", "ilike", "%Bunker%")
-                  .not("title", "ilike", "%Bomb%")
-                  .order("created_at", { ascending: false, nullsFirst: false })
-                  .limit(limit);
-
-                const seen = new Set<string>();
-                const merged: any[] = [];
-                for (const row of [...colProducts, ...(extraModular || [])]) {
-                  if (!row?.id || seen.has(row.id)) continue;
-                  const titleStr = String(row.title || "");
-                  const typeStr = String(row.product_type || "");
-                  if (!/modular/i.test(titleStr)) continue;
-                  if (/(bomb|bunker|shelter|commercial)/i.test(`${typeStr} ${titleStr}`)) continue;
-                  seen.add(row.id);
-                  merged.push(row);
-                }
-
-                const modularRank = (row: any) => {
-                  const t = String(row.title || "");
-                  if (/modular\s+home/i.test(t)) return 0;
-                  if (/modular\s+(residence|house|villa|estate)/i.test(t)) return 1;
-                  if (String(row.product_type || "").toLowerCase() === "modular homes") return 2;
-                  return 3;
-                };
-
-                merged.sort((a, b) => {
-                  const ra = modularRank(a);
-                  const rb = modularRank(b);
-                  if (ra !== rb) return ra - rb;
-                  const ta = a.created_at ? Date.parse(a.created_at) : 0;
-                  const tb = b.created_at ? Date.parse(b.created_at) : 0;
-                  if (ta !== tb) return tb - ta;
-                  const pa = Number(a.starting_price ?? Number.MAX_SAFE_INTEGER);
-                  const pb = Number(b.starting_price ?? Number.MAX_SAFE_INTEGER);
-                  return pa - pb;
-                });
-                return merged.slice(0, limit).map(mapDatabaseRowToModel);
-              }
-
               return colProducts.map(mapDatabaseRowToModel);
             }
           }
