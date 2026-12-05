@@ -37,7 +37,7 @@ const FOOTER_COLUMNS = [
   {
     title: "Company & Media",
     links: [
-      { label: "About Amish Made Homes", href: "/about" },
+      { label: "About A Frame", href: "/about" },
       { label: "Technical Blogs", href: "/blogs" },
       { label: "Frequently Asked Questions", href: "/faqs" },
       { label: "Factory Video Gallery", href: "/videos" },
@@ -108,7 +108,7 @@ export function Footer({ initialSettings }: { initialSettings: BombShelterSettin
   const phone = brandSettings?.phone || "812-595-4033";
   const email =
     brandSettings?.email &&
-    !/bombshelters|affordablehouses|amishbuiltcabins|amishmadehomes/i.test(brandSettings.email)
+    !/bombshelters|affordablehouses|amishbuiltcabins|amishmadehomes|modularhome|aframes/i.test(brandSettings.email)
       ? brandSettings.email
       : "amishbuiltbuildings@gmail.com";
   const socialLinks = brandSettings?.social_links || brandSettings?.socialLinks || {};
@@ -116,9 +116,6 @@ export function Footer({ initialSettings }: { initialSettings: BombShelterSettin
     ? brandSettings.footerColumns
     : FOOTER_COLUMNS;
   const footerLinks = Array.isArray(brandSettings?.footerLinks) ? brandSettings.footerLinks : [];
-  const configuredCompanyName = brandSettings?.company_name || brandSettings?.companyName;
-  const companyName = !configuredCompanyName || /bombshelters/i.test(configuredCompanyName) ? "Amish Made Homes" : configuredCompanyName;
-
   const dynamicSocials = [
     { label: "Facebook", icon: Facebook, href: socialLinks.facebook },
     { label: "Instagram", icon: Instagram, href: socialLinks.instagram },
@@ -129,7 +126,7 @@ export function Footer({ initialSettings }: { initialSettings: BombShelterSettin
   ].filter((item) => typeof item.href === "string" && item.href.trim().length > 0);
 
   return (
-    <footer className="bg-[#0b223a] text-white text-[13px] border-t-2 border-[#996909] overflow-hidden w-full">
+    <footer className="bg-[#172b1c] text-white text-[13px] border-t-2 border-[#47634a] overflow-hidden w-full">
       {/* ── Main Footer Grid ───────────────────────────────── */}
       <div className="site-container py-12">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.4fr] gap-8">
@@ -137,16 +134,14 @@ export function Footer({ initialSettings }: { initialSettings: BombShelterSettin
           <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
             <Link href="/" className="inline-block group">
               <Image
-                src="/images/affordable/amish-made-homes.webp"
-                alt="Amish Made Homes"
+                src="/images/a-frame/wordmark.svg"
+                alt="A Frame"
                 width={1021}
                 height={233}
                 unoptimized
                 className="h-auto w-[265px] sm:w-[290px] max-w-full brightness-0 invert object-contain transition-transform group-hover:scale-[1.02]"
               />
-              <span className="block text-[9px] font-display font-semibold uppercase tracking-[0.12em] whitespace-nowrap text-slate-300 mt-1.5">
-                {companyName}
-              </span>
+
             </Link>
             <p className="leading-relaxed max-w-xs text-xs text-slate-200">
               {brandSettings?.footerText && !/blast|bunker|bomb|hardened/i.test(brandSettings.footerText) ? brandSettings.footerText : "Find a place to call your own. Explore affordable homes, compare thoughtful designs, and plan your next chapter with us."}
@@ -159,7 +154,7 @@ export function Footer({ initialSettings }: { initialSettings: BombShelterSettin
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-9 h-9 rounded-full bg-[#193953] border border-white/20 flex items-center justify-center text-white hover:bg-[#996909] hover:border-[#996909] hover:text-white transition-colors shadow-xs"
+                  className="w-9 h-9 rounded-full bg-[#354c39] border border-white/20 flex items-center justify-center text-white hover:bg-[#47634a] hover:border-[#47634a] hover:text-white transition-colors shadow-xs"
                 >
                   <Icon className="w-4 h-4" />
                 </a>
@@ -278,7 +273,7 @@ export function Footer({ initialSettings }: { initialSettings: BombShelterSettin
           </div>
         </div>
         <p className="text-center text-[11px] text-slate-300 pb-5">
-          &copy; 2026 Amish Made Homes. All rights reserved.
+          &copy; 2026 A Frame. All rights reserved.
         </p>
       </div>
     </footer>

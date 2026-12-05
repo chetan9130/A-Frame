@@ -2,7 +2,7 @@ import { CategoryPageTemplate } from "@/components/templates/CategoryPageTemplat
 import { getBombShelterProductById } from "@/lib/productStore";
 
 export const metadata = {
-  title: "Wood Cabins (Rustic Series) | Amish Made Homes",
+  title: "Wood Cabins (Rustic Series) | A Frame",
   description:
     "Explore authentic Old Order Amish wood cabins in our Rustic Series — handcrafted timber cabins built for lasting durability, multiple floor plan options, and nationwide delivery.",
 };

@@ -28,11 +28,11 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const col = await getBombShelterCollectionBySlug(params.slug);
   if (!col || String(col.status || "").toUpperCase() === "DRAFT") {
-    return { title: "Collection Not Found | Amish Made Homes" };
+    return { title: "Collection Not Found | A Frame" };
   }
 
   return {
-    title: `${col.name} Collection | Amish Made Homes`,
+    title: `${col.name} Collection | A Frame`,
     description: (col.description || "").slice(0, 160),
     openGraph: {
       title: col.name,
@@ -94,14 +94,14 @@ export default async function CollectionDetailPage({ params }: PageProps) {
         ]}
       />
 
-      <section className="bg-paper text-[#10263c] py-16">
+      <section className="bg-paper text-[#202b22] py-16">
         <div className="site-container">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-10 pb-4 border-b border-gray-200">
             <div>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#996909] block">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#47634a] block">
                 {col.name}
               </span>
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-[#10263c] mt-0.5">
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-[#202b22] mt-0.5">
                 Curated Models ({displayModels.length})
               </h2>
             </div>
@@ -115,7 +115,7 @@ export default async function CollectionDetailPage({ params }: PageProps) {
             {displayModels.map((model: ExtendedProductModel) => (
               <div
                 key={model.id}
-                className="relative flex flex-col rounded-xl overflow-hidden border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:border-[#996909] transition-all duration-300 group cursor-pointer"
+                className="relative flex flex-col rounded-xl overflow-hidden border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:border-[#47634a] transition-all duration-300 group cursor-pointer"
               >
                 <Link
                   href={`/models/${model.id}`}
@@ -139,13 +139,13 @@ export default async function CollectionDetailPage({ params }: PageProps) {
                         {model.category}
                       </span>
                       {model.badge?.text && (
-                        <span className="relative z-20 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-50 text-[10px] font-display font-bold uppercase tracking-wider text-[#996909] border border-red-200">
-                          <ShieldCheck className="w-3 h-3 text-[#996909]" />
+                        <span className="relative z-20 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-50 text-[10px] font-display font-bold uppercase tracking-wider text-[#47634a] border border-red-200">
+                          <ShieldCheck className="w-3 h-3 text-[#47634a]" />
                           <span>{model.badge.text}</span>
                         </span>
                       )}
                     </div>
-                    <h3 className="font-display font-bold text-base text-[#10263c] group-hover:text-[#996909] transition-colors mt-0.5 line-clamp-2 min-h-[2.75rem]">
+                    <h3 className="font-display font-bold text-base text-[#202b22] group-hover:text-[#47634a] transition-colors mt-0.5 line-clamp-2 min-h-[2.75rem]">
                       <Link
                         href={`/models/${model.id}`}
                         className="after:absolute after:inset-0 after:z-10 focus:outline-none"
@@ -159,7 +159,7 @@ export default async function CollectionDetailPage({ params }: PageProps) {
 
                     <div className="mt-3 flex items-baseline gap-1">
                       <span className="text-xs text-gray-400">Turnkey from</span>
-                      <span className="font-display font-black text-xl text-[#996909]">
+                      <span className="font-display font-black text-xl text-[#47634a]">
                         {model.price}
                       </span>
                     </div>
@@ -179,7 +179,7 @@ export default async function CollectionDetailPage({ params }: PageProps) {
                   <div className="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2 relative z-20">
                     <Link
                       href={`/models/${model.id}`}
-                      className="flex-1 py-2 px-3 rounded bg-gray-100 hover:bg-[#10263c] hover:text-white text-[#10263c] font-display font-semibold uppercase tracking-wider text-[11px] text-center transition-colors"
+                      className="flex-1 py-2 px-3 rounded bg-gray-100 hover:bg-[#202b22] hover:text-white text-[#202b22] font-display font-semibold uppercase tracking-wider text-[11px] text-center transition-colors"
                     >
                       Specifications
                     </Link>

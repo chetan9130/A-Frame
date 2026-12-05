@@ -81,12 +81,12 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
                 setVisibleCount(24);
               }}
               placeholder="Search articles, building guides, cabin tours, cost breakdowns..."
-              className="w-full pl-11 pr-4 py-3 bg-[#f6f7f9] border border-[#e7e9ee] rounded-xl text-sm font-semibold text-[#10263c] placeholder:text-[#6b7280] focus:outline-none focus:border-[#795005] focus:bg-white transition-all"
+              className="w-full pl-11 pr-4 py-3 bg-[#f6f7f9] border border-[#e7e9ee] rounded-xl text-sm font-semibold text-[#202b22] placeholder:text-[#6b7280] focus:outline-none focus:border-[#425c44] focus:bg-white transition-all"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#6b7280] hover:text-[#10263c] bg-white px-2 py-0.5 rounded border border-[#e7e9ee]"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#6b7280] hover:text-[#202b22] bg-white px-2 py-0.5 rounded border border-[#e7e9ee]"
               >
                 Clear
               </button>
@@ -96,19 +96,19 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
           {/* Results Count & Sort Dropdown */}
           <div className="flex flex-wrap items-center justify-between lg:justify-end gap-3">
             <span className="text-xs font-extrabold text-[#6b7280] uppercase tracking-wider bg-[#f6f7f9] px-3.5 py-2 rounded-lg border border-[#e7e9ee]">
-              Showing <strong className="text-[#10263c]">{displayedArticles.length}</strong> of{" "}
-              <strong className="text-[#10263c]">{filteredArticles.length}</strong>
+              Showing <strong className="text-[#202b22]">{displayedArticles.length}</strong> of{" "}
+              <strong className="text-[#202b22]">{filteredArticles.length}</strong>
             </span>
 
             <div className="flex items-center gap-2 bg-[#f6f7f9] px-3.5 py-2 rounded-xl border border-[#e7e9ee]">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#795005]" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#425c44]" />
               <label htmlFor="blog-sort-select" className="text-xs font-bold text-[#6b7280]">Sort:</label>
               <select
                 id="blog-sort-select"
                 aria-label="Sort articles"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-transparent text-xs font-extrabold text-[#10263c] focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs font-extrabold text-[#202b22] focus:outline-none cursor-pointer"
               >
                 <option value="featured">Featured & Newest</option>
                 <option value="title-asc">Title: A to Z</option>
@@ -121,7 +121,7 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
         {/* Category Filter Pills */}
         <div className="pt-4 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
           <span className="text-[11px] font-black uppercase tracking-wider text-[#6b7280] mr-1 shrink-0 flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-[#795005]" /> Topics:
+            <Sparkles className="w-3 h-3 text-[#425c44]" /> Topics:
           </span>
           {dynamicCategories.map((cat) => {
             const isActive = selectedCategory === cat.label;
@@ -134,14 +134,14 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
                 }}
                 className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all shrink-0 flex items-center gap-1.5 ${
                   isActive
-                    ? "bg-[#10263c] text-white shadow-sm"
-                    : "bg-[#f6f7f9] text-[#4b5563] hover:bg-[#ebedf2] hover:text-[#10263c]"
+                    ? "bg-[#202b22] text-white shadow-sm"
+                    : "bg-[#f6f7f9] text-[#4b5563] hover:bg-[#ebedf2] hover:text-[#202b22]"
                 }`}
               >
                 <span>{cat.label}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.5 rounded-md font-black ${
-                    isActive ? "bg-[#996909] text-[#10263c]" : "bg-white text-[#6b7280]"
+                    isActive ? "bg-[#47634a] text-[#202b22]" : "bg-white text-[#6b7280]"
                   }`}
                 >
                   {cat.count}
@@ -175,7 +175,7 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60" />
                     <div className="absolute top-3.5 left-3.5">
-                      <span className="bg-[#996909] text-[#10263c] font-black text-[10px] px-3 py-1 rounded-md uppercase tracking-wider shadow-sm">
+                      <span className="bg-[#47634a] text-[#202b22] font-black text-[10px] px-3 py-1 rounded-md uppercase tracking-wider shadow-sm">
                         {article.category || "Building Guides"}
                       </span>
                     </div>
@@ -184,12 +184,12 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
                   <div className="p-6 flex flex-col flex-grow">
                     <div className="flex items-center justify-between gap-2 text-[#6b7280] text-xs font-bold mb-2.5">
                       <span className="flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-[#795005]" /> {article.readTime || "5 min read"}
+                        <Clock className="w-3.5 h-3.5 text-[#425c44]" /> {article.readTime || "5 min read"}
                       </span>
                       <span>{article.date || "Recent"}</span>
                     </div>
 
-                    <h2 className="text-[17px] font-black text-[#10263c] mb-2.5 group-hover:text-[#795005] transition-colors leading-snug line-clamp-2">
+                    <h2 className="text-[17px] font-black text-[#202b22] mb-2.5 group-hover:text-[#425c44] transition-colors leading-snug line-clamp-2">
                       {formatEditorialTitle(article.title)}
                     </h2>
 
@@ -203,9 +203,9 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
 
                     <div className="pt-4 border-t border-[#e7e9ee] flex items-center justify-between mt-auto">
                       <span className="text-[11px] font-bold text-[#6b7280] truncate max-w-[160px]">
-                        By {article.author || "Amish Made Homes Team"}
+                        By {article.author || "A Frame Team"}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 font-extrabold text-xs text-[#10263c] group-hover:text-[#795005] transition-colors">
+                      <span className="inline-flex items-center gap-1.5 font-extrabold text-xs text-[#202b22] group-hover:text-[#425c44] transition-colors">
                         Read Article{" "}
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                       </span>
@@ -225,14 +225,14 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <button
                   onClick={() => setVisibleCount((prev) => prev + 24)}
-                  className="bg-[#10263c] hover:bg-[#795005] text-white font-extrabold px-7 py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
+                  className="bg-[#202b22] hover:bg-[#425c44] text-white font-extrabold px-7 py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
                 >
                   Load Next 24 Articles <ChevronRight className="w-4 h-4" />
                 </button>
                 {filteredArticles.length - visibleCount > 24 && (
                   <button
                     onClick={() => setVisibleCount(filteredArticles.length)}
-                    className="bg-white hover:bg-[#f6f7f9] text-[#10263c] border border-[#d5d9e0] font-extrabold px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer"
+                    className="bg-white hover:bg-[#f6f7f9] text-[#202b22] border border-[#d5d9e0] font-extrabold px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer"
                   >
                     Show All ({filteredArticles.length})
                   </button>
@@ -243,8 +243,8 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
         </>
       ) : (
         <div className="bg-white rounded-2xl p-12 text-center border border-[#e7e9ee]">
-          <BookOpen className="w-12 h-12 text-[#795005] mx-auto mb-3 opacity-80" />
-          <h3 className="text-lg font-black text-[#10263c] mb-1">No matching articles found</h3>
+          <BookOpen className="w-12 h-12 text-[#425c44] mx-auto mb-3 opacity-80" />
+          <h3 className="text-lg font-black text-[#202b22] mb-1">No matching articles found</h3>
           <p className="text-xs text-[#6b7280] mb-5">
             Try adjusting your search keywords or selecting &quot;All&quot; topics.
           </p>
@@ -253,7 +253,7 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
               setSelectedCategory("All");
               setSearchQuery("");
             }}
-            className="bg-[#795005] hover:bg-[#78550d] text-white font-extrabold text-xs px-5 py-2.5 rounded-lg transition-colors"
+            className="bg-[#425c44] hover:bg-[#78550d] text-white font-extrabold text-xs px-5 py-2.5 rounded-lg transition-colors"
           >
             Reset Filters
           </button>

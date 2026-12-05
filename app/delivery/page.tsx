@@ -19,9 +19,9 @@ import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Nationwide Delivery & Crane Setting | Amish Made Homes",
+  title: "Nationwide Delivery & Crane Setting | A Frame",
   description:
-    "Complete guide to nationwide Amish Made Homes and modular home delivery, site preparation, foundation readiness, and professional crane setting.",
+    "Complete guide to nationwide A Frame and modular home delivery, site preparation, foundation readiness, and professional crane setting.",
 };
 
 export default function DeliveryPage() {
@@ -77,19 +77,19 @@ export default function DeliveryPage() {
         breadcrumbs={[{ label: "Delivery & Crane Setting" }]}
       />
 
-      <section className="bg-paper text-[#10263c] py-16">
+      <section className="bg-paper text-[#202b22] py-16">
         <div className="site-container">
           {/* Overview Section */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-[#996909] text-xs font-display font-bold uppercase tracking-wider mb-2">
+              <div className="inline-flex items-center gap-1.5 text-[#47634a] text-xs font-display font-bold uppercase tracking-wider mb-2">
                 <span>SEAMLESS NATIONWIDE DELIVERY</span>
               </div>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#10263c]">
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#202b22]">
                 Engineered for Direct Property Delivery Across America
               </h2>
               <p className="mt-4 text-gray-700 leading-relaxed text-sm sm:text-base">
-                Delivering and setting a factory-crafted Amish Made Home or modular home requires careful logistical coordination. Amish Made Homes coordinates the full journey — freight transit, DOT oversized transport permits, crane staging, and on-site placement.
+                Delivering and setting a factory-crafted Amish Made Home or modular home requires careful logistical coordination. A Frame coordinates the full journey — freight transit, DOT oversized transport permits, crane staging, and on-site placement.
               </p>
               <p className="mt-3 text-gray-700 leading-relaxed text-sm sm:text-base">
                 Whether you are installing on an urban residential lot, rural homestead, or isolated mountain ridge, our certified logistics network reaches all 50 states with zero guesswork.
@@ -106,9 +106,9 @@ export default function DeliveryPage() {
               </div>
             </div>
 
-            <div className="p-8 rounded-xl bg-[#091e33] text-white border border-[#cbdbe6] relative overflow-hidden">
+            <div className="p-8 rounded-xl bg-[#091e33] text-white border border-[#cfd8cd] relative overflow-hidden">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded bg-[#996909]/20 text-[#ecc05c] flex items-center justify-center">
+                <div className="w-10 h-10 rounded bg-[#47634a]/20 text-[#ecc05c] flex items-center justify-center">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
@@ -121,15 +121,15 @@ export default function DeliveryPage() {
 
               <div className="space-y-3 text-xs sm:text-sm text-gray-300">
                 <div className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#996909] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#47634a] shrink-0 mt-0.5" />
                   <span>Full-value transit insurance on all shelter models from factory to hook-up.</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#996909] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#47634a] shrink-0 mt-0.5" />
                   <span>Factory-engineered lifting lugs rated to 4x working load limit (WLL).</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#996909] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#47634a] shrink-0 mt-0.5" />
                   <span>Complete installation binder provided with certified engineering stamps.</span>
                 </div>
               </div>
@@ -151,12 +151,12 @@ export default function DeliveryPage() {
               {steps.map((item) => (
                 <div
                   key={item.step}
-                  className="p-6 rounded-lg border border-gray-200 bg-gray-50 hover:bg-white hover:border-[#996909] hover:shadow-lg transition-all group"
+                  className="p-6 rounded-lg border border-gray-200 bg-gray-50 hover:bg-white hover:border-[#47634a] hover:shadow-lg transition-all group"
                 >
-                  <div className="text-3xl font-display font-black text-[#996909] mb-3">
+                  <div className="text-3xl font-display font-black text-[#47634a] mb-3">
                     {item.step}
                   </div>
-                  <h4 className="font-display font-bold text-base text-[#10263c] mb-2">
+                  <h4 className="font-display font-bold text-base text-[#202b22] mb-2">
                     {item.title}
                   </h4>
                   <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
@@ -188,9 +188,9 @@ export default function DeliveryPage() {
               {siteChecklist.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-3 p-3.5 rounded bg-white border border-gray-200 text-xs sm:text-sm text-[#10263c]"
+                  className="flex items-start gap-3 p-3.5 rounded bg-white border border-gray-200 text-xs sm:text-sm text-[#202b22]"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[#996909] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#47634a] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </div>
               ))}

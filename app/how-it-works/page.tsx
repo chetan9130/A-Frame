@@ -20,7 +20,7 @@ import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "How It Works: From Browsing to Your New Home | Amish Made Homes",
+  title: "How It Works: From Browsing to Your New Home | A Frame",
   description:
     "Explore five steps to planning your home: browse models, discuss options, request an estimate, and plan delivery and setup.",
 };
@@ -94,13 +94,13 @@ export default function HowItWorksPage() {
         breadcrumbs={[{ label: "How It Works" }]}
       />
 
-      <section className="bg-paper text-[#10263c] py-16">
+      <section className="bg-paper text-[#202b22] py-16">
         <div className="site-container">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-1.5 text-[#996909] text-xs font-display font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-1.5 text-[#47634a] text-xs font-display font-bold uppercase tracking-wider mb-2">
               <span>PROVEN MANUFACTURING LIFECYCLE</span>
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#10263c]">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#202b22]">
               How Your Home Comes to Life
             </h2>
             <p className="mt-3 text-sm text-gray-600 leading-relaxed">
@@ -113,11 +113,11 @@ export default function HowItWorksPage() {
             {processSteps.map((step, idx) => (
               <div
                 key={step.step}
-                className="relative flex flex-col md:flex-row gap-8 p-6 sm:p-8 rounded-2xl border border-gray-200 bg-gray-50/60 hover:bg-white hover:border-[#996909] hover:shadow-xl transition-all"
+                className="relative flex flex-col md:flex-row gap-8 p-6 sm:p-8 rounded-2xl border border-gray-200 bg-gray-50/60 hover:bg-white hover:border-[#47634a] hover:shadow-xl transition-all"
               >
                 {/* Step badge */}
                 <div className="flex flex-col items-center md:items-start shrink-0">
-                  <span className="text-4xl sm:text-5xl font-display font-black text-[#996909]">
+                  <span className="text-4xl sm:text-5xl font-display font-black text-[#47634a]">
                     {step.step}
                   </span>
                   <span className="text-[10px] uppercase font-bold tracking-widest text-gray-400 mt-1">
@@ -127,10 +127,10 @@ export default function HowItWorksPage() {
 
                 {/* Content */}
                 <div className="flex-1">
-                  <h3 className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight text-[#10263c]">
+                  <h3 className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight text-[#202b22]">
                     {step.title}
                   </h3>
-                  <div className="text-xs sm:text-sm font-semibold text-[#996909] mt-0.5 mb-3">
+                  <div className="text-xs sm:text-sm font-semibold text-[#47634a] mt-0.5 mb-3">
                     {step.subtitle}
                   </div>
                   <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
@@ -143,7 +143,7 @@ export default function HowItWorksPage() {
                         key={i}
                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-gray-200 text-[11px] font-semibold text-gray-700 shadow-sm"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#996909]" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#47634a]" />
                         <span>{item}</span>
                       </span>
                     ))}
@@ -156,7 +156,7 @@ export default function HowItWorksPage() {
           {/* Guarantee Banner */}
           <div className="mt-16 max-w-4xl mx-auto p-8 rounded-2xl bg-[#091e33] text-white flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-[#996909]/20 text-[#ecc05c] flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-full bg-[#47634a]/20 text-[#ecc05c] flex items-center justify-center shrink-0">
                 <Award className="w-6 h-6" />
               </div>
               <div>
@@ -164,7 +164,7 @@ export default function HowItWorksPage() {
                   Guaranteed Structural Integrity
                 </h4>
                 <p className="text-xs text-gray-400 mt-0.5">
-                  Every Amish Made Homes home comes with a structural warranty and factory quality inspection.
+                  Every A Frame home comes with a structural warranty and factory quality inspection.
                 </p>
               </div>
             </div>

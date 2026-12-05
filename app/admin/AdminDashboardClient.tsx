@@ -69,8 +69,8 @@ export default function AdminDashboardClient() {
   if (isLoading && !data) {
     return (
       <div className="flex flex-col items-center justify-center py-28 text-[#415a6b] space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#996909]" />
-        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#10263c]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#47634a]" />
+        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#202b22]">
           Loading Management Console...
         </span>
       </div>
@@ -96,8 +96,8 @@ export default function AdminDashboardClient() {
       subtext: "Published defense catalog models",
       href: "/admin/products",
       icon: Home,
-      accentBorder: "hover:border-[#996909]",
-      iconBg: "bg-[#fdf8ec] text-[#996909] border-[#e7d4a5]",
+      accentBorder: "hover:border-[#47634a]",
+      iconBg: "bg-[#fdf8ec] text-[#47634a] border-[#e7d4a5]",
     },
     {
       label: "Collections & Series",
@@ -105,8 +105,8 @@ export default function AdminDashboardClient() {
       subtext: "Architectural shelter suites",
       href: "/admin/collections",
       icon: FolderOpen,
-      accentBorder: "hover:border-[#10263c]",
-      iconBg: "bg-slate-100 text-[#10263c] border-slate-200",
+      accentBorder: "hover:border-[#202b22]",
+      iconBg: "bg-slate-100 text-[#202b22] border-slate-200",
     },
     {
       label: "Floor Plan Kits",
@@ -114,8 +114,8 @@ export default function AdminDashboardClient() {
       subtext: "Downloadable architectural CAD sets",
       href: "/admin/floor-plans",
       icon: Download,
-      accentBorder: "hover:border-[#996909]",
-      iconBg: "bg-[#fdf8ec] text-[#996909] border-[#e7d4a5]",
+      accentBorder: "hover:border-[#47634a]",
+      iconBg: "bg-[#fdf8ec] text-[#47634a] border-[#e7d4a5]",
     },
     {
       label: "Inbound Leads",
@@ -132,8 +132,8 @@ export default function AdminDashboardClient() {
       subtext: `${metrics.pendingQuotations || 0} pending cost review`,
       href: "/admin/quotations",
       icon: FileSpreadsheet,
-      accentBorder: "hover:border-[#996909]",
-      iconBg: "bg-[#fdf8ec] text-[#996909] border-[#e7d4a5]",
+      accentBorder: "hover:border-[#47634a]",
+      iconBg: "bg-[#fdf8ec] text-[#47634a] border-[#e7d4a5]",
     },
     {
       label: "Blogs & Guides",
@@ -141,8 +141,8 @@ export default function AdminDashboardClient() {
       subtext: "Published defense briefings",
       href: "/admin/blogs",
       icon: BookOpen,
-      accentBorder: "hover:border-[#10263c]",
-      iconBg: "bg-slate-100 text-[#10263c] border-slate-200",
+      accentBorder: "hover:border-[#202b22]",
+      iconBg: "bg-slate-100 text-[#202b22] border-slate-200",
     },
   ];
 
@@ -194,15 +194,15 @@ export default function AdminDashboardClient() {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* 1. Hero Command Banner (Storefront Deep Navy with Gold Accents) */}
-      <div className="bg-[#102d49] rounded-[22px] p-6 sm:p-8 lg:p-10 text-white shadow-[0_20px_45px_rgba(11,34,58,0.18)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#a17b39]/35 relative overflow-hidden">
+      <div className="bg-[#253d2b] rounded-[22px] p-6 sm:p-8 lg:p-10 text-white shadow-[0_20px_45px_rgba(11,34,58,0.18)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#a17b39]/35 relative overflow-hidden">
         {/* Subtle radial gold glow */}
         <div className="absolute right-0 top-0 w-96 h-96 bg-[#f4c653]/15 rounded-full blur-[110px] pointer-events-none" />
-        <div className="absolute left-1/3 bottom-0 w-64 h-64 bg-[#0b223a]/60 rounded-full blur-[90px] pointer-events-none" />
+        <div className="absolute left-1/3 bottom-0 w-64 h-64 bg-[#172b1c]/60 rounded-full blur-[90px] pointer-events-none" />
 
         <div className="space-y-2.5 relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#f0c25d]/30 text-[#f4c653] text-[11px] font-mono font-bold uppercase tracking-widest backdrop-blur-xs">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Amish Made Homes CMS • Executive Control Center</span>
+            <span>A Frame CMS • Executive Control Center</span>
           </div>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white font-serif">
             Executive Command Center
@@ -253,15 +253,15 @@ export default function AdminDashboardClient() {
                 <div className={`p-3.5 rounded-2xl border ${card.iconBg} group-hover:scale-105 transition-transform`}>
                   <Icon className="w-5 h-5" />
                 </div>
-                <div className="p-1 text-[#415a6b] group-hover:text-[#996909] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                <div className="p-1 text-[#415a6b] group-hover:text-[#47634a] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>
               <div className="mt-5">
-                <div className="text-3xl sm:text-4xl font-black text-[#10263c] tracking-tight font-serif">
+                <div className="text-3xl sm:text-4xl font-black text-[#202b22] tracking-tight font-serif">
                   {card.value}
                 </div>
-                <div className="text-xs font-bold text-[#10263c] mt-1.5 uppercase tracking-wider font-sans">
+                <div className="text-xs font-bold text-[#202b22] mt-1.5 uppercase tracking-wider font-sans">
                   {card.label}
                 </div>
                 <div className="text-[11px] text-[#415a6b] mt-0.5 font-medium">
@@ -277,7 +277,7 @@ export default function AdminDashboardClient() {
       <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
         <div className="flex items-center justify-between border-b border-[#dce5ed] pb-3.5">
           <div>
-            <h2 className="text-base font-bold tracking-tight text-[#10263c] font-serif">
+            <h2 className="text-base font-bold tracking-tight text-[#202b22] font-serif">
               Quick Management Shortcuts
             </h2>
             <p className="text-xs text-[#415a6b] font-medium">Direct launchpad for common administrative operations</p>
@@ -291,13 +291,13 @@ export default function AdminDashboardClient() {
               <Link
                 key={act.title}
                 href={act.href}
-                className="p-4 rounded-2xl bg-[#f7f5ef] hover:bg-[#fdf8ec] border border-[#dce5ed] hover:border-[#996909] transition-all flex items-start gap-3.5 group shadow-2xs"
+                className="p-4 rounded-2xl bg-[#f7f5ef] hover:bg-[#fdf8ec] border border-[#dce5ed] hover:border-[#47634a] transition-all flex items-start gap-3.5 group shadow-2xs"
               >
-                <div className="p-2.5 rounded-xl bg-white border border-[#dce5ed] text-[#10263c] group-hover:bg-[#996909] group-hover:text-white transition-colors shrink-0">
+                <div className="p-2.5 rounded-xl bg-white border border-[#dce5ed] text-[#202b22] group-hover:bg-[#47634a] group-hover:text-white transition-colors shrink-0">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-bold text-[#10263c] group-hover:text-[#996909] transition-colors flex items-center justify-between">
+                  <div className="text-xs font-bold text-[#202b22] group-hover:text-[#47634a] transition-colors flex items-center justify-between">
                     <span>{act.title}</span>
                     <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
@@ -317,14 +317,14 @@ export default function AdminDashboardClient() {
         <div className="bg-white p-6 rounded-[22px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
           <div className="flex items-center justify-between border-b border-[#dce5ed] pb-3.5">
             <div>
-              <h3 className="text-base font-bold tracking-tight text-[#10263c] font-serif">
+              <h3 className="text-base font-bold tracking-tight text-[#202b22] font-serif">
                 Recent Inbound Inquiries
               </h3>
               <p className="text-xs text-[#415a6b] font-medium">Direct leads from contact forms &amp; consultation modal</p>
             </div>
             <Link
               href="/admin/leads"
-              className="text-xs font-bold text-[#996909] hover:underline inline-flex items-center gap-1"
+              className="text-xs font-bold text-[#47634a] hover:underline inline-flex items-center gap-1"
             >
               <span>View All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -342,24 +342,24 @@ export default function AdminDashboardClient() {
                     className="p-4 rounded-2xl bg-[#f7f5ef] border border-[#dce5ed] hover:border-[#cbd8e4] flex items-start justify-between gap-3 text-xs transition-colors"
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="w-8 h-8 rounded-xl bg-[#fdf8ec] text-[#996909] border border-[#e7d4a5] font-bold flex items-center justify-center shrink-0 text-xs">
+                      <div className="w-8 h-8 rounded-xl bg-[#fdf8ec] text-[#47634a] border border-[#e7d4a5] font-bold flex items-center justify-center shrink-0 text-xs">
                         {leadName.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <div className="font-bold text-[#10263c] truncate font-sans">{leadName}</div>
+                        <div className="font-bold text-[#202b22] truncate font-sans">{leadName}</div>
                         <div className="text-[#415a6b] text-[11px] font-medium truncate flex items-center gap-1.5 mt-0.5">
                           <Mail className="w-3 h-3 text-[#415a6b]" />
                           <span>{lead.email}</span>
                           {lead.phone && <span>• {lead.phone}</span>}
                         </div>
                         {enquiry && (
-                          <div className="text-[#10263c] text-[11px] mt-1.5 line-clamp-1 italic font-serif">
+                          <div className="text-[#202b22] text-[11px] mt-1.5 line-clamp-1 italic font-serif">
                             &ldquo;{enquiry}&rdquo;
                           </div>
                         )}
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-[#fdf8ec] text-[#996909] border border-[#e7d4a5] shrink-0 font-mono">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-[#fdf8ec] text-[#47634a] border border-[#e7d4a5] shrink-0 font-mono">
                       {lead.status || "NEW"}
                     </span>
                   </div>
@@ -375,14 +375,14 @@ export default function AdminDashboardClient() {
         <div className="bg-white p-6 rounded-[22px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
           <div className="flex items-center justify-between border-b border-[#dce5ed] pb-3.5">
             <div>
-              <h3 className="text-base font-bold tracking-tight text-[#10263c] font-serif">
+              <h3 className="text-base font-bold tracking-tight text-[#202b22] font-serif">
                 Recent Quote Wizard Submissions
               </h3>
               <p className="text-xs text-[#415a6b] font-medium">Real-time estimations from interactive Quote Wizard</p>
             </div>
             <Link
               href="/admin/quotations"
-              className="text-xs font-bold text-[#996909] hover:underline inline-flex items-center gap-1"
+              className="text-xs font-bold text-[#47634a] hover:underline inline-flex items-center gap-1"
             >
               <span>View All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -402,23 +402,23 @@ export default function AdminDashboardClient() {
                     className="p-4 rounded-2xl bg-[#f7f5ef] border border-[#dce5ed] hover:border-[#cbd8e4] flex items-start justify-between gap-3 text-xs transition-colors"
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="w-8 h-8 rounded-xl bg-slate-100 text-[#10263c] border border-slate-200 font-bold flex items-center justify-center shrink-0 text-xs">
-                        <FileSpreadsheet className="w-4 h-4 text-[#996909]" />
+                      <div className="w-8 h-8 rounded-xl bg-slate-100 text-[#202b22] border border-slate-200 font-bold flex items-center justify-center shrink-0 text-xs">
+                        <FileSpreadsheet className="w-4 h-4 text-[#47634a]" />
                       </div>
                       <div className="min-w-0">
-                        <div className="font-bold text-[#10263c] truncate font-sans">{clientName}</div>
+                        <div className="font-bold text-[#202b22] truncate font-sans">{clientName}</div>
                         <div className="text-[#415a6b] text-[11px] font-medium truncate flex items-center gap-1.5 mt-0.5">
                           <span>{shelterLabel}</span>
                           {sqftVal && <span>• {sqftVal} SQ FT</span>}
                         </div>
                         {total !== undefined && total !== null && Number(total) > 0 && (
-                          <div className="text-[#10263c] font-bold text-xs mt-1">
+                          <div className="text-[#202b22] font-bold text-xs mt-1">
                             Est: ${Number(total).toLocaleString()}
                           </div>
                         )}
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-[#fdf8ec] text-[#996909] border border-[#e7d4a5] shrink-0 font-mono">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-[#fdf8ec] text-[#47634a] border border-[#e7d4a5] shrink-0 font-mono">
                       {quote.status || "PENDING"}
                     </span>
                   </div>

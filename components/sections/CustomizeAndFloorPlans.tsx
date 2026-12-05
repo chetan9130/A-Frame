@@ -8,11 +8,11 @@ export function CustomizeAndFloorPlans({ floorPlans }: { floorPlans: FloorPlanIt
   const featuredPlans = (floorPlans || []).slice(0, 3);
 
   return (
-    <section className="bg-white text-[#10263c] py-10 sm:py-14 border-b border-[#dce5ed] w-full">
+    <section className="bg-white text-[#202b22] py-10 sm:py-14 border-b border-[#dce5ed] w-full">
       <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* 14. Customize Your Dream Home */}
-          <div className="lg:col-span-5 relative min-h-[340px] rounded-xl overflow-hidden bg-[#10263c] shadow-md flex flex-col justify-end group">
+          <div className="lg:col-span-5 relative min-h-[340px] rounded-xl overflow-hidden bg-[#202b22] shadow-md flex flex-col justify-end group">
             <Image
               src="/images/affordable/prefab.webp"
               alt="Custom affordable home layout and exterior"
@@ -20,7 +20,7 @@ export function CustomizeAndFloorPlans({ floorPlans }: { floorPlans: FloorPlanIt
               sizes="(max-width: 1024px) 100vw, 42vw"
               className="object-cover group-hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102d49]/95 via-[#102d49]/65 to-[#102d49]/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#253d2b]/95 via-[#253d2b]/65 to-[#253d2b]/20" />
             <div className="relative z-10 p-6 sm:p-8 text-white">
               <span className="inline-block text-[11px] font-display font-bold uppercase tracking-[0.14em] text-orange-300 mb-2">
                 Tailored To Your Property
@@ -34,7 +34,7 @@ export function CustomizeAndFloorPlans({ floorPlans }: { floorPlans: FloorPlanIt
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
                   href="/upload-floor-plan"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#996909] hover:bg-[#795005] text-white font-display font-semibold text-sm uppercase tracking-wider transition-colors shadow"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#47634a] hover:bg-[#425c44] text-white font-display font-semibold text-sm uppercase tracking-wider transition-colors shadow"
                 >
                   <span>Start Customizing</span>
                   <ArrowRight className="w-4 h-4" />
@@ -48,12 +48,12 @@ export function CustomizeAndFloorPlans({ floorPlans }: { floorPlans: FloorPlanIt
             <div>
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#795005] mb-1">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#425c44] mb-1">
                     <Ruler className="w-3.5 h-3.5" />
                     <span>Blueprint Library</span>
                   </span>
-                  <h2 className="font-sans font-extrabold text-[24px] sm:text-[30px] leading-tight tracking-tight text-[#075b94]">
-                    Floor Plans &amp; <span className="text-[#996909]">House Plans</span>
+                  <h2 className="font-sans font-extrabold text-[24px] sm:text-[30px] leading-tight tracking-tight text-[#253d2b]">
+                    Floor Plans &amp; <span className="text-[#47634a]">House Plans</span>
                   </h2>
                   <p className="mt-1 text-sm text-[#4a5568]">
                     Explore our collection of engineered home floor plans and downloadable layouts.
@@ -61,7 +61,7 @@ export function CustomizeAndFloorPlans({ floorPlans }: { floorPlans: FloorPlanIt
                 </div>
                 <Link
                   href="/floor-plans"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-display font-semibold uppercase tracking-wider text-[#075b94] hover:text-[#996909] shrink-0"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-display font-semibold uppercase tracking-wider text-[#253d2b] hover:text-[#47634a] shrink-0"
                 >
                   <span>All Floor Plans ({floorPlans.length.toLocaleString("en-US")})</span>
                   <ArrowRight className="w-4 h-4" />
@@ -78,7 +78,7 @@ export function CustomizeAndFloorPlans({ floorPlans }: { floorPlans: FloorPlanIt
                       <Link
                         key={plan.id}
                         href={`/floor-plans/${planSlug}`}
-                        className="flex flex-col rounded-lg overflow-hidden bg-white border border-[#dce5ed] hover:border-[#996909] hover:shadow-md transition-all group"
+                        className="flex flex-col rounded-lg overflow-hidden bg-white border border-[#dce5ed] hover:border-[#47634a] hover:shadow-md transition-all group"
                       >
                         <div className="relative aspect-[4/3] w-full bg-white border-b border-gray-100 overflow-hidden">
                           <Image
@@ -91,31 +91,31 @@ export function CustomizeAndFloorPlans({ floorPlans }: { floorPlans: FloorPlanIt
                         </div>
                         <div className="p-3 flex-1 flex flex-col justify-between">
                           <div>
-                            <h3 className="font-display font-bold text-[14px] text-[#10263c] group-hover:text-[#996909] line-clamp-1">
+                            <h3 className="font-display font-bold text-[14px] text-[#202b22] group-hover:text-[#47634a] line-clamp-1">
                               {plan.title || plan.name}
                             </h3>
                             <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[#526170]">
                               {plan.bedrooms ? (
                                 <span className="inline-flex items-center gap-1">
-                                  <BedDouble className="w-3 h-3 text-[#996909]" />
+                                  <BedDouble className="w-3 h-3 text-[#47634a]" />
                                   {plan.bedrooms} Bed
                                 </span>
                               ) : null}
                               {plan.bathrooms ? (
                                 <span className="inline-flex items-center gap-1">
-                                  <Bath className="w-3 h-3 text-[#996909]" />
+                                  <Bath className="w-3 h-3 text-[#47634a]" />
                                   {plan.bathrooms} Bath
                                 </span>
                               ) : null}
                               {plan.sqft ? (
                                 <span className="inline-flex items-center gap-1">
-                                  <Maximize2 className="w-3 h-3 text-[#075b94]" />
+                                  <Maximize2 className="w-3 h-3 text-[#253d2b]" />
                                   {plan.sqft.toLocaleString("en-US")} sq ft
                                 </span>
                               ) : null}
                             </div>
                           </div>
-                          <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-display font-semibold text-[#075b94] group-hover:text-[#996909]">
+                          <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-display font-semibold text-[#253d2b] group-hover:text-[#47634a]">
                             View Plan <ArrowRight className="w-3 h-3" />
                           </span>
                         </div>
@@ -130,7 +130,7 @@ export function CustomizeAndFloorPlans({ floorPlans }: { floorPlans: FloorPlanIt
                   </p>
                   <Link
                     href="/floor-plans"
-                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-display font-semibold uppercase tracking-wider text-[#996909]"
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-display font-semibold uppercase tracking-wider text-[#47634a]"
                   >
                     <span>Explore Floor Plans</span>
                     <ArrowRight className="w-3.5 h-3.5" />

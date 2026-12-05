@@ -102,7 +102,7 @@ export default function AdminFooterSettingsPage() {
   if (isLoading) {
     return (
       <div className="py-20 text-center text-gray-500 text-xs flex flex-col items-center gap-2">
-        <Loader2 className="w-6 h-6 animate-spin text-[#996909]" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#47634a]" />
         <span>Loading Footer settings...</span>
       </div>
     );
@@ -114,12 +114,12 @@ export default function AdminFooterSettingsPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/admin/settings"
-            className="p-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#10263c] hover:bg-[#f3efe6] transition-all shadow-2xs cursor-pointer"
+            className="p-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#202b22] hover:bg-[#f3efe6] transition-all shadow-2xs cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <h1 className="text-2xl font-serif font-bold text-[#10263c] tracking-tight">
+            <h1 className="text-2xl font-serif font-bold text-[#202b22] tracking-tight">
               Footer & Social Settings
             </h1>
             <p className="text-xs text-[#415a6b] mt-0.5 font-medium">
@@ -133,15 +133,15 @@ export default function AdminFooterSettingsPage() {
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#10263c] hover:bg-[#f3efe6] text-xs font-bold transition-all shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#202b22] hover:bg-[#f3efe6] text-xs font-bold transition-all shadow-2xs"
           >
-            <ExternalLink className="w-4 h-4 text-[#996909]" />
+            <ExternalLink className="w-4 h-4 text-[#47634a]" />
             <span>View Public Site</span>
           </a>
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#47634a] hover:bg-[#425c44] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
           >
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>Save Footer</span>
@@ -168,58 +168,58 @@ export default function AdminFooterSettingsPage() {
 
       {/* Tabs bar */}
       <div className="flex items-center gap-2 border-b border-[#dce5ed] pb-3 text-xs font-bold font-mono">
-        <Link href="/admin/settings" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#10263c]">All Settings</Link>
-        <Link href="/admin/settings/header" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#10263c]">Header</Link>
-        <Link href="/admin/settings/navigation" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#10263c]">Navigation</Link>
-        <Link href="/admin/settings/footer" className="px-3 py-1.5 rounded-lg bg-[#10263c] text-white">Footer</Link>
+        <Link href="/admin/settings" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#202b22]">All Settings</Link>
+        <Link href="/admin/settings/header" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#202b22]">Header</Link>
+        <Link href="/admin/settings/navigation" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#202b22]">Navigation</Link>
+        <Link href="/admin/settings/footer" className="px-3 py-1.5 rounded-lg bg-[#202b22] text-white">Footer</Link>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         {/* Brand Mission & Address */}
         <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
-          <h2 className="text-sm font-serif font-bold text-[#10263c] border-b border-[#dce5ed] pb-3">
+          <h2 className="text-sm font-serif font-bold text-[#202b22] border-b border-[#dce5ed] pb-3">
             Company Bio & Physical Headquarters
           </h2>
 
           <div>
-            <label className="block text-xs font-bold text-[#10263c] mb-1.5">Footer Brand Summary</label>
+            <label className="block text-xs font-bold text-[#202b22] mb-1.5">Footer Brand Summary</label>
             <textarea
               rows={4}
               value={settings?.footerText || ""}
               onChange={(e) => setSettings({ ...settings, footerText: e.target.value })}
-              placeholder="e.g. Amish Made Homes leads the American prefabricated housing movement..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+              placeholder="e.g. A Frame leads the American prefabricated housing movement..."
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#202b22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#10263c] mb-1.5">Headquarters / Plant Address</label>
+            <label className="block text-xs font-bold text-[#202b22] mb-1.5">Headquarters / Plant Address</label>
             <input
               type="text"
               value={settings?.address || ""}
               onChange={(e) => setSettings({ ...settings, address: e.target.value })}
               placeholder="Factory Headquarters, IN & Nationwide Delivery"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#202b22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Support Phone</label>
+              <label className="block text-xs font-bold text-[#202b22] mb-1.5">Support Phone</label>
               <input
                 type="text"
                 value={settings?.phone || ""}
                 onChange={(e) => setSettings({ ...settings, phone: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs font-mono text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs font-mono text-[#202b22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Support Email</label>
+              <label className="block text-xs font-bold text-[#202b22] mb-1.5">Support Email</label>
               <input
                 type="email"
                 value={settings?.email || ""}
                 onChange={(e) => setSettings({ ...settings, email: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#202b22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
               />
             </div>
           </div>
@@ -227,12 +227,12 @@ export default function AdminFooterSettingsPage() {
 
         {/* Social Media Channels */}
         <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
-          <h2 className="text-sm font-serif font-bold text-[#10263c] border-b border-[#dce5ed] pb-3">
+          <h2 className="text-sm font-serif font-bold text-[#202b22] border-b border-[#dce5ed] pb-3">
             Social Media Handles & Links
           </h2>
 
           <div>
-            <label className="block text-xs font-bold text-[#10263c] mb-1">YouTube Channel URL</label>
+            <label className="block text-xs font-bold text-[#202b22] mb-1">YouTube Channel URL</label>
             <input
               type="text"
               value={settings?.socialLinks?.youtube || ""}
@@ -243,12 +243,12 @@ export default function AdminFooterSettingsPage() {
                 })
               }
               placeholder="https://www.youtube.com/@modularhome"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs font-mono text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs font-mono text-[#202b22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#10263c] mb-1">Facebook URL</label>
+            <label className="block text-xs font-bold text-[#202b22] mb-1">Facebook URL</label>
             <input
               type="text"
               value={settings?.socialLinks?.facebook || ""}
@@ -259,12 +259,12 @@ export default function AdminFooterSettingsPage() {
                 })
               }
               placeholder="https://www.facebook.com/modularhome"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs font-mono text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs font-mono text-[#202b22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#10263c] mb-1">Instagram URL</label>
+            <label className="block text-xs font-bold text-[#202b22] mb-1">Instagram URL</label>
             <input
               type="text"
               value={settings?.socialLinks?.instagram || ""}
@@ -275,12 +275,12 @@ export default function AdminFooterSettingsPage() {
                 })
               }
               placeholder="https://www.instagram.com/modularhome"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs font-mono text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs font-mono text-[#202b22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#10263c] mb-1">TikTok URL</label>
+            <label className="block text-xs font-bold text-[#202b22] mb-1">TikTok URL</label>
             <input
               type="text"
               value={settings?.socialLinks?.tiktok || ""}
@@ -291,12 +291,12 @@ export default function AdminFooterSettingsPage() {
                 })
               }
               placeholder="https://www.tiktok.com/@modularhome"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs font-mono text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs font-mono text-[#202b22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#10263c] mb-1">X (Twitter) URL</label>
+            <label className="block text-xs font-bold text-[#202b22] mb-1">X (Twitter) URL</label>
             <input
               type="text"
               value={settings?.socialLinks?.x || settings?.socialLinks?.twitter || ""}
@@ -307,7 +307,7 @@ export default function AdminFooterSettingsPage() {
                 })
               }
               placeholder="https://x.com/modularhome"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs font-mono text-[#10263c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs font-mono text-[#202b22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
             />
           </div>
         </div>
@@ -316,7 +316,7 @@ export default function AdminFooterSettingsPage() {
         <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4 lg:col-span-2">
           <div className="flex items-center justify-between border-b border-[#dce5ed] pb-3">
             <div>
-              <h2 className="text-sm font-serif font-bold text-[#10263c]">
+              <h2 className="text-sm font-serif font-bold text-[#202b22]">
                 Custom Footer Quick Links
               </h2>
               <p className="text-[11px] text-[#415a6b]">
@@ -326,9 +326,9 @@ export default function AdminFooterSettingsPage() {
             <button
               type="button"
               onClick={addFooterLink}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f3efe6] hover:bg-[#eaecee] text-[#10263c] text-xs font-bold border border-[#cbd8e4] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f3efe6] hover:bg-[#eaecee] text-[#202b22] text-xs font-bold border border-[#cbd8e4] transition-colors cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5 text-[#996909]" />
+              <Plus className="w-3.5 h-3.5 text-[#47634a]" />
               <span>Add Link</span>
             </button>
           </div>
@@ -347,14 +347,14 @@ export default function AdminFooterSettingsPage() {
                       value={link.label}
                       onChange={(e) => updateFooterLink(idx, "label", e.target.value)}
                       placeholder="Link Label"
-                      className="px-3 py-1.5 rounded-lg border border-[#cbd8e4] bg-white text-xs text-[#10263c] font-bold focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                      className="px-3 py-1.5 rounded-lg border border-[#cbd8e4] bg-white text-xs text-[#202b22] font-bold focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                     />
                     <input
                       type="text"
                       value={link.href}
                       onChange={(e) => updateFooterLink(idx, "href", e.target.value)}
                       placeholder="Target URL (e.g. /floor-plans)"
-                      className="px-3 py-1.5 rounded-lg border border-[#cbd8e4] bg-white text-xs font-mono text-[#10263c] focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                      className="px-3 py-1.5 rounded-lg border border-[#cbd8e4] bg-white text-xs font-mono text-[#202b22] focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                     />
                   </div>
                   <button

@@ -13,7 +13,7 @@ export function SubPageHeader({ badge, title, highlight, description, breadcrumb
   return (
     <section className="catalog-page-heading">
       <div className="catalog-heading-photo" aria-hidden="true">
-        <Image src="/images/affordable/hero.webp" alt="" fill sizes="(max-width: 767px) 100vw, 45vw" className="object-cover" />
+        <Image src="/images/a-frame/hero.webp" alt="" fill sizes="(max-width: 767px) 100vw, 45vw" className="object-cover" />
       </div>
       <div className="site-container relative z-10">
         <Breadcrumbs items={breadcrumbs} />

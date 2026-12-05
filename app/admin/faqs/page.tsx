@@ -155,7 +155,7 @@ export default function AdminFaqsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce5ed] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10263c] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202b22] font-serif">
             Frequently Asked Questions (FAQ)
           </h1>
           <p className="text-xs sm:text-sm text-[#415a6b] mt-1 font-medium">
@@ -165,7 +165,7 @@ export default function AdminFaqsPage() {
 
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#47634a] hover:bg-[#425c44] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>New FAQ</span>
@@ -181,7 +181,7 @@ export default function AdminFaqsPage() {
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
               selectedCategory === cat
                 ? "bg-[#0f1218] text-white shadow-xs"
-                : "bg-white border border-[#dce5ed] text-[#415a6b] hover:border-[#996909] hover:text-[#10263c]"
+                : "bg-white border border-[#dce5ed] text-[#415a6b] hover:border-[#47634a] hover:text-[#202b22]"
             }`}
           >
             {cat === "ALL" ? "All Categories" : cat}
@@ -192,7 +192,7 @@ export default function AdminFaqsPage() {
       {/* FAQ List */}
       {isLoading ? (
         <div className="py-24 text-center text-[#415a6b] text-xs flex flex-col items-center gap-2 font-medium">
-          <Loader2 className="w-8 h-8 animate-spin text-[#996909]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#47634a]" />
           <span>Loading FAQs...</span>
         </div>
       ) : faqs.length === 0 ? (
@@ -204,7 +204,7 @@ export default function AdminFaqsPage() {
           {faqs.map((faq) => (
             <div
               key={faq.id}
-              className="bg-white rounded-[16px] border border-[#dce5ed] p-5 shadow-xs hover:border-[#996909] transition-all flex flex-col sm:flex-row sm:items-start justify-between gap-4 group"
+              className="bg-white rounded-[16px] border border-[#dce5ed] p-5 shadow-xs hover:border-[#47634a] transition-all flex flex-col sm:flex-row sm:items-start justify-between gap-4 group"
             >
               <div className="space-y-2 flex-1">
                 <div className="flex items-center gap-2">
@@ -221,7 +221,7 @@ export default function AdminFaqsPage() {
                     {faq.status}
                   </span>
                 </div>
-                <h3 className="font-bold text-sm text-[#10263c]">{faq.question}</h3>
+                <h3 className="font-bold text-sm text-[#202b22]">{faq.question}</h3>
                 <p className="text-xs text-[#415a6b] leading-relaxed line-clamp-2 font-medium">
                   {faq.answer}
                 </p>
@@ -236,7 +236,7 @@ export default function AdminFaqsPage() {
                 </button>
                 <button
                   onClick={() => handleDelete(faq.id, faq.question)}
-                  className="p-2 rounded-xl text-[#415a6b] hover:text-[#996909] hover:bg-red-50 transition-colors"
+                  className="p-2 rounded-xl text-[#415a6b] hover:text-[#47634a] hover:bg-red-50 transition-colors"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -251,7 +251,7 @@ export default function AdminFaqsPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-[22px] max-w-lg w-full p-6 space-y-5 border border-[#dce5ed] shadow-2xl animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-[#dce5ed] pb-4">
-              <h3 className="text-lg font-bold text-[#10263c] font-serif">
+              <h3 className="text-lg font-bold text-[#202b22] font-serif">
                 {editingFaq ? "Edit FAQ" : "Create New FAQ"}
               </h3>
               <button
@@ -264,7 +264,7 @@ export default function AdminFaqsPage() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#202b22] mb-1">
                   Question *
                 </label>
                 <input
@@ -273,12 +273,12 @@ export default function AdminFaqsPage() {
                   placeholder="e.g. How long does factory construction take?"
                   value={form.question}
                   onChange={(e) => setForm({ ...form, question: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#47634a] font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#202b22] mb-1">
                   Answer *
                 </label>
                 <textarea
@@ -287,19 +287,19 @@ export default function AdminFaqsPage() {
                   placeholder="Provide the comprehensive answer..."
                   value={form.answer}
                   onChange={(e) => setForm({ ...form, answer: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-medium resize-none"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#47634a] font-medium resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#202b22] mb-1">
                     Category
                   </label>
                   <select
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-bold"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#47634a] font-bold"
                   >
                     <option value="General">General</option>
                     <option value="Delivery & Timeline">Delivery & Timeline</option>
@@ -309,13 +309,13 @@ export default function AdminFaqsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#202b22] mb-1">
                     Status
                   </label>
                   <select
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-bold"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#47634a] font-bold"
                   >
                     <option value="PUBLISHED">Published</option>
                     <option value="DRAFT">Draft</option>
@@ -334,7 +334,7 @@ export default function AdminFaqsPage() {
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl bg-[#47634a] hover:bg-[#425c44] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save FAQ</span>

@@ -84,12 +84,12 @@ export default function FinancingPage() {
         breadcrumbs={[{ label: "Financing" }]}
       />
 
-      <section className="bg-paper text-[#10263c] py-16">
+      <section className="bg-paper text-[#202b22] py-16">
         <div className="site-container">
           {/* Interactive Calculator */}
           <div className="mb-20">
             <div className="text-center max-w-2xl mx-auto mb-10">
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-[#10263c]">
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-[#202b22]">
                 Home &amp; Cabin Payment Calculator
               </h2>
               <p className="mt-2 text-sm text-gray-600">
@@ -103,7 +103,7 @@ export default function FinancingPage() {
                 <div>
                   <div className="flex justify-between items-center text-sm font-bold text-gray-800 mb-2">
                     <span>Estimated Project Amount:</span>
-                    <span className="text-lg font-display text-[#996909]">
+                    <span className="text-lg font-display text-[#47634a]">
                       ${loanAmount.toLocaleString("en-US")}
                     </span>
                   </div>
@@ -114,7 +114,7 @@ export default function FinancingPage() {
                     step="5000"
                     value={loanAmount}
                     onChange={(e) => setLoanAmount(Number(e.target.value))}
-                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#996909]"
+                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#47634a]"
                   />
                   <div className="flex justify-between text-[11px] text-gray-400 mt-1">
                     <span>$15,000 (Cabin / Tiny Home)</span>
@@ -125,7 +125,7 @@ export default function FinancingPage() {
                 <div>
                   <div className="flex justify-between items-center text-sm font-bold text-gray-800 mb-2">
                     <span>Loan Term (Years):</span>
-                    <span className="text-lg font-display text-[#996909]">{loanTermYears} Years</span>
+                    <span className="text-lg font-display text-[#47634a]">{loanTermYears} Years</span>
                   </div>
                   <div className="grid grid-cols-4 gap-2">
                     {[5, 7, 10, 15].map((yr) => (
@@ -134,7 +134,7 @@ export default function FinancingPage() {
                         onClick={() => setLoanTermYears(yr)}
                         className={`py-2 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
                           loanTermYears === yr
-                            ? "bg-[#10263c] text-white border-black"
+                            ? "bg-[#202b22] text-white border-black"
                             : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
                         }`}
                       >
@@ -147,7 +147,7 @@ export default function FinancingPage() {
                 <div>
                   <div className="flex justify-between items-center text-sm font-bold text-gray-800 mb-2">
                     <span>Estimated APR:</span>
-                    <span className="text-lg font-display text-[#996909]">{interestRate}%</span>
+                    <span className="text-lg font-display text-[#47634a]">{interestRate}%</span>
                   </div>
                   <input
                     type="range"
@@ -156,7 +156,7 @@ export default function FinancingPage() {
                     step="0.5"
                     value={interestRate}
                     onChange={(e) => setInterestRate(Number(e.target.value))}
-                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#996909]"
+                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#47634a]"
                   />
                   <div className="flex justify-between text-[11px] text-gray-400 mt-1">
                     <span>4.99% (Tier 1 Prime)</span>
@@ -166,12 +166,12 @@ export default function FinancingPage() {
               </div>
 
               {/* Result Card (Right 5 cols) */}
-              <div className="lg:col-span-5 bg-[#091e33] text-white p-6 sm:p-8 rounded-xl flex flex-col justify-between border border-[#cbdbe6]">
+              <div className="lg:col-span-5 bg-[#091e33] text-white p-6 sm:p-8 rounded-xl flex flex-col justify-between border border-[#cfd8cd]">
                 <div>
                   <div className="text-xs uppercase tracking-wider font-bold text-gray-400 mb-1">
                     Estimated Monthly Payment
                   </div>
-                  <div className="text-4xl sm:text-5xl font-display font-black text-[#996909] tracking-tight">
+                  <div className="text-4xl sm:text-5xl font-display font-black text-[#47634a] tracking-tight">
                     ${Math.round(monthlyPayment).toLocaleString("en-US")}
                     <span className="text-sm font-normal text-gray-400">/mo</span>
                   </div>
@@ -179,7 +179,7 @@ export default function FinancingPage() {
                     Principal &amp; Interest based on {loanTermYears}-year term at {interestRate}% APR.
                   </div>
 
-                  <div className="mt-6 pt-6 border-t border-[#cbdbe6] space-y-2 text-xs text-gray-300">
+                  <div className="mt-6 pt-6 border-t border-[#cfd8cd] space-y-2 text-xs text-gray-300">
                     <div className="flex justify-between">
                       <span className="text-gray-400">Total Financed:</span>
                       <span className="font-semibold text-white">${loanAmount.toLocaleString("en-US")}</span>
@@ -222,22 +222,22 @@ export default function FinancingPage() {
               {loanPrograms.map((program) => (
                 <div
                   key={program.title}
-                  className="p-6 sm:p-8 rounded-xl border border-gray-200 bg-white hover:border-[#996909] hover:shadow-xl transition-all flex flex-col justify-between"
+                  className="p-6 sm:p-8 rounded-xl border border-gray-200 bg-white hover:border-[#47634a] hover:shadow-xl transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-[10px] font-display font-bold uppercase tracking-wider text-[#996909] bg-[#996909]/10 px-2 py-0.5 rounded">
+                      <span className="text-[10px] font-display font-bold uppercase tracking-wider text-[#47634a] bg-[#47634a]/10 px-2 py-0.5 rounded">
                         {program.badge}
                       </span>
                       <span className="text-xs font-semibold text-gray-500">{program.terms}</span>
                     </div>
 
-                    <h4 className="font-display font-bold text-lg text-[#10263c] mb-2">
+                    <h4 className="font-display font-bold text-lg text-[#202b22] mb-2">
                       {program.title}
                     </h4>
 
                     <div className="flex items-baseline gap-2 mb-4">
-                      <span className="text-2xl font-display font-black text-[#10263c]">
+                      <span className="text-2xl font-display font-black text-[#202b22]">
                         {program.rates}
                       </span>
                       <span className="text-xs text-gray-500">| {program.maxAmount}</span>
@@ -246,7 +246,7 @@ export default function FinancingPage() {
                     <div className="space-y-2.5 text-xs text-gray-600 mb-6">
                       {program.features.map((feat, i) => (
                         <div key={i} className="flex items-start gap-2">
-                          <Check className="w-3.5 h-3.5 text-[#996909] shrink-0 mt-0.5" />
+                          <Check className="w-3.5 h-3.5 text-[#47634a] shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </div>
                       ))}
@@ -268,7 +268,7 @@ export default function FinancingPage() {
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
               <div className="p-4">
-                <div className="w-12 h-12 rounded-full bg-[#10263c] text-white font-display font-extrabold text-lg flex items-center justify-center mx-auto mb-3">
+                <div className="w-12 h-12 rounded-full bg-[#202b22] text-white font-display font-extrabold text-lg flex items-center justify-center mx-auto mb-3">
                   1
                 </div>
                 <h5 className="font-display font-bold text-sm uppercase">Select Your Model</h5>
@@ -278,7 +278,7 @@ export default function FinancingPage() {
               </div>
 
               <div className="p-4">
-                <div className="w-12 h-12 rounded-full bg-[#996909] text-white font-display font-extrabold text-lg flex items-center justify-center mx-auto mb-3">
+                <div className="w-12 h-12 rounded-full bg-[#47634a] text-white font-display font-extrabold text-lg flex items-center justify-center mx-auto mb-3">
                   2
                 </div>
                 <h5 className="font-display font-bold text-sm uppercase">Fast Soft-Credit Check</h5>
@@ -288,7 +288,7 @@ export default function FinancingPage() {
               </div>
 
               <div className="p-4">
-                <div className="w-12 h-12 rounded-full bg-[#10263c] text-white font-display font-extrabold text-lg flex items-center justify-center mx-auto mb-3">
+                <div className="w-12 h-12 rounded-full bg-[#202b22] text-white font-display font-extrabold text-lg flex items-center justify-center mx-auto mb-3">
                   3
                 </div>
                 <h5 className="font-display font-bold text-sm uppercase">Fabrication Commences</h5>

@@ -85,8 +85,8 @@ export default function AdminLogsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce5ed] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10263c] font-serif flex items-center gap-2.5">
-            <Activity className="w-7 h-7 text-[#996909]" />
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202b22] font-serif flex items-center gap-2.5">
+            <Activity className="w-7 h-7 text-[#47634a]" />
             <span>Audit Trail & Activity Logs</span>
           </h1>
           <p className="text-xs sm:text-sm text-[#415a6b] mt-1 font-medium">
@@ -96,9 +96,9 @@ export default function AdminLogsPage() {
 
         <button
           onClick={fetchLogs}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#dce5ed] bg-white hover:bg-gray-50 text-[#10263c] text-xs font-bold shadow-xs transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#dce5ed] bg-white hover:bg-gray-50 text-[#202b22] text-xs font-bold shadow-xs transition-all cursor-pointer self-start sm:self-auto"
         >
-          <RefreshCw className="w-4 h-4 text-[#996909]" />
+          <RefreshCw className="w-4 h-4 text-[#47634a]" />
           <span>Refresh Feed</span>
         </button>
       </div>
@@ -112,7 +112,7 @@ export default function AdminLogsPage() {
             placeholder="Filter logs by keyword, user, action..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-medium"
+            className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#47634a] font-medium"
           />
         </div>
 
@@ -121,7 +121,7 @@ export default function AdminLogsPage() {
           <select
             value={filterAction}
             onChange={(e) => setFilterAction(e.target.value)}
-            className="px-3 py-1.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-bold"
+            className="px-3 py-1.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#47634a] font-bold"
           >
             <option value="ALL">All Actions</option>
             <option value="LOGIN_SUCCESS">Login Success</option>
@@ -136,7 +136,7 @@ export default function AdminLogsPage() {
       {/* Log Feed */}
       {isLoading ? (
         <div className="py-24 text-center text-[#415a6b] text-xs flex flex-col items-center gap-2 font-medium">
-          <Loader2 className="w-8 h-8 animate-spin text-[#996909]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#47634a]" />
           <span>Loading activity logs...</span>
         </div>
       ) : filteredLogs.length === 0 ? (
@@ -153,7 +153,7 @@ export default function AdminLogsPage() {
                     <span className={`px-2 py-0.5 rounded-md border text-[10px] font-bold font-mono uppercase ${getActionBadgeColor(log.action)}`}>
                       {log.action}
                     </span>
-                    <span className="text-xs font-bold text-[#10263c]">
+                    <span className="text-xs font-bold text-[#202b22]">
                       {log.user_name || "Admin"}
                     </span>
                     {log.user_role && (
@@ -163,7 +163,7 @@ export default function AdminLogsPage() {
                     )}
                   </div>
 
-                  <p className="text-xs text-[#10263c] font-medium leading-relaxed">
+                  <p className="text-xs text-[#202b22] font-medium leading-relaxed">
                     {log.description}
                   </p>
 

@@ -372,7 +372,7 @@ export default function QuotePage() {
         ]}
       />
 
-      <section className="bg-[#fcfbf9] text-[#10263c] py-12 sm:py-16">
+      <section className="bg-[#fcfbf9] text-[#202b22] py-12 sm:py-16">
         <div className="site-container max-w-6xl">
           {success ? (
             /* ── SUCCESS STATE ──────────────────────────────────── */
@@ -386,12 +386,12 @@ export default function QuotePage() {
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                   Quote Request Received
                 </span>
-                <h2 className="font-display font-black text-2xl sm:text-3xl text-[#10263c]">
+                <h2 className="font-display font-black text-2xl sm:text-3xl text-[#202b22]">
                   Thank You, {formData.name}!
                 </h2>
                 {orderId && (
                   <p className="text-xs font-mono text-gray-500">
-                    Quote Reference: <strong className="text-[#10263c] font-bold">{orderId}</strong>
+                    Quote Reference: <strong className="text-[#202b22] font-bold">{orderId}</strong>
                   </p>
                 )}
               </div>
@@ -399,26 +399,26 @@ export default function QuotePage() {
               <div className="p-5 rounded-2xl bg-gray-50 border border-gray-200 text-left text-xs space-y-2.5 max-w-lg mx-auto">
                 <div className="flex justify-between py-1 border-b border-gray-200">
                   <span className="text-gray-500">Selected Model:</span>
-                  <strong className="text-[#10263c] font-semibold">{selectedModel.name}</strong>
+                  <strong className="text-[#202b22] font-semibold">{selectedModel.name}</strong>
                 </div>
                 <div className="flex justify-between py-1 border-b border-gray-200">
                   <span className="text-gray-500">Delivery Location:</span>
-                  <strong className="text-[#10263c] font-semibold">{formData.state}</strong>
+                  <strong className="text-[#202b22] font-semibold">{formData.state}</strong>
                 </div>
                 <div className="flex justify-between py-1 border-b border-gray-200">
                   <span className="text-gray-500">Estimated Total:</span>
-                  <strong className="text-[#996909] font-bold text-sm">
+                  <strong className="text-[#47634a] font-bold text-sm">
                     ${totalEstimate.toLocaleString("en-US")}
                   </strong>
                 </div>
                 <div className="flex justify-between py-1">
                   <span className="text-gray-500">Target Timeline:</span>
-                  <strong className="text-[#10263c] font-semibold">{formData.timeline}</strong>
+                  <strong className="text-[#202b22] font-semibold">{formData.timeline}</strong>
                 </div>
               </div>
 
               <p className="text-xs text-gray-600 max-w-md mx-auto leading-relaxed">
-                Our architectural engineering team has received your project parameters. A defense engineer will review your soil, delivery logistics, and blueprints, and contact you at <strong className="text-[#10263c]">{formData.email}</strong> and <strong className="text-[#10263c]">{formData.phone}</strong> within 24 business hours.
+                Our architectural engineering team has received your project parameters. A defense engineer will review your soil, delivery logistics, and blueprints, and contact you at <strong className="text-[#202b22]">{formData.email}</strong> and <strong className="text-[#202b22]">{formData.phone}</strong> within 24 business hours.
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -431,7 +431,7 @@ export default function QuotePage() {
                 </a>
                 <Link
                   href="/models"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-[#10263c] font-display font-semibold uppercase tracking-wider text-xs transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-[#202b22] font-display font-semibold uppercase tracking-wider text-xs transition-colors"
                 >
                   <span>Browse More Shelter Models</span>
                 </Link>
@@ -461,7 +461,7 @@ export default function QuotePage() {
                     <button
                       type="button"
                       onClick={() => setShowModelPicker(!showModelPicker)}
-                      className="text-xs font-display font-bold text-[#996909] hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-display font-bold text-[#47634a] hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <span>{showModelPicker ? "Close List" : "Change Model"}</span>
                       <ChevronDown
@@ -488,7 +488,7 @@ export default function QuotePage() {
                           }}
                           className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-center justify-between gap-2 cursor-pointer ${
                             selectedModel.id === choice.id
-                              ? "bg-[#996909] text-white font-bold"
+                              ? "bg-[#47634a] text-white font-bold"
                               : "hover:bg-white text-gray-800"
                           }`}
                         >
@@ -526,13 +526,13 @@ export default function QuotePage() {
                           }
                         }}
                       />
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#10263c]/85 backdrop-blur-sm text-white text-[10px] font-display font-bold uppercase tracking-wider">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#202b22]/85 backdrop-blur-sm text-white text-[10px] font-display font-bold uppercase tracking-wider">
                         {selectedModel.category}
                       </span>
                     </div>
 
                     <div>
-                      <h3 className="font-display font-bold text-lg sm:text-xl text-[#10263c] leading-tight">
+                      <h3 className="font-display font-bold text-lg sm:text-xl text-[#202b22] leading-tight">
                         {selectedModel.name}
                       </h3>
                       <p className="text-xs text-gray-500 mt-1 line-clamp-2 leading-relaxed">
@@ -543,14 +543,14 @@ export default function QuotePage() {
                     {/* Specs Pills */}
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-100 flex items-center gap-2">
-                        <Home className="w-3.5 h-3.5 text-[#996909] shrink-0" />
+                        <Home className="w-3.5 h-3.5 text-[#47634a] shrink-0" />
                         <div>
                           <div className="text-[10px] text-gray-400 uppercase font-mono">Area</div>
                           <div className="font-bold text-gray-800">{selectedModel.sqft} Sq Ft</div>
                         </div>
                       </div>
                       <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-100 flex items-center gap-2">
-                        <Shield className="w-3.5 h-3.5 text-[#996909] shrink-0" />
+                        <Shield className="w-3.5 h-3.5 text-[#47634a] shrink-0" />
                         <div>
                           <div className="text-[10px] text-gray-400 uppercase font-mono">Capacity</div>
                           <div className="font-bold text-gray-800 truncate">{selectedModel.capacity}</div>
@@ -578,7 +578,7 @@ export default function QuotePage() {
                           onClick={() => toggleAddon(addon.id)}
                           className={`p-3 rounded-2xl border transition-all flex items-start justify-between gap-3 cursor-pointer ${
                             isSelected
-                              ? "border-[#996909] bg-red-50/50 ring-1 ring-[#996909]"
+                              ? "border-[#47634a] bg-red-50/50 ring-1 ring-[#47634a]"
                               : "border-gray-200 bg-white hover:border-gray-300"
                           }`}
                         >
@@ -586,7 +586,7 @@ export default function QuotePage() {
                             <div
                               className={`w-4 h-4 rounded mt-0.5 flex items-center justify-center shrink-0 transition-colors ${
                                 isSelected
-                                  ? "bg-[#996909] text-white"
+                                  ? "bg-[#47634a] text-white"
                                   : "border border-gray-300 bg-white"
                               }`}
                             >
@@ -601,7 +601,7 @@ export default function QuotePage() {
                               </div>
                             </div>
                           </div>
-                          <span className="text-xs font-bold text-[#996909] shrink-0">
+                          <span className="text-xs font-bold text-[#47634a] shrink-0">
                             +${addon.price.toLocaleString("en-US")}
                           </span>
                         </div>
@@ -611,7 +611,7 @@ export default function QuotePage() {
                 </div>
 
                 {/* Live Estimate Breakdown Box */}
-                <div className="p-6 rounded-3xl bg-[#091e33] text-white border border-[#cbdbe6] shadow-lg space-y-4">
+                <div className="p-6 rounded-3xl bg-[#091e33] text-white border border-[#cfd8cd] shadow-lg space-y-4">
                   <div className="flex items-center justify-between text-xs text-gray-400">
                     <span>Base Model Turnkey:</span>
                     <span className="font-bold text-white">
@@ -626,7 +626,7 @@ export default function QuotePage() {
                       </span>
                     </div>
                   )}
-                  <div className="pt-3 border-t border-[#cbdbe6] flex items-baseline justify-between">
+                  <div className="pt-3 border-t border-[#cfd8cd] flex items-baseline justify-between">
                     <div>
                       <div className="text-[10px] font-display font-bold uppercase tracking-wider text-gray-400">
                         Estimated Turnkey Amount:
@@ -635,12 +635,12 @@ export default function QuotePage() {
                         Includes certified structural engineering &amp; factory fabrication
                       </div>
                     </div>
-                    <div className="text-2xl sm:text-3xl font-display font-black text-[#996909] tracking-tight">
+                    <div className="text-2xl sm:text-3xl font-display font-black text-[#47634a] tracking-tight">
                       ${totalEstimate.toLocaleString("en-US")}
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-[#cbdbe6] flex items-center gap-2 text-[11px] text-gray-400">
+                  <div className="pt-2 border-t border-[#cfd8cd] flex items-center gap-2 text-[11px] text-gray-400">
                     <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
                     <span>Fixed-price guarantee upon signed engineering review.</span>
                   </div>
@@ -648,7 +648,7 @@ export default function QuotePage() {
 
                 {/* Direct Phone Assistance Banner */}
                 <div className="p-4 rounded-2xl bg-white border border-gray-200 flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-red-50 text-[#996909] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-red-50 text-[#47634a] flex items-center justify-center shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
@@ -657,7 +657,7 @@ export default function QuotePage() {
                     </div>
                     <a
                       href="tel:8125954033"
-                      className="text-xs sm:text-sm font-bold text-[#10263c] hover:text-[#996909] transition-colors"
+                      className="text-xs sm:text-sm font-bold text-[#202b22] hover:text-[#47634a] transition-colors"
                     >
                       Call (812) 595-4033 (Mon–Sat 8am–7pm EST)
                     </a>
@@ -669,11 +669,11 @@ export default function QuotePage() {
               <div className="lg:col-span-7">
                 <div className="p-6 sm:p-10 rounded-3xl bg-white border border-gray-200 shadow-xl space-y-6">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-[#996909] text-xs font-bold border border-red-200/60 mb-2">
-                      <Lock className="w-3 h-3 text-[#996909]" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-[#47634a] text-xs font-bold border border-red-200/60 mb-2">
+                      <Lock className="w-3 h-3 text-[#47634a]" />
                       Strictly Confidential Project Intake
                     </span>
-                    <h2 className="font-display font-black text-2xl sm:text-3xl text-[#10263c] tracking-tight">
+                    <h2 className="font-display font-black text-2xl sm:text-3xl text-[#202b22] tracking-tight">
                       Your Project &amp; Delivery Information
                     </h2>
                     <p className="text-xs text-gray-500 mt-1.5 leading-relaxed">
@@ -692,7 +692,7 @@ export default function QuotePage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
-                          Full Name <span className="text-[#996909]">*</span>
+                          Full Name <span className="text-[#47634a]">*</span>
                         </label>
                         <input
                           type="text"
@@ -700,13 +700,13 @@ export default function QuotePage() {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="John Smith"
-                          className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-1 focus:ring-[#996909] transition-colors"
+                          className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#47634a] focus:ring-1 focus:ring-[#47634a] transition-colors"
                         />
                       </div>
 
                       <div>
                         <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
-                          Phone Number <span className="text-[#996909]">*</span>
+                          Phone Number <span className="text-[#47634a]">*</span>
                         </label>
                         <input
                           type="tel"
@@ -714,7 +714,7 @@ export default function QuotePage() {
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           placeholder="(812) 555-0199"
-                          className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-1 focus:ring-[#996909] transition-colors"
+                          className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#47634a] focus:ring-1 focus:ring-[#47634a] transition-colors"
                         />
                         <span className="text-[10px] text-gray-400 mt-0.5 block">
                           For engineering site verification
@@ -726,7 +726,7 @@ export default function QuotePage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
-                          Email Address <span className="text-[#996909]">*</span>
+                          Email Address <span className="text-[#47634a]">*</span>
                         </label>
                         <input
                           type="email"
@@ -734,7 +734,7 @@ export default function QuotePage() {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="client@example.com"
-                          className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-1 focus:ring-[#996909] transition-colors"
+                          className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#47634a] focus:ring-1 focus:ring-[#47634a] transition-colors"
                         />
                         <span className="text-[10px] text-gray-400 mt-0.5 block">
                           Where your formal quote &amp; CAD plans will be sent
@@ -743,7 +743,7 @@ export default function QuotePage() {
 
                       <div>
                         <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
-                          Project Location (City, State / ZIP) <span className="text-[#996909]">*</span>
+                          Project Location (City, State / ZIP) <span className="text-[#47634a]">*</span>
                         </label>
                         <input
                           type="text"
@@ -751,7 +751,7 @@ export default function QuotePage() {
                           value={formData.state}
                           onChange={(e) => setFormData({ ...formData, state: e.target.value })}
                           placeholder="e.g. Dallas, TX 75001"
-                          className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-1 focus:ring-[#996909] transition-colors"
+                          className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#47634a] focus:ring-1 focus:ring-[#47634a] transition-colors"
                         />
                         <span className="text-[10px] text-gray-400 mt-0.5 block">
                           Needed to calculate freight &amp; soil engineering
@@ -769,7 +769,7 @@ export default function QuotePage() {
                           <select
                             value={formData.timeline}
                             onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                            className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-1 focus:ring-[#996909] bg-white appearance-none cursor-pointer"
+                            className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#47634a] focus:ring-1 focus:ring-[#47634a] bg-white appearance-none cursor-pointer"
                           >
                             <option value="Immediate (30-60 Days)">Immediate (Within 30–60 Days)</option>
                             <option value="1 to 3 Months">1 to 3 Months</option>
@@ -788,7 +788,7 @@ export default function QuotePage() {
                           <select
                             value={formData.propertyType}
                             onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-                            className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-1 focus:ring-[#996909] bg-white appearance-none cursor-pointer"
+                            className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#47634a] focus:ring-1 focus:ring-[#47634a] bg-white appearance-none cursor-pointer"
                           >
                             <option value="Private Rural Acreage">Private Rural Acreage / Land</option>
                             <option value="Suburban Residential Lot">Suburban Residential Property</option>
@@ -810,7 +810,7 @@ export default function QuotePage() {
                         value={formData.notes}
                         onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                         placeholder="Tell us about your property, desired burial depth, soil conditions, custom layout rooms, or specific threat protections..."
-                        className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-1 focus:ring-[#996909] transition-colors"
+                        className="w-full text-xs sm:text-sm px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#47634a] focus:ring-1 focus:ring-[#47634a] transition-colors"
                       />
                     </div>
 
@@ -819,7 +819,7 @@ export default function QuotePage() {
                       <button
                         type="submit"
                         disabled={loading}
-                        className="w-full py-4 px-6 rounded-2xl bg-[#996909] hover:bg-[#795005] active:bg-[#a81010] text-white font-display font-bold uppercase tracking-wider text-sm sm:text-base shadow-xl shadow-red-600/30 hover:shadow-2xl hover:shadow-red-600/40 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                        className="w-full py-4 px-6 rounded-2xl bg-[#47634a] hover:bg-[#425c44] active:bg-[#a81010] text-white font-display font-bold uppercase tracking-wider text-sm sm:text-base shadow-xl shadow-red-600/30 hover:shadow-2xl hover:shadow-red-600/40 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                       >
                         {loading ? (
                           <>

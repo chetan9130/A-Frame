@@ -35,7 +35,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     roleOrContext: "Property Owner",
     location: "Florida",
     quote:
-      "Amish Made Homes handled everything from layout customization to transport and setup. Transparent factory-direct pricing, genuine American craftsmanship, and straightforward financing with no hidden fees.",
+      "A Frame handled everything from layout customization to transport and setup. Transparent factory-direct pricing, genuine American craftsmanship, and straightforward financing with no hidden fees.",
     rating: 5,
     avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
   },

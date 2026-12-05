@@ -88,7 +88,7 @@ export default function CustomerAccountDashboard() {
   if (isLoading || !customer) {
     return (
       <div className="min-h-[70vh] bg-white flex flex-col items-center justify-center p-8">
-        <Loader2 className="w-10 h-10 animate-spin text-[#996909] mb-4" />
+        <Loader2 className="w-10 h-10 animate-spin text-[#47634a] mb-4" />
         <p className="text-sm font-semibold text-gray-600">Verifying customer session...</p>
       </div>
     );
@@ -167,11 +167,11 @@ export default function CustomerAccountDashboard() {
   return (
     <div className="min-h-screen bg-white">
       {/* ── Top Customer Hero Banner ── */}
-      <section className="bg-[#102d49] text-white border-b border-gray-800">
+      <section className="bg-[#253d2b] text-white border-b border-gray-800">
         <div className="site-container py-8 sm:py-10">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-start sm:items-center gap-4">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#996909] flex items-center justify-center text-white font-display font-black text-2xl shadow-lg shrink-0">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#47634a] flex items-center justify-center text-white font-display font-black text-2xl shadow-lg shrink-0">
                 {customer.name?.charAt(0)?.toUpperCase() || "C"}
               </div>
               <div>
@@ -204,7 +204,7 @@ export default function CustomerAccountDashboard() {
                 href="/upload-floor-plan"
                 className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-colors flex items-center gap-1.5 border border-white/10"
               >
-                <PlusCircle className="w-3.5 h-3.5 text-[#996909]" />
+                <PlusCircle className="w-3.5 h-3.5 text-[#47634a]" />
                 <span>Upload Plan</span>
               </Link>
               <button
@@ -235,11 +235,11 @@ export default function CustomerAccountDashboard() {
                   onClick={() => setActiveTab(tab.id as any)}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer ${
                     isActive
-                      ? "bg-white text-[#102d49] shadow-md"
+                      ? "bg-white text-[#253d2b] shadow-md"
                       : "text-gray-400 hover:text-white hover:bg-white/5"
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? "text-[#996909]" : "text-gray-400"}`} />
+                  <Icon className={`w-4 h-4 ${isActive ? "text-[#47634a]" : "text-gray-400"}`} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -256,14 +256,14 @@ export default function CustomerAccountDashboard() {
             {/* Metric Stat Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-10 h-10 rounded-xl bg-red-50 text-[#996909] flex items-center justify-center mb-3">
+                <div className="w-10 h-10 rounded-xl bg-red-50 text-[#47634a] flex items-center justify-center mb-3">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div className="text-2xl font-black font-display text-gray-900">2</div>
                 <div className="text-xs font-semibold text-gray-500 mt-0.5">Saved Blueprints</div>
                 <button
                   onClick={() => setActiveTab("blueprints")}
-                  className="mt-3 text-xs font-bold text-[#996909] hover:underline flex items-center gap-1"
+                  className="mt-3 text-xs font-bold text-[#47634a] hover:underline flex items-center gap-1"
                 >
                   View blueprints &rarr;
                 </button>
@@ -277,7 +277,7 @@ export default function CustomerAccountDashboard() {
                 <div className="text-xs font-semibold text-gray-500 mt-0.5">Active Inquiries</div>
                 <button
                   onClick={() => setActiveTab("quotes")}
-                  className="mt-3 text-xs font-bold text-[#996909] hover:underline flex items-center gap-1"
+                  className="mt-3 text-xs font-bold text-[#47634a] hover:underline flex items-center gap-1"
                 >
                   Track progress &rarr;
                 </button>
@@ -302,7 +302,7 @@ export default function CustomerAccountDashboard() {
                 <div className="text-xs font-semibold text-gray-500 mt-0.5">Engineering Hotline</div>
                 <a
                   href="tel:+18125954033"
-                  className="mt-3 text-xs font-bold text-[#996909] hover:underline flex items-center gap-1"
+                  className="mt-3 text-xs font-bold text-[#47634a] hover:underline flex items-center gap-1"
                 >
                   Call +1 (812) 595-4033
                 </a>
@@ -317,17 +317,17 @@ export default function CustomerAccountDashboard() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <Link
                   href="/upload-floor-plan"
-                  className="p-4 rounded-xl bg-white border border-gray-200 hover:border-[#996909] hover:shadow-md transition-all group flex flex-col justify-between"
+                  className="p-4 rounded-xl bg-white border border-gray-200 hover:border-[#47634a] hover:shadow-md transition-all group flex flex-col justify-between"
                 >
                   <div>
-                    <div className="font-bold text-gray-900 group-hover:text-[#996909] text-sm">
+                    <div className="font-bold text-gray-900 group-hover:text-[#47634a] text-sm">
                       Upload Custom Floor Plan
                     </div>
                     <p className="text-xs text-gray-500 mt-1">
                       Upload PDF/CAD plans for free engineering structural assessment.
                     </p>
                   </div>
-                  <div className="mt-4 flex items-center gap-1 text-xs font-bold text-[#996909]">
+                  <div className="mt-4 flex items-center gap-1 text-xs font-bold text-[#47634a]">
                     <span>Upload Now</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -335,17 +335,17 @@ export default function CustomerAccountDashboard() {
 
                 <Link
                   href="/quote"
-                  className="p-4 rounded-xl bg-white border border-gray-200 hover:border-[#996909] hover:shadow-md transition-all group flex flex-col justify-between"
+                  className="p-4 rounded-xl bg-white border border-gray-200 hover:border-[#47634a] hover:shadow-md transition-all group flex flex-col justify-between"
                 >
                   <div>
-                    <div className="font-bold text-gray-900 group-hover:text-[#996909] text-sm">
+                    <div className="font-bold text-gray-900 group-hover:text-[#47634a] text-sm">
                       Request Bunker Quote
                     </div>
                     <p className="text-xs text-gray-500 mt-1">
                       Get itemized specs, blast ratings, and delivery timelines for your location.
                     </p>
                   </div>
-                  <div className="mt-4 flex items-center gap-1 text-xs font-bold text-[#996909]">
+                  <div className="mt-4 flex items-center gap-1 text-xs font-bold text-[#47634a]">
                     <span>Request Quote</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -353,17 +353,17 @@ export default function CustomerAccountDashboard() {
 
                 <Link
                   href="/models"
-                  className="p-4 rounded-xl bg-white border border-gray-200 hover:border-[#996909] hover:shadow-md transition-all group flex flex-col justify-between"
+                  className="p-4 rounded-xl bg-white border border-gray-200 hover:border-[#47634a] hover:shadow-md transition-all group flex flex-col justify-between"
                 >
                   <div>
-                    <div className="font-bold text-gray-900 group-hover:text-[#996909] text-sm">
+                    <div className="font-bold text-gray-900 group-hover:text-[#47634a] text-sm">
                       Explore Shelter Catalog
                     </div>
                     <p className="text-xs text-gray-500 mt-1">
                       Browse certified underground, storm, and blast-resistant models.
                     </p>
                   </div>
-                  <div className="mt-4 flex items-center gap-1 text-xs font-bold text-[#996909]">
+                  <div className="mt-4 flex items-center gap-1 text-xs font-bold text-[#47634a]">
                     <span>Browse Models</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -402,7 +402,7 @@ export default function CustomerAccountDashboard() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="text-[11px] font-bold text-[#996909] uppercase tracking-wider block">
+                      <span className="text-[11px] font-bold text-[#47634a] uppercase tracking-wider block">
                         {bp.category}
                       </span>
                       <h3 className="text-base font-extrabold text-gray-900 mt-0.5">{bp.title}</h3>
@@ -465,7 +465,7 @@ export default function CustomerAccountDashboard() {
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-[#996909]">{quo.id}</span>
+                      <span className="font-mono text-xs font-bold text-[#47634a]">{quo.id}</span>
                       <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">
                         {quo.status}
                       </span>
@@ -532,7 +532,7 @@ export default function CustomerAccountDashboard() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                   />
                 </div>
 
@@ -554,7 +554,7 @@ export default function CustomerAccountDashboard() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+1 (812) 595-4033"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
               </div>
 
@@ -570,7 +570,7 @@ export default function CustomerAccountDashboard() {
                     value={street}
                     onChange={(e) => setStreet(e.target.value)}
                     placeholder="123 Defense Way"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                   />
                 </div>
 
@@ -582,7 +582,7 @@ export default function CustomerAccountDashboard() {
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="Indianapolis"
-                      className="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -592,7 +592,7 @@ export default function CustomerAccountDashboard() {
                       value={state}
                       onChange={(e) => setState(e.target.value)}
                       placeholder="IN"
-                      className="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -602,7 +602,7 @@ export default function CustomerAccountDashboard() {
                       value={zip}
                       onChange={(e) => setZip(e.target.value)}
                       placeholder="46201"
-                      className="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                     />
                   </div>
                 </div>

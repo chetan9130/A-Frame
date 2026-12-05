@@ -83,8 +83,8 @@ export function FloorPlansCatalog({ initialPlans }: FloorPlansCatalogProps) {
                 onClick={() => setActiveCategory(category)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-[#996909] text-white shadow-md shadow-red-600/25"
-                    : "bg-[#f3f4f6] text-[#4b5563] hover:bg-[#e5e7eb] hover:text-[#10263c]"
+                    ? "bg-[#47634a] text-white shadow-md shadow-red-600/25"
+                    : "bg-[#f3f4f6] text-[#4b5563] hover:bg-[#e5e7eb] hover:text-[#202b22]"
                 }`}
               >
                 {category === "All" ? "All Blueprints" : category}
@@ -102,7 +102,7 @@ export function FloorPlansCatalog({ initialPlans }: FloorPlansCatalogProps) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search floor plans..."
-              className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-[#e5e7eb] bg-[#f9fafb] focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-600/15 focus:border-[#996909] transition-all"
+              className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-[#e5e7eb] bg-[#f9fafb] focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-600/15 focus:border-[#47634a] transition-all"
             />
           </div>
 
@@ -110,7 +110,7 @@ export function FloorPlansCatalog({ initialPlans }: FloorPlansCatalogProps) {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="appearance-none pl-3 pr-8 py-2 text-xs font-semibold rounded-xl border border-[#e5e7eb] bg-[#f9fafb] hover:bg-white text-[#374151] focus:outline-none focus:ring-2 focus:ring-red-600/15 focus:border-[#996909] transition-all cursor-pointer"
+              className="appearance-none pl-3 pr-8 py-2 text-xs font-semibold rounded-xl border border-[#e5e7eb] bg-[#f9fafb] hover:bg-white text-[#374151] focus:outline-none focus:ring-2 focus:ring-red-600/15 focus:border-[#47634a] transition-all cursor-pointer"
             >
               <option value="featured">Featured First</option>
               <option value="price_asc">Price: Low to High</option>
@@ -133,7 +133,7 @@ export function FloorPlansCatalog({ initialPlans }: FloorPlansCatalogProps) {
           <button
             type="button"
             onClick={() => setActiveCategory("All")}
-            className="text-[#996909] hover:underline font-semibold cursor-pointer"
+            className="text-[#47634a] hover:underline font-semibold cursor-pointer"
           >
             Clear filters
           </button>
@@ -149,10 +149,10 @@ export function FloorPlansCatalog({ initialPlans }: FloorPlansCatalogProps) {
         </div>
       ) : (
         <div className="py-20 text-center rounded-xl bg-white border border-[#e5e7eb] p-8 max-w-lg mx-auto">
-          <div className="w-14 h-14 mx-auto rounded-xl bg-orange-50 text-[#996909] flex items-center justify-center mb-4">
+          <div className="w-14 h-14 mx-auto rounded-xl bg-orange-50 text-[#47634a] flex items-center justify-center mb-4">
             <Sparkles className="w-6 h-6" />
           </div>
-          <h3 className="font-sans font-black text-lg text-[#10263c]">
+          <h3 className="font-sans font-black text-lg text-[#202b22]">
             No blueprint plans match your criteria
           </h3>
           <p className="mt-2 text-xs text-[#6b7280] leading-relaxed">

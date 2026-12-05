@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { RESOURCES } from "@/data/resources";
 
 export const metadata: Metadata = {
-  title: "Engineering Resources & Buyer Guides | Amish Made Homes",
+  title: "Engineering Resources & Buyer Guides | A Frame",
   description:
     "Download technical guides, subterranean soil evaluation checklists, Swiss NBC maintenance manuals, and FEMA storm shelter standards.",
 };
@@ -31,10 +31,10 @@ export default function ResourcesPage() {
         breadcrumbs={[{ label: "Resources" }]}
       />
 
-      <section className="bg-paper text-[#10263c] py-16">
+      <section className="bg-paper text-[#202b22] py-16">
         <div className="site-container">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#10263c]">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#202b22]">
               Download Technical Documentation
             </h2>
             <p className="mt-3 text-sm text-gray-600">
@@ -46,11 +46,11 @@ export default function ResourcesPage() {
             {RESOURCES.map((res) => (
               <div
                 key={res.slug}
-                className="p-8 rounded-2xl border border-gray-200 bg-white hover:border-[#996909] hover:shadow-xl transition-all flex flex-col justify-between"
+                className="p-8 rounded-2xl border border-gray-200 bg-white hover:border-[#47634a] hover:shadow-xl transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-display font-bold uppercase tracking-wider text-[#996909] bg-[#996909]/10 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-display font-bold uppercase tracking-wider text-[#47634a] bg-[#47634a]/10 px-2 py-0.5 rounded">
                       {res.category}
                     </span>
                     <span className="text-xs text-gray-400">
@@ -58,7 +58,7 @@ export default function ResourcesPage() {
                     </span>
                   </div>
 
-                  <h3 className="font-display font-bold text-lg text-[#10263c] mb-2">
+                  <h3 className="font-display font-bold text-lg text-[#202b22] mb-2">
                     {res.title}
                   </h3>
 
@@ -70,7 +70,7 @@ export default function ResourcesPage() {
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                   <Link
                     href={`/resources/${res.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-[#996909] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-[#47634a] hover:underline"
                   >
                     <span>View Technical Abstract</span>
                     <ArrowRight className="w-3.5 h-3.5" />

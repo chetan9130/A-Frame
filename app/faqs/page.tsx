@@ -30,7 +30,7 @@ const EXTENDED_FAQS: CategorizedFaq[] = [
   {
     category: "General & Craftsmanship",
     id: "gen-1",
-    question: "How are Amish Made Homes and modular homes constructed?",
+    question: "How are A Frame and modular homes constructed?",
     answer:
       "Our cabins and modular homes are built indoors in climate-controlled American facilities using quality structural lumber, heavy-gauge fasteners, and precision joinery. Building indoors protects materials from weather exposure and ensures consistent quality from framing to interior trim.",
   },
@@ -44,7 +44,7 @@ const EXTENDED_FAQS: CategorizedFaq[] = [
   {
     category: "General & Craftsmanship",
     id: "gen-3",
-    question: "Are Amish Made Homes designed for year-round, four-season living?",
+    question: "Are A Frame designed for year-round, four-season living?",
     answer:
       "Yes. Our modular homes, cabins, barndominiums, and ADUs are engineered for four-season residential comfort with high R-value insulation packages, energy-efficient double-pane windows, durable metal or architectural shingle roofing, and full HVAC systems.",
   },
@@ -62,7 +62,7 @@ const EXTENDED_FAQS: CategorizedFaq[] = [
     id: "inst-2",
     question: "Do you deliver nationwide across the United States?",
     answer:
-      "Yes. Amish Made Homes coordinates nationwide freight delivery and crane setting across the continental United States. Before delivery, our logistics team reviews your property access, driveway width, and utility staging so setup goes smoothly.",
+      "Yes. A Frame coordinates nationwide freight delivery and crane setting across the continental United States. Before delivery, our logistics team reviews your property access, driveway width, and utility staging so setup goes smoothly.",
   },
   {
     category: "Site Prep & Delivery",
@@ -85,7 +85,7 @@ const EXTENDED_FAQS: CategorizedFaq[] = [
     id: "air-2",
     question: "Can I submit my own floor plan or purchase construction blueprints?",
     answer:
-      "Yes. You can browse our Floor Plan Store for ready-to-build architectural blueprints or upload your own floor plan sketch or CAD file for a custom Amish Made Homes estimate.",
+      "Yes. You can browse our Floor Plan Store for ready-to-build architectural blueprints or upload your own floor plan sketch or CAD file for a custom A Frame estimate.",
   },
 
   // Permits & Zoning
@@ -167,8 +167,8 @@ export default function FaqsPage() {
             return {
               category,
               id: item.id,
-              question: String(item.question || "").replace(/BombShelters?\.com|BombShelters/gi, "Amish Made Homes"),
-              answer: String(item.answer || "").replace(/BombShelters?\.com|BombShelters/gi, "Amish Made Homes"),
+              question: String(item.question || "").replace(/BombShelters?\.com|BombShelters/gi, "A Frame"),
+              answer: String(item.answer || "").replace(/BombShelters?\.com|BombShelters/gi, "A Frame"),
             };
           });
           setFaqsList(dynamicList);
@@ -194,11 +194,11 @@ export default function FaqsPage() {
         badge="KNOWLEDGE BASE"
         title="FREQUENTLY ASKED"
         highlight="QUESTIONS"
-        description="Clear answers covering Amish Made Homes craftsmanship, modular home delivery, foundations, customization, permits, and financing."
+        description="Clear answers covering A Frame craftsmanship, modular home delivery, foundations, customization, permits, and financing."
         breadcrumbs={[{ label: "FAQs" }]}
       />
 
-      <section className="bg-paper text-[#10263c] py-16">
+      <section className="bg-paper text-[#202b22] py-16">
         <div className="site-container">
           {/* Search Bar & Category Filters */}
           <div className="max-w-3xl mx-auto mb-12 space-y-6">
@@ -208,7 +208,7 @@ export default function FaqsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search questions (e.g. modular homes, delivery, cost, permits, financing)..."
-                className="w-full text-sm sm:text-base px-4 py-3.5 pl-11 rounded-lg border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-2 focus:ring-[#996909]/20 shadow-sm"
+                className="w-full text-sm sm:text-base px-4 py-3.5 pl-11 rounded-lg border border-gray-300 focus:outline-none focus:border-[#47634a] focus:ring-2 focus:ring-[#47634a]/20 shadow-sm"
               />
               <Search className="w-5 h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               {searchQuery && (
@@ -229,7 +229,7 @@ export default function FaqsPage() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                     selectedCategory === cat
-                      ? "bg-[#10263c] text-white shadow"
+                      ? "bg-[#202b22] text-white shadow"
                       : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
                 >
@@ -251,7 +251,7 @@ export default function FaqsPage() {
                     setSelectedCategory("All Categories");
                     setSearchQuery("");
                   }}
-                  className="mt-4 px-4 py-2 text-xs font-semibold rounded bg-[#996909] text-white"
+                  className="mt-4 px-4 py-2 text-xs font-semibold rounded bg-[#47634a] text-white"
                 >
                   Reset Filters
                 </button>
@@ -268,12 +268,12 @@ export default function FaqsPage() {
                       onClick={() => setOpenFaq(isOpen ? null : faq.id)}
                       className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 bg-gray-50 hover:bg-gray-100/80 transition-colors"
                     >
-                      <span className="font-display font-bold text-sm sm:text-base text-[#10263c]">
+                      <span className="font-display font-bold text-sm sm:text-base text-[#202b22]">
                         {faq.question}
                       </span>
                       <ChevronDown
                         className={`w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200 ${
-                          isOpen ? "rotate-180 text-[#996909]" : ""
+                          isOpen ? "rotate-180 text-[#47634a]" : ""
                         }`}
                       />
                     </button>
@@ -292,11 +292,11 @@ export default function FaqsPage() {
           {/* Still Have Questions Box */}
           <div className="max-w-3xl mx-auto mt-12 p-6 rounded-xl bg-gray-50 border border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <h4 className="font-display font-bold text-base text-[#10263c]">
+              <h4 className="font-display font-bold text-base text-[#202b22]">
                 Have a specific site engineering question?
               </h4>
               <p className="text-xs text-gray-600 mt-0.5">
-                Our Amish Made Homes home specialists are available to review your project plans directly.
+                Our A Frame home specialists are available to review your project plans directly.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
@@ -304,7 +304,7 @@ export default function FaqsPage() {
                 href="tel:+18125954033"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-gray-300 font-display font-bold text-xs hover:border-black transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-[#996909]" />
+                <Phone className="w-3.5 h-3.5 text-[#47634a]" />
                 <span>812-595-4033</span>
               </a>
               <Button asLink href="/contact" size="sm">

@@ -12,7 +12,7 @@ export async function FeaturedModels({
   defaultModels?: ProductModel[];
 }) {
   let modelsToDisplay: ProductModel[] = initialModels || [];
-  if (modelsToDisplay.length === 0) {
+  if (!initialModels) {
     try {
       const dynamicProducts = await getBombShelterProducts(true);
       if (dynamicProducts && dynamicProducts.length > 0) {
@@ -29,23 +29,26 @@ export async function FeaturedModels({
     return null;
   }
 
+  // Send only the fields rendered by the interactive model cards to the browser.
+  const card = ({id, name, price, badge, category, specs, capacity, imageUrl}: ProductModel) =>
+    ({id, name, price, badge, category, specs, capacity, imageUrl});
   return (
     <section
       id="featured-models"
-      className="bg-[#f7f5ef] text-[#10263c] py-10 sm:py-14 border-b border-[#dce5ed] overflow-hidden w-full"
+      className="bg-[#f7f5ef] text-[#202b22] py-10 sm:py-14 border-b border-[#dce5ed] overflow-hidden w-full"
     >
       <div className="site-container">
         <SectionHeading
           title="Homes Available"
           highlight="Right Now"
-          subtitle="Move-in ready and quick-ship modular homes, prefabs, barndominiums, and Amish Made Homes nationwide."
+          subtitle="Move-in ready and quick-ship modular homes, prefabs, barndominiums, and A-frame homes nationwide."
           linkLabel={`View All Models (${modelsToDisplay.length.toLocaleString("en-US")})`}
           linkHref="/models"
         />
 
         <HomesAvailableClient
-          models={modelsToDisplay}
-          defaultModels={defaultModels}
+          models={modelsToDisplay.map(card)}
+          defaultModels={defaultModels?.map(card)}
         />
       </div>
     </section>

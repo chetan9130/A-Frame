@@ -8,7 +8,7 @@ import { FloorPlansCatalog } from "@/components/floor-plans/FloorPlansCatalog";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Home Floor Plans & Cabin Designs | Amish Made Homes",
+  title: "Home Floor Plans & Cabin Designs | A Frame",
   description:
     "Browse home floor plans, cabin layouts, and design packages. Compare available spaces and find inspiration for your project.",
 };
@@ -32,10 +32,10 @@ export default async function FloorPlansPage() {
         breadcrumbs={[{ label: "Floor Plans" }]}
       />
 
-      <section className="bg-[#f9fafb] text-[#10263c] py-16">
+      <section className="bg-[#f9fafb] text-[#202b22] py-16">
         <div className="site-container">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#10263c]">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#202b22]">
               Thoughtful Plans. Everyday Possibilities.
             </h2>
             <p className="mt-3 text-sm text-gray-600">

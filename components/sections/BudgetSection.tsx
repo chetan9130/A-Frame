@@ -15,38 +15,38 @@ export function BudgetSection({
       subtitle: "Affordable Options",
       count: budgetCounts.under75,
       imageUrl: "/images/affordable/tiny.webp",
-      href: "/modular-homes-under-100k",
+      href: "/models?budget=under75",
     },
     {
       label: "$75K – $150K",
       subtitle: "Great Value Homes",
       count: budgetCounts.mid,
       imageUrl: "/images/affordable/prefab.webp",
-      href: "/models",
+      href: "/models?budget=mid",
     },
     {
       label: "$150K – $250K",
       subtitle: "Most Popular",
       count: budgetCounts.upper,
       imageUrl: "/images/affordable/hero.webp",
-      href: "/models",
+      href: "/models?budget=upper",
     },
     {
       label: "$250K+",
       subtitle: "Premium & Custom Homes",
       count: budgetCounts.premium,
       imageUrl: "/images/cat-steel-framed-homes.png",
-      href: "/models",
+      href: "/models?budget=premium",
     },
   ];
 
   return (
-    <section className="bg-white text-[#10263c] py-10 sm:py-14 border-b border-[#dce5ed] w-full">
+    <section className="bg-white text-[#202b22] py-10 sm:py-14 border-b border-[#dce5ed] w-full">
       <div className="site-container">
         <SectionHeading
           title="Find a Home in"
           highlight="Your Budget"
-          subtitle="Explore engineered Amish Made Homes, modular homes, and building kits matched to your target price range."
+          subtitle="Explore A-frame homes, modular homes, and building kits matched to your target price range."
           linkLabel="Explore All Price Ranges"
           linkHref="/pricing"
         />
@@ -65,9 +65,9 @@ export function BudgetSection({
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#102d49]/95 via-[#102d49]/45 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#253d2b]/95 via-[#253d2b]/45 to-transparent" />
               <div className="absolute top-3 left-3">
-                <span className="inline-block px-2.5 py-1 rounded-full bg-[#996909] text-white font-display font-bold text-[11px] uppercase tracking-wider shadow">
+                <span className="inline-block px-2.5 py-1 rounded-full bg-[#47634a] text-white font-display font-bold text-[11px] uppercase tracking-wider shadow">
                   {tier.count.toLocaleString("en-US")} {tier.count === 1 ? "Model" : "Models"}
                 </span>
               </div>
@@ -76,7 +76,7 @@ export function BudgetSection({
                   <h3 className="font-display font-bold text-2xl leading-none">{tier.label}</h3>
                   <p className="mt-1 text-xs text-white/85">{tier.subtitle}</p>
                 </div>
-                <span className="w-8 h-8 rounded-full bg-white/15 group-hover:bg-[#996909] flex items-center justify-center transition-colors shrink-0">
+                <span className="w-8 h-8 rounded-full bg-white/15 group-hover:bg-[#47634a] flex items-center justify-center transition-colors shrink-0">
                   <ArrowRight className="w-4 h-4" />
                 </span>
               </div>

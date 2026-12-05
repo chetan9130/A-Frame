@@ -169,8 +169,8 @@ export default function AdminSecurityPage() {
     <div className="space-y-6 animate-in fade-in duration-300 pb-12 max-w-4xl">
       {/* Header */}
       <div className="border-b border-[#dce5ed] pb-5">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10263c] font-serif flex items-center gap-2.5">
-          <KeyRound className="w-7 h-7 text-[#996909]" />
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202b22] font-serif flex items-center gap-2.5">
+          <KeyRound className="w-7 h-7 text-[#47634a]" />
           <span>Security & Two-Factor Authentication</span>
         </h1>
         <p className="text-xs sm:text-sm text-[#415a6b] mt-1 font-medium">
@@ -197,13 +197,13 @@ export default function AdminSecurityPage() {
           <div className="flex items-center gap-4">
             <div
               className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
-                currentUser?.twoFactorEnabled ? "bg-emerald-50 text-emerald-600" : "bg-red-50 text-[#996909]"
+                currentUser?.twoFactorEnabled ? "bg-emerald-50 text-emerald-600" : "bg-red-50 text-[#47634a]"
               }`}
             >
               {currentUser?.twoFactorEnabled ? <ShieldCheck className="w-6 h-6" /> : <ShieldAlert className="w-6 h-6" />}
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-[#10263c]">
+              <h2 className="text-base sm:text-lg font-bold text-[#202b22]">
                 Authenticator App (TOTP)
               </h2>
               <p className="text-xs text-[#415a6b] mt-0.5">
@@ -236,7 +236,7 @@ export default function AdminSecurityPage() {
                 <button
                   onClick={handleStart2FASetup}
                   disabled={isProcessing}
-                  className="px-6 py-3 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="px-6 py-3 rounded-xl bg-[#47634a] hover:bg-[#425c44] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isProcessing ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
                   <span>Set Up Two-Factor Authentication</span>
@@ -247,14 +247,14 @@ export default function AdminSecurityPage() {
             {setupStep === "setup" && totpData && (
               <div className="space-y-6 pt-2 animate-in fade-in">
                 <div className="p-5 rounded-2xl bg-[#f7f5ef] border border-[#dce5ed] space-y-4">
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#10263c]">
+                  <h3 className="text-xs font-black uppercase tracking-wider text-[#202b22]">
                     Step 1: Add Account to Authenticator App
                   </h3>
                   <p className="text-xs text-[#415a6b]">
                     Enter the following Base32 secret key manually in your authenticator app:
                   </p>
 
-                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#dce5ed] font-mono text-sm font-bold text-[#10263c]">
+                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#dce5ed] font-mono text-sm font-bold text-[#202b22]">
                     <span className="tracking-widest">{totpData.secret}</span>
                     <button
                       onClick={() => {
@@ -262,7 +262,7 @@ export default function AdminSecurityPage() {
                         setCopiedSecret(true);
                         setTimeout(() => setCopiedSecret(false), 2500);
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-[#996909] hover:text-[#10263c] text-xs font-bold flex items-center gap-1 transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-[#47634a] hover:text-[#202b22] text-xs font-bold flex items-center gap-1 transition-colors"
                     >
                       {copiedSecret ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copiedSecret ? "Copied" : "Copy Secret"}</span>
@@ -291,7 +291,7 @@ export default function AdminSecurityPage() {
                   <p className="text-xs text-[#713f12]">
                     If you lose access to your authenticator app, each single-use recovery code will grant login access.
                   </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono text-xs font-bold text-[#10263c]">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono text-xs font-bold text-[#202b22]">
                     {totpData.recoveryCodes.map((code, idx) => (
                       <div key={idx} className="p-2 bg-white rounded-lg border border-[#fde047] text-center">
                         {code}
@@ -303,7 +303,7 @@ export default function AdminSecurityPage() {
                 {/* Verification Form */}
                 <form onSubmit={handleVerify2FA} className="space-y-4 pt-2">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#202b22] mb-1">
                       Step 3: Enter 6-Digit Code from App
                     </label>
                     <input
@@ -313,7 +313,7 @@ export default function AdminSecurityPage() {
                       placeholder="e.g. 482910"
                       value={verifyCode}
                       onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, ""))}
-                      className="w-full sm:w-64 px-4 py-3 text-lg font-mono font-black text-center tracking-[0.3em] rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909]"
+                      className="w-full sm:w-64 px-4 py-3 text-lg font-mono font-black text-center tracking-[0.3em] rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#47634a]"
                     />
                   </div>
 
@@ -328,7 +328,7 @@ export default function AdminSecurityPage() {
                     <button
                       type="submit"
                       disabled={isProcessing || verifyCode.length !== 6}
-                      className="px-6 py-2.5 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+                      className="px-6 py-2.5 rounded-xl bg-[#47634a] hover:bg-[#425c44] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2 cursor-pointer"
                     >
                       {isProcessing && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                       <span>Verify & Activate 2FA</span>
@@ -340,7 +340,7 @@ export default function AdminSecurityPage() {
           </div>
         ) : (
           <div className="space-y-4 pt-2">
-            <h3 className="text-xs font-black uppercase tracking-wider text-[#10263c]">
+            <h3 className="text-xs font-black uppercase tracking-wider text-[#202b22]">
               Disable Two-Factor Authentication
             </h3>
             <p className="text-xs text-[#415a6b]">
@@ -371,8 +371,8 @@ export default function AdminSecurityPage() {
 
       {/* Session Security Card */}
       <div className="bg-white rounded-[22px] border border-[#dce5ed] p-6 sm:p-8 shadow-xs space-y-4">
-        <h2 className="text-base sm:text-lg font-bold text-[#10263c] flex items-center gap-2">
-          <Lock className="w-5 h-5 text-[#996909]" />
+        <h2 className="text-base sm:text-lg font-bold text-[#202b22] flex items-center gap-2">
+          <Lock className="w-5 h-5 text-[#47634a]" />
           <span>Active Sessions & Device Management</span>
         </h2>
         <p className="text-xs text-[#415a6b] leading-relaxed">

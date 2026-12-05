@@ -153,7 +153,7 @@ function getDefaultSectionsForPage(page) {
           type: 'CTA',
           title: 'Speak With A Senior Defense Project Manager',
           subtitle: 'Get an itemized custom build breakdown for your specific parcel.',
-          content: 'Call 812-595-4033 or email defense@bombshelters.com.',
+          content: 'Call 812-595-4033 or email amishbuiltbuildings@gmail.com.',
           structured_content: {
             page_slug: slug,
             section_key: 'cta_banner',
@@ -324,7 +324,7 @@ function getDefaultSectionsForPage(page) {
             section_type: 'TRUST',
             cards: [
               { title: '24/7 Defense Hotline', description: 'Direct telephone line: 812-595-4033' },
-              { title: 'Encrypted Email Inquiries', description: 'defense@bombshelters.com' },
+              { title: 'Encrypted Email Inquiries', description: 'amishbuiltbuildings@gmail.com' },
               { title: 'Nationwide Field Logistics', description: 'Over 200 vetted subterranean excavation crews across all 50 states' }
             ]
           },

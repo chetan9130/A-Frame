@@ -100,13 +100,13 @@ export function FloorPlanDetailView({
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] text-[#10263c] pb-24">
+    <div className="min-h-screen bg-[#f8f9fa] text-[#202b22] pb-24">
       {/* Top Header / Back Bar */}
       <div className="bg-white border-b border-[#e5e7eb] sticky top-14 sm:top-16 z-30 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
           <Link
             href="/floor-plans"
-            className="inline-flex items-center gap-2 text-xs font-bold text-[#4b5563] hover:text-[#996909] transition-colors cursor-pointer group"
+            className="inline-flex items-center gap-2 text-xs font-bold text-[#4b5563] hover:text-[#47634a] transition-colors cursor-pointer group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
             <span>Back to Floor Plan Catalog</span>
@@ -117,7 +117,7 @@ export function FloorPlanDetailView({
             variant="outline"
             label="Share Plan"
             buttonTitle={`Share ${plan.title || plan.name}`}
-            className="gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-gray-50 text-[#10263c] text-xs font-bold shadow-xs cursor-pointer transition-all border border-[#e5e7eb]"
+            className="gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-gray-50 text-[#202b22] text-xs font-bold shadow-xs cursor-pointer transition-all border border-[#e5e7eb]"
           />
         </div>
       </div>
@@ -139,11 +139,11 @@ export function FloorPlanDetailView({
 
               {/* Badges on Top Left */}
               <div className="absolute top-4 left-4 flex items-center gap-2 z-10">
-                <span className="px-3.5 py-1 bg-[#10263c]/90 backdrop-blur-md text-white text-xs font-extrabold uppercase tracking-wider rounded-full shadow-md border border-white/10">
+                <span className="px-3.5 py-1 bg-[#202b22]/90 backdrop-blur-md text-white text-xs font-extrabold uppercase tracking-wider rounded-full shadow-md border border-white/10">
                   {plan.category || "Cabins"}
                 </span>
                 {discountPercent && (
-                  <span className="px-3 py-1 bg-[#996909] text-white text-xs font-black rounded-full shadow-md">
+                  <span className="px-3 py-1 bg-[#47634a] text-white text-xs font-black rounded-full shadow-md">
                     Save {discountPercent}%
                   </span>
                 )}
@@ -155,7 +155,7 @@ export function FloorPlanDetailView({
                   item={shareItem}
                   variant="icon"
                   buttonTitle={`Share ${plan.title || plan.name}`}
-                  className="w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#10263c] hover:text-[#996909] backdrop-blur-md border border-white/70 shadow-md flex items-center justify-center transition-all cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#202b22] hover:text-[#47634a] backdrop-blur-md border border-white/70 shadow-md flex items-center justify-center transition-all cursor-pointer"
                 />
               </div>
             </div>
@@ -172,7 +172,7 @@ export function FloorPlanDetailView({
                       onClick={() => setActiveImage(img)}
                       className={`relative w-24 h-20 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
                         isCurrent
-                          ? "border-[#996909] ring-2 ring-[#996909]/30 shadow-md"
+                          ? "border-[#47634a] ring-2 ring-[#47634a]/30 shadow-md"
                           : "border-gray-200 opacity-70 hover:opacity-100"
                       }`}
                     >
@@ -190,7 +190,7 @@ export function FloorPlanDetailView({
 
             {/* Architectural Overview Card */}
             <div className="bg-white p-6 sm:p-8 rounded-xl border border-gray-200 shadow-xs space-y-4">
-              <h2 className="text-xl sm:text-2xl font-black text-[#10263c] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-[#202b22] tracking-tight">
                 Architectural Overview
               </h2>
               <div className="text-sm sm:text-base text-[#374151] leading-relaxed whitespace-pre-line">
@@ -217,11 +217,11 @@ export function FloorPlanDetailView({
             {/* Complete Construction Drawings Included Card */}
             <div className="bg-white p-6 sm:p-8 rounded-xl border border-gray-200 shadow-xs space-y-6">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#996909] border border-orange-200/60 flex items-center justify-center font-bold shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#47634a] border border-orange-200/60 flex items-center justify-center font-bold shrink-0">
                   <Layers className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-black text-[#10263c]">
+                  <h2 className="text-lg font-black text-[#202b22]">
                     Complete Construction Drawings Included
                   </h2>
                   <p className="text-xs text-gray-500">
@@ -234,7 +234,7 @@ export function FloorPlanDetailView({
                 <div className="p-3.5 rounded-xl bg-gray-50/80 border border-gray-100 flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold text-[#10263c]">
+                    <div className="text-xs font-bold text-[#202b22]">
                       Architectural CAD Drawings (.DWG)
                     </div>
                     <div className="text-[11px] text-gray-500">
@@ -246,7 +246,7 @@ export function FloorPlanDetailView({
                 <div className="p-3.5 rounded-xl bg-gray-50/80 border border-gray-100 flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold text-[#10263c]">
+                    <div className="text-xs font-bold text-[#202b22]">
                       Print-Ready Vector PDF (24x36 Arch D)
                     </div>
                     <div className="text-[11px] text-gray-500">
@@ -258,7 +258,7 @@ export function FloorPlanDetailView({
                 <div className="p-3.5 rounded-xl bg-gray-50/80 border border-gray-100 flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold text-[#10263c]">
+                    <div className="text-xs font-bold text-[#202b22]">
                       Foundation &amp; Anchor Bolt Engineering Details
                     </div>
                     <div className="text-[11px] text-gray-500">
@@ -270,7 +270,7 @@ export function FloorPlanDetailView({
                 <div className="p-3.5 rounded-xl bg-gray-50/80 border border-gray-100 flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold text-[#10263c]">
+                    <div className="text-xs font-bold text-[#202b22]">
                       Structural Steel Framing &amp; Truss Layouts
                     </div>
                     <div className="text-[11px] text-gray-500">
@@ -282,7 +282,7 @@ export function FloorPlanDetailView({
                 <div className="p-3.5 rounded-xl bg-gray-50/80 border border-gray-100 flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold text-[#10263c]">
+                    <div className="text-xs font-bold text-[#202b22]">
                       Electrical, Mechanical &amp; Plumbing Schematics
                     </div>
                     <div className="text-[11px] text-gray-500">
@@ -294,7 +294,7 @@ export function FloorPlanDetailView({
                 <div className="p-3.5 rounded-xl bg-gray-50/80 border border-gray-100 flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold text-[#10263c]">
+                    <div className="text-xs font-bold text-[#202b22]">
                       Bill of Materials &amp; Takeoff Schedule
                     </div>
                     <div className="text-[11px] text-gray-500">
@@ -307,7 +307,7 @@ export function FloorPlanDetailView({
 
             {/* Engineering Specifications Card */}
             <div className="bg-white p-6 sm:p-8 rounded-xl border border-gray-200 shadow-xs space-y-4">
-              <h2 className="text-lg font-black text-[#10263c]">
+              <h2 className="text-lg font-black text-[#202b22]">
                 Engineering Specifications
               </h2>
 
@@ -316,28 +316,28 @@ export function FloorPlanDetailView({
                   <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider font-mono">
                     Square Footage
                   </div>
-                  <div className="text-sm font-black text-[#10263c]">{sqft} Sq Ft</div>
+                  <div className="text-sm font-black text-[#202b22]">{sqft} Sq Ft</div>
                 </div>
 
                 <div className="p-3.5 bg-gray-50/80 border border-gray-100 rounded-xl">
                   <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider font-mono">
                     Dimensions
                   </div>
-                  <div className="text-sm font-black text-[#10263c]">{dimensions}</div>
+                  <div className="text-sm font-black text-[#202b22]">{dimensions}</div>
                 </div>
 
                 <div className="p-3.5 bg-gray-50/80 border border-gray-100 rounded-xl">
                   <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider font-mono">
                     Stories
                   </div>
-                  <div className="text-sm font-black text-[#10263c]">{stories} Story</div>
+                  <div className="text-sm font-black text-[#202b22]">{stories} Story</div>
                 </div>
 
                 <div className="p-3.5 bg-gray-50/80 border border-gray-100 rounded-xl">
                   <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider font-mono">
                     Bed / Bath
                   </div>
-                  <div className="text-sm font-black text-[#10263c]">
+                  <div className="text-sm font-black text-[#202b22]">
                     {bedrooms} Bed / {bathrooms} Bath
                   </div>
                 </div>
@@ -346,35 +346,35 @@ export function FloorPlanDetailView({
                   <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider font-mono">
                     Roof Pitch
                   </div>
-                  <div className="text-sm font-black text-[#10263c]">{roofPitch}</div>
+                  <div className="text-sm font-black text-[#202b22]">{roofPitch}</div>
                 </div>
 
                 <div className="p-3.5 bg-gray-50/80 border border-gray-100 rounded-xl">
                   <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider font-mono">
                     Ceiling Height
                   </div>
-                  <div className="text-sm font-black text-[#10263c]">{ceilingHeight}</div>
+                  <div className="text-sm font-black text-[#202b22]">{ceilingHeight}</div>
                 </div>
 
                 <div className="p-3.5 bg-gray-50/80 border border-gray-100 rounded-xl">
                   <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider font-mono">
                     Foundation Type
                   </div>
-                  <div className="text-sm font-black text-[#10263c]">{foundationType}</div>
+                  <div className="text-sm font-black text-[#202b22]">{foundationType}</div>
                 </div>
 
                 <div className="p-3.5 bg-gray-50/80 border border-gray-100 rounded-xl">
                   <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider font-mono">
                     Framing
                   </div>
-                  <div className="text-sm font-black text-[#10263c]">{framing}</div>
+                  <div className="text-sm font-black text-[#202b22]">{framing}</div>
                 </div>
 
                 <div className="p-3.5 bg-gray-50/80 border border-gray-100 rounded-xl">
                   <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider font-mono">
                     Exterior Siding
                   </div>
-                  <div className="text-sm font-black text-[#10263c]">{exteriorSiding}</div>
+                  <div className="text-sm font-black text-[#202b22]">{exteriorSiding}</div>
                 </div>
               </div>
             </div>
@@ -384,11 +384,11 @@ export function FloorPlanDetailView({
           <div className="lg:col-span-5 space-y-6">
             <div className="sticky top-28 bg-white p-6 sm:p-8 rounded-xl border-2 border-gray-200 shadow-xl space-y-6">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-[#996909] border border-orange-200/70 text-xs font-bold mb-2.5">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-[#47634a] border border-orange-200/70 text-xs font-bold mb-2.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Instant Digital Delivery</span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-black text-[#10263c] leading-tight tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-black text-[#202b22] leading-tight tracking-tight">
                   {plan.title || plan.name}
                 </h1>
                 <p className="text-xs text-gray-500 mt-1.5 leading-relaxed">
@@ -405,7 +405,7 @@ export function FloorPlanDetailView({
                     Full Builder Plan Set
                   </div>
                   <div className="flex items-baseline gap-2 mt-0.5">
-                    <span className="text-3xl font-black text-[#10263c]">${displayPrice}</span>
+                    <span className="text-3xl font-black text-[#202b22]">${displayPrice}</span>
                     {plan.salePrice && (
                       <span className="text-base line-through text-gray-400 font-semibold">
                         ${regularPrice}
@@ -433,16 +433,16 @@ export function FloorPlanDetailView({
 
                 <Link
                   href={`/quote?model=${encodeURIComponent(plan.slug || plan.id)}`}
-                  className="w-full py-3.5 px-6 rounded-xl border-2 border-[#10263c] bg-[#10263c] hover:bg-black text-white font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                  className="w-full py-3.5 px-6 rounded-xl border-2 border-[#202b22] bg-[#202b22] hover:bg-black text-white font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                 >
-                  <FileText className="w-4 h-4 text-[#996909]" />
+                  <FileText className="w-4 h-4 text-[#47634a]" />
                   <span>Request Custom Build Quote</span>
                 </Link>
 
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="w-full py-3 px-6 rounded-xl border border-gray-300 hover:border-gray-800 bg-white hover:bg-gray-50 text-[#10263c] font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  className="w-full py-3 px-6 rounded-xl border border-gray-300 hover:border-gray-800 bg-white hover:bg-gray-50 text-[#202b22] font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                 >
                   <ShoppingBag className="w-4 h-4 text-gray-500" />
                   <span>{isAddedToCart ? "Added to Plan Set Cart!" : "Add to Cart"}</span>
@@ -453,14 +453,14 @@ export function FloorPlanDetailView({
                   label="Share This Floor Plan"
                   buttonTitle={`Share ${plan.title || plan.name}`}
                   item={shareItem}
-                  className="w-full py-2.5 px-3.5 text-xs font-bold rounded-xl border border-gray-200 hover:border-[#996909] hover:text-[#996909] cursor-pointer transition-all flex items-center justify-center"
+                  className="w-full py-2.5 px-3.5 text-xs font-bold rounded-xl border border-gray-200 hover:border-[#47634a] hover:text-[#47634a] cursor-pointer transition-all flex items-center justify-center"
                 />
               </div>
 
               {/* Trust Bullet List */}
               <div className="space-y-2.5 pt-2 text-xs text-[#4b5563]">
                 <div className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-[#996909] shrink-0" />
+                  <Zap className="w-4 h-4 text-[#47634a] shrink-0" />
                   <span>Instant access to ZIP file with full PDF &amp; CAD sets</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -474,9 +474,9 @@ export function FloorPlanDetailView({
               </div>
 
               {/* Prefab Turnkey Construction Callout Box */}
-              <div className="p-5 rounded-xl bg-[#10263c] text-white space-y-2.5 border border-white/10 shadow-lg">
-                <div className="text-xs font-black text-[#996909] uppercase tracking-wider flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#996909]" />
+              <div className="p-5 rounded-xl bg-[#202b22] text-white space-y-2.5 border border-white/10 shadow-lg">
+                <div className="text-xs font-black text-[#47634a] uppercase tracking-wider flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#47634a]" />
                   <span>Need Factory Prefab Construction?</span>
                 </div>
                 <p className="text-[11px] text-gray-300 leading-relaxed">
@@ -484,7 +484,7 @@ export function FloorPlanDetailView({
                 </p>
                 <Link
                   href={`/quote?model=${encodeURIComponent(plan.slug || plan.id)}&package=turnkey_delivery`}
-                  className="inline-block text-xs font-bold text-white bg-[#996909] hover:bg-[#795005] px-4 py-2 rounded-xl transition-all cursor-pointer shadow-md shadow-red-600/30"
+                  className="inline-block text-xs font-bold text-white bg-[#47634a] hover:bg-[#425c44] px-4 py-2 rounded-xl transition-all cursor-pointer shadow-md shadow-red-600/30"
                 >
                   Configure Turnkey Delivery Quote →
                 </Link>
@@ -498,16 +498,16 @@ export function FloorPlanDetailView({
           <div className="mt-20 pt-12 border-t border-gray-200">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <span className="text-[11px] font-black uppercase tracking-widest text-[#996909] font-mono">
+                <span className="text-[11px] font-black uppercase tracking-widest text-[#47634a] font-mono">
                   MORE DESIGNS
                 </span>
-                <h3 className="font-sans font-black text-2xl sm:text-3xl text-[#10263c] tracking-tight">
+                <h3 className="font-sans font-black text-2xl sm:text-3xl text-[#202b22] tracking-tight">
                   Other Engineered Floor Plans
                 </h3>
               </div>
               <Link
                 href="/floor-plans"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#996909] hover:text-[#795005] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#47634a] hover:text-[#425c44] hover:underline"
               >
                 <span>View All Blueprints</span>
                 <ArrowLeft className="w-3.5 h-3.5 rotate-180" />

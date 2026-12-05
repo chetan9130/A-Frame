@@ -177,7 +177,7 @@ export default function AdminNavigationSettingsPage() {
   if (isLoading) {
     return (
       <div className="py-20 text-center text-gray-500 text-xs flex flex-col items-center gap-2">
-        <Loader2 className="w-6 h-6 animate-spin text-[#996909]" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#47634a]" />
         <span>Loading navigation menus...</span>
       </div>
     );
@@ -190,12 +190,12 @@ export default function AdminNavigationSettingsPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/admin/settings"
-            className="p-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#10263c] hover:bg-[#f3efe6] transition-all shadow-2xs cursor-pointer"
+            className="p-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#202b22] hover:bg-[#f3efe6] transition-all shadow-2xs cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <h1 className="text-2xl font-serif font-bold text-[#10263c] tracking-tight">
+            <h1 className="text-2xl font-serif font-bold text-[#202b22] tracking-tight">
               Header Navigation Menu
             </h1>
             <p className="text-xs text-[#415a6b] mt-0.5 font-medium">
@@ -207,15 +207,15 @@ export default function AdminNavigationSettingsPage() {
         <div className="flex items-center gap-2.5">
           <button
             onClick={openAddModal}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#10263c] hover:bg-[#f3efe6] text-xs font-bold transition-all shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#202b22] hover:bg-[#f3efe6] text-xs font-bold transition-all shadow-2xs cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-[#996909]" />
+            <Plus className="w-4 h-4 text-[#47634a]" />
             <span>Add Menu Item</span>
           </button>
           <button
             onClick={() => handleSave()}
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#47634a] hover:bg-[#425c44] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
           >
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>Save Navigation</span>
@@ -242,10 +242,10 @@ export default function AdminNavigationSettingsPage() {
 
       {/* Navigation tabs */}
       <div className="flex items-center gap-2 border-b border-[#dce5ed] pb-3 text-xs font-bold font-mono">
-        <Link href="/admin/settings" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#10263c]">All Settings</Link>
-        <Link href="/admin/settings/header" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#10263c]">Header</Link>
-        <Link href="/admin/settings/navigation" className="px-3 py-1.5 rounded-lg bg-[#10263c] text-white">Navigation</Link>
-        <Link href="/admin/settings/footer" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#10263c]">Footer</Link>
+        <Link href="/admin/settings" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#202b22]">All Settings</Link>
+        <Link href="/admin/settings/header" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#202b22]">Header</Link>
+        <Link href="/admin/settings/navigation" className="px-3 py-1.5 rounded-lg bg-[#202b22] text-white">Navigation</Link>
+        <Link href="/admin/settings/footer" className="px-3 py-1.5 rounded-lg text-[#415a6b] hover:text-[#202b22]">Footer</Link>
       </div>
 
       {/* Menu items list */}
@@ -269,7 +269,7 @@ export default function AdminNavigationSettingsPage() {
                     <button
                       onClick={() => handleMove(idx, "up")}
                       disabled={idx === 0}
-                      className="p-1 rounded-lg text-[#415a6b] hover:text-[#10263c] disabled:opacity-20 hover:bg-[#dce5ed] transition-colors cursor-pointer"
+                      className="p-1 rounded-lg text-[#415a6b] hover:text-[#202b22] disabled:opacity-20 hover:bg-[#dce5ed] transition-colors cursor-pointer"
                       title="Move Up"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
@@ -277,20 +277,20 @@ export default function AdminNavigationSettingsPage() {
                     <button
                       onClick={() => handleMove(idx, "down")}
                       disabled={idx === navItems.length - 1}
-                      className="p-1 rounded-lg text-[#415a6b] hover:text-[#10263c] disabled:opacity-20 hover:bg-[#dce5ed] transition-colors cursor-pointer"
+                      className="p-1 rounded-lg text-[#415a6b] hover:text-[#202b22] disabled:opacity-20 hover:bg-[#dce5ed] transition-colors cursor-pointer"
                       title="Move Down"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
-                  <div className="w-8 h-8 rounded-xl bg-[#f7f5ef] border border-[#cbd8e4] font-mono text-xs font-bold flex items-center justify-center text-[#10263c] shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-[#f7f5ef] border border-[#cbd8e4] font-mono text-xs font-bold flex items-center justify-center text-[#202b22] shrink-0">
                     {idx + 1}
                   </div>
 
                   <div className="min-w-0 space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-sm text-[#10263c] truncate font-sans">
+                      <span className="font-bold text-sm text-[#202b22] truncate font-sans">
                         {item.label}
                       </span>
                       {item.badge && (
@@ -308,7 +308,7 @@ export default function AdminNavigationSettingsPage() {
                       {item.href}
                     </div>
                     {item.children && item.children.length > 0 && (
-                      <div className="text-[11px] text-[#996909] font-medium flex items-center gap-1">
+                      <div className="text-[11px] text-[#47634a] font-medium flex items-center gap-1">
                         <CornerDownRight className="w-3 h-3" />
                         <span>{item.children.length} sub-menu dropdown items</span>
                       </div>
@@ -320,7 +320,7 @@ export default function AdminNavigationSettingsPage() {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => openEditModal(idx)}
-                    className="p-2 rounded-xl text-[#415a6b] hover:text-[#10263c] hover:bg-[#f7f5ef] border border-transparent hover:border-[#cbd8e4] transition-colors cursor-pointer"
+                    className="p-2 rounded-xl text-[#415a6b] hover:text-[#202b22] hover:bg-[#f7f5ef] border border-transparent hover:border-[#cbd8e4] transition-colors cursor-pointer"
                     title="Edit Item"
                   >
                     <Edit2 className="w-4 h-4" />
@@ -357,12 +357,12 @@ export default function AdminNavigationSettingsPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-[22px] max-w-md w-full p-6 shadow-2xl border border-[#dce5ed] animate-in zoom-in-95 space-y-4">
             <div className="flex items-center justify-between border-b border-[#dce5ed] pb-3">
-              <h3 className="text-base font-serif font-bold text-[#10263c]">
+              <h3 className="text-base font-serif font-bold text-[#202b22]">
                 {editingIndex !== null ? "Edit Menu Item" : "Add Menu Item"}
               </h3>
               <button
                 onClick={() => setModalOpen(false)}
-                className="p-1 rounded-lg text-[#415a6b] hover:text-[#10263c]"
+                className="p-1 rounded-lg text-[#415a6b] hover:text-[#202b22]"
               >
                 ✕
               </button>
@@ -370,37 +370,37 @@ export default function AdminNavigationSettingsPage() {
 
             <form onSubmit={handleModalSubmit} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-bold text-[#10263c] mb-1">Menu Label *</label>
+                <label className="block font-bold text-[#202b22] mb-1">Menu Label *</label>
                 <input
                   type="text"
                   required
                   value={editingItem.label}
                   onChange={(e) => setEditingItem({ ...editingItem, label: e.target.value })}
                   placeholder="e.g. Barndominiums"
-                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-[#10263c] font-medium"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-[#202b22] font-medium"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-[#10263c] mb-1">Target Link URL *</label>
+                <label className="block font-bold text-[#202b22] mb-1">Target Link URL *</label>
                 <input
                   type="text"
                   required
                   value={editingItem.href}
                   onChange={(e) => setEditingItem({ ...editingItem, href: e.target.value })}
                   placeholder="e.g. /buildings?category=Barndominiums"
-                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-[#10263c] font-mono text-[11px]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-[#202b22] font-mono text-[11px]"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-[#10263c] mb-1">Highlight Badge (Optional)</label>
+                <label className="block font-bold text-[#202b22] mb-1">Highlight Badge (Optional)</label>
                 <input
                   type="text"
                   value={editingItem.badge || ""}
                   onChange={(e) => setEditingItem({ ...editingItem, badge: e.target.value })}
                   placeholder="e.g. NEW or POPULAR"
-                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-[#10263c]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-[#202b22]"
                 />
               </div>
 
@@ -410,7 +410,7 @@ export default function AdminNavigationSettingsPage() {
                     type="checkbox"
                     checked={editingItem.isExternal || false}
                     onChange={(e) => setEditingItem({ ...editingItem, isExternal: e.target.checked })}
-                    className="rounded text-[#996909]"
+                    className="rounded text-[#47634a]"
                   />
                   <span>Open in new tab (External Link)</span>
                 </label>
@@ -420,13 +420,13 @@ export default function AdminNavigationSettingsPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-[#cbd8e4] text-[#10263c] font-bold"
+                  className="px-4 py-2 rounded-xl border border-[#cbd8e4] text-[#202b22] font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#996909] hover:bg-[#795005] text-white font-bold"
+                  className="px-5 py-2 rounded-xl bg-[#47634a] hover:bg-[#425c44] text-white font-bold"
                 >
                   {editingIndex !== null ? "Update Item" : "Add Item"}
                 </button>

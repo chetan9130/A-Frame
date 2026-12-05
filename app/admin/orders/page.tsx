@@ -192,7 +192,7 @@ export default function AdminOrdersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce5ed] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10263c] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202b22] font-serif">
             Floor Kit Orders
           </h1>
           <p className="text-xs sm:text-sm text-[#415a6b] mt-1 font-medium">
@@ -202,9 +202,9 @@ export default function AdminOrdersPage() {
         <button
           type="button"
           onClick={fetchOrders}
-          className="px-4 py-2.5 bg-white hover:bg-[#f7f5ef] text-[#10263c] border border-[#cbd8e4] rounded-xl text-xs font-bold transition-colors inline-flex items-center gap-2 cursor-pointer shadow-2xs self-start sm:self-auto"
+          className="px-4 py-2.5 bg-white hover:bg-[#f7f5ef] text-[#202b22] border border-[#cbd8e4] rounded-xl text-xs font-bold transition-colors inline-flex items-center gap-2 cursor-pointer shadow-2xs self-start sm:self-auto"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#996909]" : ""}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#47634a]" : ""}`} />
           <span>Refresh Orders</span>
         </button>
       </div>
@@ -218,7 +218,7 @@ export default function AdminOrdersPage() {
             placeholder="Search by order #, customer, email..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+            className="w-full pl-10 pr-4 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
           />
         </div>
 
@@ -230,8 +230,8 @@ export default function AdminOrdersPage() {
               onClick={() => setFilterStatus(status)}
               className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                 filterStatus === status
-                  ? "bg-[#10263c] text-white shadow-xs"
-                  : "bg-[#f7f5ef] text-[#415a6b] hover:text-[#10263c] hover:bg-[#dce5ed] border border-[#cbd8e4]"
+                  ? "bg-[#202b22] text-white shadow-xs"
+                  : "bg-[#f7f5ef] text-[#415a6b] hover:text-[#202b22] hover:bg-[#dce5ed] border border-[#cbd8e4]"
               }`}
             >
               {status}
@@ -244,7 +244,7 @@ export default function AdminOrdersPage() {
       <div className="bg-white rounded-[20px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] overflow-hidden">
         {loading ? (
           <div className="py-20 text-center text-xs text-[#415a6b] flex flex-col items-center gap-2 font-medium">
-            <Loader2 className="w-6 h-6 animate-spin text-[#996909]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[#47634a]" />
             <span>Loading transactions...</span>
           </div>
         ) : filtered.length > 0 ? (
@@ -264,16 +264,16 @@ export default function AdminOrdersPage() {
               <tbody className="divide-y divide-[#dce5ed]">
                 {filtered.map((ord) => (
                   <tr key={ord.id} className="hover:bg-[#f7f5ef]/70 transition-colors">
-                    <td className="px-5 py-4 font-mono font-bold text-[#10263c]">
+                    <td className="px-5 py-4 font-mono font-bold text-[#202b22]">
                       <span className="px-2 py-1 rounded-md bg-[#f7f5ef] border border-[#cbd8e4]">
                         {ord.order_number}
                       </span>
                     </td>
                     <td className="px-5 py-4">
-                      <div className="font-bold text-[#10263c] font-sans">{ord.customer_name}</div>
+                      <div className="font-bold text-[#202b22] font-sans">{ord.customer_name}</div>
                       <div className="text-[#415a6b] text-[11px] font-medium">{ord.customer_email}</div>
                     </td>
-                    <td className="px-5 py-4 text-[#10263c]">
+                    <td className="px-5 py-4 text-[#202b22]">
                       {ord.order_items && ord.order_items.length > 0 ? (
                         ord.order_items.map((it: any, idx: number) => (
                           <div key={idx} className="font-medium">
@@ -284,7 +284,7 @@ export default function AdminOrdersPage() {
                         <span className="italic text-[#415a6b]">Architectural Blueprint Package</span>
                       )}
                     </td>
-                    <td className="px-5 py-4 font-black text-[#10263c] text-sm font-serif">
+                    <td className="px-5 py-4 font-black text-[#202b22] text-sm font-serif">
                       ${ord.total_amount} <span className="text-[10px] font-mono text-[#415a6b] font-normal">{ord.currency || "USD"}</span>
                     </td>
                     <td className="px-5 py-4">
@@ -302,7 +302,7 @@ export default function AdminOrdersPage() {
                         ) : ord.payment_status === "FAILED" ? (
                           <XCircle className="w-3.5 h-3.5 text-red-600" />
                         ) : (
-                          <Clock className="w-3.5 h-3.5 text-[#996909]" />
+                          <Clock className="w-3.5 h-3.5 text-[#47634a]" />
                         )}
                         <span>{ord.payment_status}</span>
                       </span>
@@ -319,10 +319,10 @@ export default function AdminOrdersPage() {
                     <td className="px-5 py-4 text-right">
                       <button
                         onClick={() => fetchOrderDetail(ord.id)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#cbd8e4] bg-white text-[#10263c] hover:bg-[#f7f5ef] hover:border-[#996909] transition-all text-xs font-bold cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#cbd8e4] bg-white text-[#202b22] hover:bg-[#f7f5ef] hover:border-[#47634a] transition-all text-xs font-bold cursor-pointer"
                         title="Inspect Order Details & License"
                       >
-                        <Eye className="w-3.5 h-3.5 text-[#996909]" />
+                        <Eye className="w-3.5 h-3.5 text-[#47634a]" />
                         <span>Inspect</span>
                       </button>
                     </td>
@@ -345,11 +345,11 @@ export default function AdminOrdersPage() {
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-[#dce5ed] pb-4">
               <div>
-                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#996909] flex items-center gap-1.5">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#47634a] flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4" />
                   <span>Blueprint Order License Audit</span>
                 </div>
-                <h2 className="text-xl font-bold text-[#10263c] font-serif mt-1">
+                <h2 className="text-xl font-bold text-[#202b22] font-serif mt-1">
                   Order #{orderDetail?.order_number || selectedOrderId}
                 </h2>
               </div>
@@ -366,7 +366,7 @@ export default function AdminOrdersPage() {
 
             {loadingDetail ? (
               <div className="py-16 text-center text-xs text-[#415a6b] flex flex-col items-center gap-2">
-                <Loader2 className="w-6 h-6 animate-spin text-[#996909]" />
+                <Loader2 className="w-6 h-6 animate-spin text-[#47634a]" />
                 <span>Loading order and digital license records...</span>
               </div>
             ) : orderDetail ? (
@@ -382,26 +382,26 @@ export default function AdminOrdersPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#f7f5ef] p-4 rounded-2xl border border-[#dce5ed]">
                   <div>
                     <span className="text-[#415a6b] block font-mono text-[10px] uppercase">Customer Name</span>
-                    <span className="font-bold text-sm text-[#10263c]">{orderDetail.customer_name || "N/A"}</span>
+                    <span className="font-bold text-sm text-[#202b22]">{orderDetail.customer_name || "N/A"}</span>
                   </div>
                   <div>
                     <span className="text-[#415a6b] block font-mono text-[10px] uppercase">Email Address</span>
                     <a
                       href={`mailto:${orderDetail.customer_email}`}
-                      className="font-bold text-[#10263c] hover:text-[#996909] hover:underline"
+                      className="font-bold text-[#202b22] hover:text-[#47634a] hover:underline"
                     >
                       {orderDetail.customer_email || "N/A"}
                     </a>
                   </div>
                   <div>
                     <span className="text-[#415a6b] block font-mono text-[10px] uppercase">Stripe Checkout Session</span>
-                    <span className="font-mono text-[11px] text-[#10263c] truncate block max-w-xs" title={orderDetail.stripe_session_id}>
+                    <span className="font-mono text-[11px] text-[#202b22] truncate block max-w-xs" title={orderDetail.stripe_session_id}>
                       {orderDetail.stripe_session_id || "Direct Checkout"}
                     </span>
                   </div>
                   <div>
                     <span className="text-[#415a6b] block font-mono text-[10px] uppercase">Total Charged</span>
-                    <span className="font-serif font-black text-base text-[#10263c]">
+                    <span className="font-serif font-black text-base text-[#202b22]">
                       ${orderDetail.total_amount} <span className="text-[10px] font-mono text-[#415a6b]">{orderDetail.currency || "USD"}</span>
                     </span>
                   </div>
@@ -409,7 +409,7 @@ export default function AdminOrdersPage() {
 
                 {/* Status Adjuster */}
                 <div className="p-4 rounded-2xl border border-[#dce5ed] space-y-3 bg-white">
-                  <h3 className="font-bold font-mono uppercase text-[11px] text-[#10263c]">
+                  <h3 className="font-bold font-mono uppercase text-[11px] text-[#202b22]">
                     Update Transaction Status
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -474,7 +474,7 @@ export default function AdminOrdersPage() {
 
                 {/* Purchased Items */}
                 <div className="space-y-2">
-                  <h3 className="font-bold font-mono uppercase text-[11px] text-[#10263c]">
+                  <h3 className="font-bold font-mono uppercase text-[11px] text-[#202b22]">
                     Purchased Plan Packages & Licenses
                   </h3>
                   <div className="border border-[#dce5ed] rounded-2xl divide-y divide-[#dce5ed] overflow-hidden">
@@ -482,12 +482,12 @@ export default function AdminOrdersPage() {
                       orderDetail.order_items.map((item: any) => (
                         <div key={item.id} className="p-3.5 flex items-center justify-between">
                           <div>
-                            <div className="font-bold text-[#10263c]">{item.title}</div>
+                            <div className="font-bold text-[#202b22]">{item.title}</div>
                             <div className="text-[11px] text-[#415a6b] font-mono">
                               Floor Plan ID: {item.floor_plan_id || "N/A"} • License: {item.license_type || "Single-Build License"}
                             </div>
                           </div>
-                          <div className="font-bold text-sm font-serif text-[#10263c]">
+                          <div className="font-bold text-sm font-serif text-[#202b22]">
                             ${item.unit_price || item.total_price}
                           </div>
                         </div>
@@ -504,15 +504,15 @@ export default function AdminOrdersPage() {
                 <div className="p-4 rounded-2xl border border-red-200 bg-red-50/50 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <KeyRound className="w-4 h-4 text-[#996909]" />
-                      <h3 className="font-bold font-mono uppercase text-[11px] text-[#10263c]">
+                      <KeyRound className="w-4 h-4 text-[#47634a]" />
+                      <h3 className="font-bold font-mono uppercase text-[11px] text-[#202b22]">
                         Digital Download Token & Access Link
                       </h3>
                     </div>
                     <button
                       onClick={handleRegenerateToken}
                       disabled={regeneratingToken}
-                      className="px-3 py-1.5 bg-[#10263c] hover:bg-black text-white text-[10px] font-bold rounded-xl transition-colors cursor-pointer flex items-center gap-1.5"
+                      className="px-3 py-1.5 bg-[#202b22] hover:bg-black text-white text-[10px] font-bold rounded-xl transition-colors cursor-pointer flex items-center gap-1.5"
                     >
                       {regeneratingToken && <Loader2 className="w-3 h-3 animate-spin" />}
                       <span>Regenerate Token</span>
@@ -523,18 +523,18 @@ export default function AdminOrdersPage() {
                     <div className="space-y-2 text-xs">
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="text-[#415a6b]">Download Counter:</span>
-                        <span className="font-mono font-bold text-[#10263c]">
+                        <span className="font-mono font-bold text-[#202b22]">
                           {latestDownloadAccess.download_count} / {latestDownloadAccess.max_downloads || 5} downloads used
                         </span>
                       </div>
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="text-[#415a6b]">Expires On:</span>
-                        <span className="font-mono text-[#10263c]">
+                        <span className="font-mono text-[#202b22]">
                           {new Date(latestDownloadAccess.expires_at).toLocaleString()}
                         </span>
                       </div>
                       <div className="p-2.5 bg-white rounded-xl border border-red-200 font-mono text-[11px] flex items-center justify-between gap-2 overflow-hidden">
-                        <span className="truncate text-[#10263c]">{downloadLink}</span>
+                        <span className="truncate text-[#202b22]">{downloadLink}</span>
                         <button
                           onClick={() => {
                             navigator.clipboard.writeText(downloadLink);
@@ -562,7 +562,7 @@ export default function AdminOrdersPage() {
                       setSelectedOrderId(null);
                       setOrderDetail(null);
                     }}
-                    className="px-5 py-2.5 bg-[#10263c] hover:bg-black text-white text-xs font-bold rounded-xl cursor-pointer"
+                    className="px-5 py-2.5 bg-[#202b22] hover:bg-black text-white text-xs font-bold rounded-xl cursor-pointer"
                   >
                     Close Audit
                   </button>

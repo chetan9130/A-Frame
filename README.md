@@ -1,8 +1,8 @@
-# Amish Made Homes Frontend Application
+# A Frame Frontend Application
 
-Production-quality, pixel-faithful Next.js 14+ frontend for **Amish Made Homes**.
+Production-quality, pixel-faithful Next.js 14+ frontend for **A Frame**.
 
-The customer-facing brand is Amish Made Homes. Existing API namespaces, database identifiers, contact addresses, and integration source identifiers remain unchanged for compatibility.
+The customer-facing brand is A Frame. Existing API namespaces, database identifiers, contact addresses, and integration source identifiers remain unchanged for compatibility.
 
 ## Architecture & ModularHome Backend Integration
 - **Isolated Standalone App**: Runs independently on port `3001` without touching or modifying the ModularHome website codebase.

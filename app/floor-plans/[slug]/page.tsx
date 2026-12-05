@@ -18,9 +18,9 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const plan = await getBombShelterFloorPlanBySlug(params.slug, true);
-  if (!plan) return { title: "Floor Plan Not Found | Amish Made Homes" };
+  if (!plan) return { title: "Floor Plan Not Found | A Frame" };
 
-  const title = `${plan.title || plan.name} - Architectural Floor Plan & Blueprints | Amish Made Homes`;
+  const title = `${plan.title || plan.name} - Architectural Floor Plan & Blueprints | A Frame`;
   const description =
     plan.metaDescription ||
     plan.tagline ||

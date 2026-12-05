@@ -88,8 +88,8 @@ function CustomerLoginForm() {
       <div className="text-center space-y-3">
         <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
           <Image
-            src="/images/affordable/amish-made-homes.webp"
-            alt="Amish Made Homes"
+            src="/images/a-frame/wordmark.svg"
+            alt="A Frame"
             width={400}
             height={91}
             className="h-14 sm:h-16 w-auto mx-auto object-contain"
@@ -97,11 +97,11 @@ function CustomerLoginForm() {
           />
         </Link>
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[#996909] text-xs font-bold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[#47634a] text-xs font-bold uppercase tracking-wider mb-2">
             <Shield className="w-3.5 h-3.5" />
             <span>Customer Portal</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#102d49] tracking-tight font-display">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#253d2b] tracking-tight font-display">
             CLIENT SIGN IN
           </h1>
           <p className="text-xs sm:text-sm text-gray-600 mt-1">
@@ -113,7 +113,7 @@ function CustomerLoginForm() {
       {/* Demo Credentials Quick Fill Box */}
       <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-700 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <KeyRound className="w-4 h-4 text-[#996909] shrink-0" />
+          <KeyRound className="w-4 h-4 text-[#47634a] shrink-0" />
           <div>
             <span className="font-bold text-gray-900 block">Demo Customer Account</span>
             <span className="text-[11px] text-gray-500">user@bombshelters.com • user123</span>
@@ -147,7 +147,7 @@ function CustomerLoginForm() {
         {/* Email */}
         <div className="space-y-1.5">
           <label className="text-xs font-bold text-gray-800 block">
-            Email Address <span className="text-[#996909]">*</span>
+            Email Address <span className="text-[#47634a]">*</span>
           </label>
           <div className="relative">
             <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -157,7 +157,7 @@ function CustomerLoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#996909] focus:border-[#996909] transition-all"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#47634a] focus:border-[#47634a] transition-all"
             />
           </div>
         </div>
@@ -166,7 +166,7 @@ function CustomerLoginForm() {
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
             <label className="font-bold text-gray-800">
-              Password <span className="text-[#996909]">*</span>
+              Password <span className="text-[#47634a]">*</span>
             </label>
           </div>
           <div className="relative">
@@ -177,7 +177,7 @@ function CustomerLoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#996909] focus:border-[#996909] transition-all"
+              className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#47634a] focus:border-[#47634a] transition-all"
             />
             <button
               type="button"
@@ -215,7 +215,7 @@ function CustomerLoginForm() {
           Don&apos;t have a customer account?{" "}
           <Link
             href="/account/signup"
-            className="font-bold text-[#996909] hover:underline transition-colors"
+            className="font-bold text-[#47634a] hover:underline transition-colors"
           >
             Create Account
           </Link>
@@ -228,7 +228,7 @@ function CustomerLoginForm() {
           Administrator or Staff member?{" "}
           <Link
             href="/admin/login"
-            className="font-bold text-gray-900 hover:text-[#996909] hover:underline"
+            className="font-bold text-gray-900 hover:text-[#47634a] hover:underline"
           >
             Admin Control Panel &rarr;
           </Link>
@@ -249,7 +249,7 @@ export default function CustomerLoginPage() {
       <Suspense
         fallback={
           <div className="flex items-center justify-center p-12">
-            <Loader2 className="w-8 h-8 animate-spin text-[#996909]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#47634a]" />
           </div>
         }
       >

@@ -121,10 +121,10 @@ function InterestSelect({
         onBlur={() => !open && onBlur()}
         className={`${inputBase} flex items-center gap-2.5 text-left ${
           hasError
-            ? "border-[#996909]"
+            ? "border-[#47634a]"
             : open
-              ? "border-[#996909] bg-white/[0.1]"
-              : "border-white/15 hover:border-white/25 focus:border-[#996909]"
+              ? "border-[#47634a] bg-white/[0.1]"
+              : "border-white/15 hover:border-white/25 focus:border-[#47634a]"
         }`}
       >
         {selected ? (
@@ -227,12 +227,12 @@ export function FinancingSection() {
   const checklistItems = ["Competitive Rates", "Multiple Lenders", "Quick Pre-Qualification", "No Obligation"];
 
   const fieldBorder = (hasError: boolean) =>
-    hasError ? "border-[#996909]" : "border-white/15 hover:border-white/25 focus:border-[#996909]";
+    hasError ? "border-[#47634a]" : "border-white/15 hover:border-white/25 focus:border-[#47634a]";
 
   return (
     <section id="financing" className="bg-paper py-12 lg:py-16">
       <div className="site-container">
-        <div className="relative rounded-3xl overflow-hidden bg-[#10263c] p-8 sm:p-12 lg:p-16 shadow-2xl">
+        <div className="relative rounded-3xl overflow-hidden bg-[#202b22] p-8 sm:p-12 lg:p-16 shadow-2xl">
           {/* Family at sunset backdrop */}
           <div className="absolute inset-0 z-0 overflow-hidden">
             <Image
@@ -242,7 +242,7 @@ export function FinancingSection() {
               sizes="100vw"
               className="object-cover object-center brightness-[0.55] saturate-[1.2]"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#091e33]/95 via-[#102d49]/75 to-[#091e33]/90" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#091e33]/95 via-[#253d2b]/75 to-[#091e33]/90" />
           </div>
 
           <div className="relative z-10">
@@ -264,7 +264,7 @@ export function FinancingSection() {
               <ul className="space-y-3 sm:pt-2">
                 {checklistItems.map((item) => (
                   <li key={item} className="flex items-center gap-3">
-                    <span className="w-6 h-6 rounded-full bg-[#996909] flex items-center justify-center shrink-0 shadow-redGlow">
+                    <span className="w-6 h-6 rounded-full bg-[#47634a] flex items-center justify-center shrink-0 shadow-redGlow">
                       <Check className="w-3.5 h-3.5 text-white stroke-[3]" />
                     </span>
                     <span className="text-sm text-white font-semibold">{item}</span>
@@ -286,7 +286,7 @@ export function FinancingSection() {
             <div className="relative p-6 sm:p-8 rounded-[14px] bg-white/[0.07] border border-white/15 backdrop-blur-xl backdrop-saturate-150 shadow-[0_24px_60px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)]">
               {/* Soft red glow + top sheen for the glass effect (clipped here so the dropdown can overflow the card) */}
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[14px]" aria-hidden="true">
-                <div className="absolute -top-24 -right-20 w-64 h-64 rounded-full bg-[#996909]/25 blur-3xl" />
+                <div className="absolute -top-24 -right-20 w-64 h-64 rounded-full bg-[#47634a]/25 blur-3xl" />
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
               </div>
               <div className="relative">
@@ -310,7 +310,7 @@ export function FinancingSection() {
                   </p>
                   <button
                     onClick={() => setSubmitSuccess(false)}
-                    className="text-xs font-display font-bold uppercase tracking-wider text-[#996909] hover:underline pt-2 block mx-auto"
+                    className="text-xs font-display font-bold uppercase tracking-wider text-[#47634a] hover:underline pt-2 block mx-auto"
                   >
                     Submit Another Inquiry
                   </button>

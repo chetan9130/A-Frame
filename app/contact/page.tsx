@@ -76,13 +76,13 @@ export default function ContactPage() {
         breadcrumbs={[{ label: "Contact Us" }]}
       />
 
-      <section className="bg-paper text-[#10263c] py-16">
+      <section className="bg-paper text-[#202b22] py-16">
         <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Contact Details & Info (Left 5 cols) */}
             <div className="lg:col-span-5 space-y-8">
               <div>
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-[#10263c]">
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-[#202b22]">
                   Helpful Guidance for Your Project
                 </h2>
                 <p className="mt-2 text-sm text-gray-600 leading-relaxed">
@@ -93,27 +93,27 @@ export default function ContactPage() {
               <div className="space-y-4">
                 <a
                   href="tel:+18125954033"
-                  className="flex items-start gap-4 p-4 rounded-lg border border-gray-200 hover:border-[#996909] hover:shadow-md transition-all group"
+                  className="flex items-start gap-4 p-4 rounded-lg border border-gray-200 hover:border-[#47634a] hover:shadow-md transition-all group"
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#996909]/10 text-[#996909] flex items-center justify-center shrink-0 group-hover:bg-[#996909] group-hover:text-white transition-colors">
+                  <div className="w-10 h-10 rounded-full bg-[#47634a]/10 text-[#47634a] flex items-center justify-center shrink-0 group-hover:bg-[#47634a] group-hover:text-white transition-colors">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="text-xs uppercase font-bold text-gray-400">Talk with Our Team</div>
-                    <div className="text-lg font-display font-bold text-[#996909] group-hover:underline">
+                    <div className="text-lg font-display font-bold text-[#47634a] group-hover:underline">
                       812-595-4033
                     </div>
                     <div className="text-xs text-gray-500 mt-0.5">Mon – Sat: 8:00 AM – 7:00 PM EST</div>
                   </div>
                 </a>
 
-                <a href="mailto:amishbuiltbuildings@gmail.com" className="flex items-start gap-4 p-4 rounded-lg border border-gray-200 hover:border-[#996909]/50 transition-colors">
+                <a href="mailto:amishbuiltbuildings@gmail.com" className="flex items-start gap-4 p-4 rounded-lg border border-gray-200 hover:border-[#47634a]/50 transition-colors">
                   <div className="w-10 h-10 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="text-xs uppercase font-bold text-gray-400">Confidential Email</div>
-                    <div className="text-sm font-semibold text-[#10263c]">amishbuiltbuildings@gmail.com</div>
+                    <div className="text-sm font-semibold text-[#202b22]">amishbuiltbuildings@gmail.com</div>
                     <div className="text-xs text-gray-500 mt-0.5">Send your project questions to our team</div>
                   </div>
                 </a>
@@ -124,7 +124,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <div className="text-xs uppercase font-bold text-gray-400">Headquarters &amp; Logistics</div>
-                    <div className="text-sm font-semibold text-[#10263c]">
+                    <div className="text-sm font-semibold text-[#202b22]">
                       Manufacturing Facility &amp; Central Dispatch, IN
                     </div>
                     <div className="text-xs text-gray-500 mt-0.5">Nationwide Freight &amp; Crane Delivery to all 50 States</div>
@@ -134,8 +134,8 @@ export default function ContactPage() {
 
               {/* Privacy Notice */}
               <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-xs text-gray-600 leading-relaxed">
-                <div className="font-bold text-[#10263c] flex items-center gap-1.5 mb-1">
-                  <ShieldCheck className="w-4 h-4 text-[#996909]" />
+                <div className="font-bold text-[#202b22] flex items-center gap-1.5 mb-1">
+                  <ShieldCheck className="w-4 h-4 text-[#47634a]" />
                   <span>Discretion &amp; Confidentiality Guarantee</span>
                 </div>
                 Your project details help our team respond to your request. Please see our privacy policy for information about how your data is handled.
@@ -159,7 +159,7 @@ export default function ContactPage() {
                     </div>
                     <h4 className="font-display font-bold text-lg">Inquiry Successfully Received</h4>
                     <p className="text-xs sm:text-sm text-green-800 max-w-md mx-auto">
-                      Thank you for contacting Amish Made Homes. Your inquiry has been routed to our structural engineering department. An advisor will contact you shortly.
+                      Thank you for contacting A Frame. Your inquiry has been routed to our structural engineering department. An advisor will contact you shortly.
                     </p>
                     <Button
                       onClick={() => {
@@ -202,7 +202,7 @@ export default function ContactPage() {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="John Anderson"
-                          className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-1 focus:ring-[#996909]"
+                          className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#47634a] focus:ring-1 focus:ring-[#47634a]"
                         />
                       </div>
 
@@ -216,7 +216,7 @@ export default function ContactPage() {
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           placeholder="(555) 123-4567"
-                          className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-1 focus:ring-[#996909]"
+                          className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#47634a] focus:ring-1 focus:ring-[#47634a]"
                         />
                       </div>
                     </div>
@@ -232,7 +232,7 @@ export default function ContactPage() {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="john@example.com"
-                          className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-1 focus:ring-[#996909]"
+                          className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#47634a] focus:ring-1 focus:ring-[#47634a]"
                         />
                       </div>
 
@@ -246,7 +246,7 @@ export default function ContactPage() {
                           value={formData.state}
                           onChange={(e) => setFormData({ ...formData, state: e.target.value })}
                           placeholder="e.g. Texas, Missouri, Ohio"
-                          className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-1 focus:ring-[#996909]"
+                          className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#47634a] focus:ring-1 focus:ring-[#47634a]"
                         />
                       </div>
                     </div>
@@ -259,7 +259,7 @@ export default function ContactPage() {
                         <select
                           value={formData.projectType}
                           onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                          className="w-full text-xs sm:text-sm px-3 py-2.5 rounded border border-gray-300 bg-white focus:outline-none focus:border-[#996909]"
+                          className="w-full text-xs sm:text-sm px-3 py-2.5 rounded border border-gray-300 bg-white focus:outline-none focus:border-[#47634a]"
                         >
                           <option value="Bomb Shelters">Bomb Shelters</option>
                           <option value="Storm Shelters">Storm Shelters</option>
@@ -278,7 +278,7 @@ export default function ContactPage() {
                         <select
                           value={formData.timeline}
                           onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                          className="w-full text-xs sm:text-sm px-3 py-2.5 rounded border border-gray-300 bg-white focus:outline-none focus:border-[#996909]"
+                          className="w-full text-xs sm:text-sm px-3 py-2.5 rounded border border-gray-300 bg-white focus:outline-none focus:border-[#47634a]"
                         >
                           <option value="Immediately">Immediately (Ready)</option>
                           <option value="1-3 Months">1 - 3 Months</option>
@@ -294,7 +294,7 @@ export default function ContactPage() {
                         <select
                           value={formData.budget}
                           onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                          className="w-full text-xs sm:text-sm px-3 py-2.5 rounded border border-gray-300 bg-white focus:outline-none focus:border-[#996909]"
+                          className="w-full text-xs sm:text-sm px-3 py-2.5 rounded border border-gray-300 bg-white focus:outline-none focus:border-[#47634a]"
                         >
                           <option value="Under $50k">Under $50k</option>
                           <option value="$50k - $100k">$50k - $100k</option>
@@ -313,7 +313,7 @@ export default function ContactPage() {
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Tell us about your property (acreage, preferred model, bedrooms/bathrooms, delivery state, timeline)..."
-                        className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#996909] focus:ring-1 focus:ring-[#996909]"
+                        className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#47634a] focus:ring-1 focus:ring-[#47634a]"
                       />
                     </div>
 

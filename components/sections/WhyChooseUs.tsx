@@ -27,7 +27,7 @@ export function WhyChooseUs() {
   return (
     <section id="why-choose" className="w-full bg-paper py-8 sm:py-12 overflow-hidden">
       <div className="site-container">
-        <div className="relative bg-[#10263c] text-white py-10 sm:py-12 lg:py-14 px-4 sm:px-6 rounded-xl sm:rounded-2xl border border-[#1f2226] overflow-hidden shadow-xl">
+        <div className="relative bg-[#202b22] text-white py-10 sm:py-12 lg:py-14 px-4 sm:px-6 rounded-xl sm:rounded-2xl border border-[#1f2226] overflow-hidden shadow-xl">
           {/* Mountain & terrain backdrop */}
           <div className="absolute inset-0 z-0 pointer-events-none">
             <Image
@@ -45,7 +45,7 @@ export function WhyChooseUs() {
             <SectionHeading
               dark
               title="Why Choose"
-              highlight="Amish Made Homes?"
+              highlight="A Frame?"
               subtitle="Explore your options with helpful guidance, transparent pricing, and a nationwide network."
               className="!mb-10"
             />
@@ -53,7 +53,7 @@ export function WhyChooseUs() {
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-6 lg:divide-x divide-white/10">
               {items.map((item) => (
                 <div key={item.title} className="flex flex-col items-center text-center px-2 group">
-                  <div className="w-14 h-14 rounded-2xl border border-white/15 bg-black/40 backdrop-blur-xs text-[#ecc05c] flex items-center justify-center mb-3 shadow-md group-hover:bg-[#996909] group-hover:text-white group-hover:border-[#996909] transition-all">
+                  <div className="w-14 h-14 rounded-2xl border border-white/15 bg-black/40 backdrop-blur-xs text-[#ecc05c] flex items-center justify-center mb-3 shadow-md group-hover:bg-[#47634a] group-hover:text-white group-hover:border-[#47634a] transition-all">
                     {item.iconNode}
                   </div>
                   <h3 className="font-display font-semibold uppercase text-[13px] text-white tracking-wide leading-tight group-hover:text-[#ecc05c] transition-colors">

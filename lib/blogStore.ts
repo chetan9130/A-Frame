@@ -115,9 +115,9 @@ function getMigratedArticles(): any[] {
       const raw = fs.readFileSync(MIGRATED_ARTICLES_FILE, "utf-8");
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        cachedMigratedArticles = parsed;
+        cachedMigratedArticles = parsed.map(item => brandedContent(item));
         cachedMigratedMap = new Map();
-        for (const item of parsed) {
+        for (const item of cachedMigratedArticles) {
           const slug = String(item.handle || item.slug || "").toLowerCase().trim();
           if (slug) cachedMigratedMap.set(slug, item);
         }
@@ -336,7 +336,7 @@ export function mapDatabaseBlog(row: any): BombShelterBlogPost {
     publishedAt: publishedAt || undefined,
     created_at: createdAt,
     updated_at: item.updated_at || createdAt,
-    author: item.author || migratedMatch?.author || "Amish Made Homes Team",
+    author: item.author || migratedMatch?.author || "A Frame Team",
     seoTitle: item.seo_title || meta.seoTitle || item.seoTitle || migratedMatch?.seoTitle || `${item.title || "Article"} | Guide`,
     metaDescription: item.seo_description || meta.metaDescription || item.metaDescription || summary,
     embeddedVideoUrl:
@@ -528,7 +528,7 @@ export async function saveBombShelterBlog(
     image_url: imageUrl,
     image: imageUrl,
     featuredImage: imageUrl,
-    author: blog.author || "Amish Made Homes Team",
+    author: blog.author || "A Frame Team",
     status,
     published: isPublished,
     published_at: publishedAt || blog.created_at || now,

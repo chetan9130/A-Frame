@@ -32,7 +32,7 @@ export function QuoteAndHowItWorks() {
           name,
           email,
           phone,
-          interest,
+          project_type: interest,
           message: notes || `Homepage custom quote request for ${interest}`,
           source: "homepage_quote_section",
         }),
@@ -55,16 +55,16 @@ export function QuoteAndHowItWorks() {
   };
 
   return (
-    <section id="quote" className="bg-[#f7f5ef] text-[#10263c] py-10 sm:py-14 border-b border-[#dce5ed] w-full">
+    <section id="quote" className="bg-[#f7f5ef] text-[#202b22] py-10 sm:py-14 border-b border-[#dce5ed] w-full">
       <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left: Get Your Custom Quote */}
           <div className="lg:col-span-6 bg-white border border-[#dce5ed] rounded-xl p-6 sm:p-7 shadow-sm">
-            <span className="inline-block text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#795005] mb-1">
+            <span className="inline-block text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#425c44] mb-1">
               Free Estimate
             </span>
-            <h2 className="font-sans font-extrabold text-[24px] sm:text-[30px] leading-tight tracking-tight text-[#075b94]">
-              Get Your <span className="text-[#996909]">Custom Quote</span>
+            <h2 className="font-sans font-extrabold text-[24px] sm:text-[30px] leading-tight tracking-tight text-[#253d2b]">
+              Get Your <span className="text-[#47634a]">Custom Quote</span>
             </h2>
             <p className="mt-1.5 text-sm text-[#4a5568]">
               Tell us about your project and we&apos;ll get back to you with custom pricing and delivery timelines.
@@ -78,7 +78,7 @@ export function QuoteAndHowItWorks() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Full Name *"
-                  className="w-full h-11 rounded-lg bg-[#f7f5ef] border border-[#cbdbe6] px-3.5 text-sm text-[#10263c] focus:bg-white focus:outline-none focus:border-[#075b94]"
+                  className="w-full h-11 rounded-lg bg-[#f7f5ef] border border-[#cfd8cd] px-3.5 text-sm text-[#202b22] focus:bg-white focus:outline-none focus:border-[#253d2b]"
                 />
                 <input
                   type="email"
@@ -86,7 +86,7 @@ export function QuoteAndHowItWorks() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email Address *"
-                  className="w-full h-11 rounded-lg bg-[#f7f5ef] border border-[#cbdbe6] px-3.5 text-sm text-[#10263c] focus:bg-white focus:outline-none focus:border-[#075b94]"
+                  className="w-full h-11 rounded-lg bg-[#f7f5ef] border border-[#cfd8cd] px-3.5 text-sm text-[#202b22] focus:bg-white focus:outline-none focus:border-[#253d2b]"
                 />
               </div>
 
@@ -97,12 +97,12 @@ export function QuoteAndHowItWorks() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Phone Number *"
-                  className="w-full h-11 rounded-lg bg-[#f7f5ef] border border-[#cbdbe6] px-3.5 text-sm text-[#10263c] focus:bg-white focus:outline-none focus:border-[#075b94]"
+                  className="w-full h-11 rounded-lg bg-[#f7f5ef] border border-[#cfd8cd] px-3.5 text-sm text-[#202b22] focus:bg-white focus:outline-none focus:border-[#253d2b]"
                 />
                 <select
                   value={interest}
                   onChange={(e) => setInterest(e.target.value)}
-                  className="w-full h-11 rounded-lg bg-[#f7f5ef] border border-[#cbdbe6] px-3.5 text-sm text-[#10263c] focus:bg-white focus:outline-none focus:border-[#075b94]"
+                  className="w-full h-11 rounded-lg bg-[#f7f5ef] border border-[#cfd8cd] px-3.5 text-sm text-[#202b22] focus:bg-white focus:outline-none focus:border-[#253d2b]"
                 >
                   <option value="Modular Homes">Modular Homes</option>
                   <option value="Prefab Homes">Prefab Homes</option>
@@ -120,7 +120,7 @@ export function QuoteAndHowItWorks() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Tell us your target size, state/ZIP, or desired model..."
-                className="w-full rounded-lg bg-[#f7f5ef] border border-[#cbdbe6] px-3.5 py-2.5 text-sm text-[#10263c] focus:bg-white focus:outline-none focus:border-[#075b94]"
+                className="w-full rounded-lg bg-[#f7f5ef] border border-[#cfd8cd] px-3.5 py-2.5 text-sm text-[#202b22] focus:bg-white focus:outline-none focus:border-[#253d2b]"
               />
 
               {status && (
@@ -139,7 +139,7 @@ export function QuoteAndHowItWorks() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full h-11 rounded-lg bg-[#996909] hover:bg-[#795005] disabled:opacity-60 text-white font-display font-semibold text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer"
+                className="w-full h-11 rounded-lg bg-[#47634a] hover:bg-[#425c44] disabled:opacity-60 text-white font-display font-semibold text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer"
               >
                 {submitting ? (
                   <>
@@ -159,11 +159,11 @@ export function QuoteAndHowItWorks() {
           {/* Right: 5-Step How It Works */}
           <div id="how-it-works" className="lg:col-span-6 bg-white border border-[#dce5ed] rounded-xl p-6 sm:p-7 shadow-sm flex flex-col justify-between">
             <div>
-              <span className="inline-block text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#795005] mb-1">
+              <span className="inline-block text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#425c44] mb-1">
                 5 Simple Steps
               </span>
-              <h2 className="font-sans font-extrabold text-[24px] sm:text-[30px] leading-tight tracking-tight text-[#075b94]">
-                How It <span className="text-[#996909]">Works</span>
+              <h2 className="font-sans font-extrabold text-[24px] sm:text-[30px] leading-tight tracking-tight text-[#253d2b]">
+                How It <span className="text-[#47634a]">Works</span>
               </h2>
               <p className="mt-1.5 text-sm text-[#4a5568]">
                 A simple, transparent process from exploring models to delivery on your land.
@@ -173,14 +173,14 @@ export function QuoteAndHowItWorks() {
                 {STEPS.map(({ num, title, desc, Icon }) => (
                   <div
                     key={num}
-                    className="flex items-center gap-3.5 p-3 rounded-lg bg-[#f7f5ef] border border-[#dce5ed] hover:border-[#996909]/60 transition-colors"
+                    className="flex items-center gap-3.5 p-3 rounded-lg bg-[#f7f5ef] border border-[#dce5ed] hover:border-[#47634a]/60 transition-colors"
                   >
-                    <span className="w-8 h-8 rounded-full bg-[#996909] text-white font-display font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+                    <span className="w-8 h-8 rounded-full bg-[#47634a] text-white font-display font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
                       {num}
                     </span>
-                    <Icon className="w-5 h-5 text-[#075b94] shrink-0" strokeWidth={1.75} />
+                    <Icon className="w-5 h-5 text-[#253d2b] shrink-0" strokeWidth={1.75} />
                     <div className="min-w-0">
-                      <h3 className="font-display font-bold text-[15px] text-[#10263c] leading-tight">
+                      <h3 className="font-display font-bold text-[15px] text-[#202b22] leading-tight">
                         {title}
                       </h3>
                       <p className="text-xs text-[#4a5568] mt-0.5">{desc}</p>

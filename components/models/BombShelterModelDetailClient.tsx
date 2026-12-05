@@ -222,7 +222,7 @@ export function BombShelterModelDetailClient({
   const formattedStories = model.stories ? `${model.stories} ${model.stories === 1 ? "Level" : "Levels"}` : "Sub-Surface Single Level";
 
   const modelShareData = {
-    title: `${model.name} | Amish Made Homes`,
+    title: `${model.name} | A Frame`,
     url: `/models/${model.id}`,
     description: `${model.name} - ${model.specs}. ${model.sqft ? `${model.sqft} SQ FT` : ""} home model. Starting at $${totalCalculatedPrice.toLocaleString("en-US")}.`,
     image: rawPrimary,
@@ -231,18 +231,18 @@ export function BombShelterModelDetailClient({
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f9fc] pt-4 pb-20 text-[#10263c]">
+    <div className="min-h-screen bg-[#f6f9fc] pt-4 pb-20 text-[#202b22]">
       {/* ── Breadcrumb & Top Bar ───────────────────────────────── */}
       <div className="site-container py-3 text-xs text-gray-500 border-b border-gray-100 mb-6">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
-            <Link href="/" className="hover:text-[#10263c] transition-colors font-medium">Home</Link>
+            <Link href="/" className="hover:text-[#202b22] transition-colors font-medium">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-            <Link href="/models" className="hover:text-[#10263c] transition-colors font-medium">
+            <Link href="/models" className="hover:text-[#202b22] transition-colors font-medium">
               Models Catalog
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-            <span className="text-[#996909] font-bold uppercase truncate">{model.name}</span>
+            <span className="text-[#47634a] font-bold uppercase truncate">{model.name}</span>
           </div>
 
           <ShareButton
@@ -276,7 +276,7 @@ export function BombShelterModelDetailClient({
 
               {/* Floating Badge Top-Left */}
               <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-2 pointer-events-none">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#996909] text-white text-[11px] font-display font-bold uppercase tracking-wider shadow-md">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#47634a] text-white text-[11px] font-display font-bold uppercase tracking-wider shadow-md">
                   <ShieldCheck className="w-3.5 h-3.5 stroke-[2.5]" />
                   <span>{model.badge?.text || "CERTIFIED SHELTER"}</span>
                 </span>
@@ -301,16 +301,16 @@ export function BombShelterModelDetailClient({
                 type="button"
                 aria-expanded={showTour}
                 onClick={() => setShowTour(!showTour)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-gray-100 hover:bg-[#10263c] hover:text-white text-[#10263c] border border-gray-200 text-xs font-display font-bold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-gray-100 hover:bg-[#202b22] hover:text-white text-[#202b22] border border-gray-200 text-xs font-display font-bold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
               >
-                <Play className="w-3.5 h-3.5 text-[#996909] fill-[#996909]" />
+                <Play className="w-3.5 h-3.5 text-[#47634a] fill-[#47634a]" />
                 <span>{showTour ? "Close Model Tour" : "Watch Model Tour"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setImageModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gray-100 hover:bg-[#996909] hover:text-white text-[#10263c] border border-gray-200 text-xs font-bold transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gray-100 hover:bg-[#47634a] hover:text-white text-[#202b22] border border-gray-200 text-xs font-bold transition-all shadow-xs cursor-pointer"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
                 <span>Enlarge View</span>
@@ -337,7 +337,7 @@ export function BombShelterModelDetailClient({
                     onClick={() => setActiveImage(img)}
                     className={`relative aspect-[16/10] rounded-lg overflow-hidden border bg-white flex items-center justify-center p-1 transition-all cursor-pointer ${
                       activeImage === img
-                        ? "border-[#996909] ring-2 ring-[#996909]/40 scale-[1.02]"
+                        ? "border-[#47634a] ring-2 ring-[#47634a]/40 scale-[1.02]"
                         : "border-gray-200 opacity-70 hover:opacity-100"
                     }`}
                   >
@@ -358,10 +358,10 @@ export function BombShelterModelDetailClient({
           <div className="lg:col-span-5 space-y-6">
             <div className="product-summary p-6 sm:p-7 bg-white border border-[#dce5ed] rounded-xl shadow-sm space-y-5">
               <div>
-                <span className="text-[11px] font-display font-bold uppercase tracking-[0.18em] text-[#996909] block">
-                  Amish Made Homes • {model.category?.toUpperCase()}
+                <span className="text-[11px] font-display font-bold uppercase tracking-[0.18em] text-[#47634a] block">
+                  A Frame • {model.category?.toUpperCase()}
                 </span>
-                <h1 className="font-sans font-extrabold text-2xl sm:text-3xl text-[#102d49] tracking-tight mt-1 leading-tight">
+                <h1 className="font-sans font-extrabold text-2xl sm:text-3xl text-[#253d2b] tracking-tight mt-1 leading-tight">
                   {model.name}
                 </h1>
                 <p className="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
@@ -372,9 +372,9 @@ export function BombShelterModelDetailClient({
               {/* Multi-tier Build Package Selector */}
               {variants.length > 0 && (
                 <div className="space-y-2 pt-2 border-t border-gray-200">
-                  <div className="flex items-center justify-between text-[11px] font-display font-bold uppercase tracking-wider text-[#10263c]">
+                  <div className="flex items-center justify-between text-[11px] font-display font-bold uppercase tracking-wider text-[#202b22]">
                     <span>1. Select Your Package</span>
-                    <span className="text-[#996909] font-semibold lowercase">
+                    <span className="text-[#47634a] font-semibold lowercase">
                       {variants.length} packages
                     </span>
                   </div>
@@ -388,7 +388,7 @@ export function BombShelterModelDetailClient({
                           onClick={() => setSelectedVariantId(v.id)}
                           className={`flex items-center justify-between p-3 rounded-lg border text-left transition-all cursor-pointer ${
                             isSelected
-                              ? "bg-white border-[#996909] ring-2 ring-[#996909]/20 shadow-xs"
+                              ? "bg-white border-[#47634a] ring-2 ring-[#47634a]/20 shadow-xs"
                               : "bg-white/70 border-gray-200 hover:bg-white hover:border-gray-400"
                           }`}
                         >
@@ -396,15 +396,15 @@ export function BombShelterModelDetailClient({
                             <div
                               className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
                                 isSelected
-                                  ? "border-[#996909] bg-[#996909]"
+                                  ? "border-[#47634a] bg-[#47634a]"
                                   : "border-gray-400"
                               }`}
                             >
                               {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
                             </div>
-                            <span className="text-xs font-bold text-[#10263c]">{v.title}</span>
+                            <span className="text-xs font-bold text-[#202b22]">{v.title}</span>
                           </div>
-                          <span className="text-xs font-display font-bold text-[#996909]">
+                          <span className="text-xs font-display font-bold text-[#47634a]">
                             ${Number(v.price).toLocaleString("en-US")}
                           </span>
                         </button>
@@ -417,30 +417,30 @@ export function BombShelterModelDetailClient({
               {/* Core Specs Grid (4 Badges) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3.5 bg-white border border-gray-200 rounded-lg text-center">
                 <div className="flex flex-col items-center">
-                  <Maximize2 className="w-4 h-4 text-[#996909] mb-1" />
+                  <Maximize2 className="w-4 h-4 text-[#47634a] mb-1" />
                   <span className="text-[10px] uppercase text-gray-500 font-bold">Living Area</span>
-                  <span className="font-bold text-xs text-[#10263c]">
+                  <span className="font-bold text-xs text-[#202b22]">
                     {model.sqft && model.sqft > 0 ? `${model.sqft} SQ FT` : (model.capacity || "Custom Size")}
                   </span>
                 </div>
                 <div className="flex flex-col items-center border-l border-gray-200">
-                  <Bed className="w-4 h-4 text-[#996909] mb-1" />
+                  <Bed className="w-4 h-4 text-[#47634a] mb-1" />
                   <span className="text-[10px] uppercase text-gray-500 font-bold">Bedrooms</span>
-                  <span className="font-bold text-xs text-[#10263c]">
+                  <span className="font-bold text-xs text-[#202b22]">
                     {model.bedrooms && model.bedrooms > 0 ? `${model.bedrooms} Beds` : (model.capacity || "Ask for details")}
                   </span>
                 </div>
                 <div className="flex flex-col items-center border-l border-gray-200">
-                  <Bath className="w-4 h-4 text-[#996909] mb-1" />
+                  <Bath className="w-4 h-4 text-[#47634a] mb-1" />
                   <span className="text-[10px] uppercase text-gray-500 font-bold">Bathrooms</span>
-                  <span className="font-bold text-xs text-[#10263c]">
+                  <span className="font-bold text-xs text-[#202b22]">
                     {model.bathrooms && model.bathrooms > 0 ? `${model.bathrooms} Bath` : "Ask for details"}
                   </span>
                 </div>
                 <div className="flex flex-col items-center border-l border-gray-200">
-                  <Layers className="w-4 h-4 text-[#996909] mb-1" />
+                  <Layers className="w-4 h-4 text-[#47634a] mb-1" />
                   <span className="text-[10px] uppercase text-gray-500 font-bold">Levels</span>
-                  <span className="font-bold text-xs text-[#10263c]">
+                  <span className="font-bold text-xs text-[#202b22]">
                     {formattedStories}
                   </span>
                 </div>
@@ -452,13 +452,13 @@ export function BombShelterModelDetailClient({
                   <div className="text-[10px] uppercase tracking-wider text-gray-500 font-bold">
                     {activeVariant ? `${activeVariant.title} Price` : "Starting Base Price"}
                   </div>
-                  <div className="font-display font-bold text-3xl sm:text-4xl text-[#996909] tracking-tight">
+                  <div className="font-display font-bold text-3xl sm:text-4xl text-[#47634a] tracking-tight">
                     ${totalCalculatedPrice.toLocaleString("en-US")}
                   </div>
                 </div>
                 {selectedOptions.length > 0 && optionsTotal > 0 && (
                   <div className="text-right">
-                    <span className="text-xs text-[#996909] font-bold block">
+                    <span className="text-xs text-[#47634a] font-bold block">
                       +${optionsTotal.toLocaleString("en-US")}
                     </span>
                     <span className="text-[10px] text-gray-500 uppercase font-semibold">in Options</span>
@@ -483,9 +483,9 @@ export function BombShelterModelDetailClient({
                   type="button"
                   id="customize-plan-button"
                   onClick={() => setCustomizeModalOpen(true)}
-                  className="w-full py-3 px-5 rounded-lg border-2 border-[#10263c] bg-white hover:bg-gray-100 text-[#10263c] font-display font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
+                  className="w-full py-3 px-5 rounded-lg border-2 border-[#202b22] bg-white hover:bg-gray-100 text-[#202b22] font-display font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
                 >
-                  <Sliders className="w-4 h-4 text-[#996909]" />
+                  <Sliders className="w-4 h-4 text-[#47634a]" />
                   <span>Customize Home Options ({selectedOptions.length} Selected)</span>
                 </button>
 
@@ -493,17 +493,17 @@ export function BombShelterModelDetailClient({
                 <div className="grid grid-cols-2 gap-2.5 pt-1">
                   <a
                     href={`tel:${phoneDigits ? `+1${phoneDigits}` : phone.replace(/[^0-9+]/g, "")}`}
-                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-gray-300 hover:border-gray-800 bg-white text-xs font-bold text-[#10263c] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-gray-300 hover:border-gray-800 bg-white text-xs font-bold text-[#202b22] transition-colors whitespace-nowrap"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#996909] shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#47634a] shrink-0" />
                     <span>Call {displayPhone}</span>
                   </a>
 
                   <Link
                     href={`/upload-floor-plan?model=${encodeURIComponent(model.id)}`}
-                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-gray-300 hover:border-gray-800 bg-white text-xs font-bold text-[#10263c] transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-gray-300 hover:border-gray-800 bg-white text-xs font-bold text-[#202b22] transition-colors"
                   >
-                    <Upload className="w-3.5 h-3.5 text-[#996909]" />
+                    <Upload className="w-3.5 h-3.5 text-[#47634a]" />
                     <span>Upload Site Plan</span>
                   </Link>
                 </div>
@@ -512,7 +512,7 @@ export function BombShelterModelDetailClient({
                 <div className="text-center pt-1">
                   <Link
                     href={`/quote?model=${encodeURIComponent(model.id)}${activeVariant ? `&variant=${encodeURIComponent(activeVariant.id)}` : ""}`}
-                    className="text-[11px] text-gray-500 hover:text-[#996909] font-semibold underline underline-offset-4"
+                    className="text-[11px] text-gray-500 hover:text-[#47634a] font-semibold underline underline-offset-4"
                   >
                     Or open full 3D quote configuration wizard →
                   </Link>
@@ -530,7 +530,7 @@ export function BombShelterModelDetailClient({
 
               {/* Engineering highlights badge */}
               <div className="p-3 bg-white border border-gray-200 rounded-lg flex items-center gap-2.5 text-xs text-gray-600">
-                <ShieldCheck className="w-4 h-4 text-[#996909] shrink-0 stroke-[2.5]" />
+                <ShieldCheck className="w-4 h-4 text-[#47634a] shrink-0 stroke-[2.5]" />
                 <span className="font-medium">
                   {model.warranty || "50-Year Structural Steel Guarantee"} • ASTM &amp; FEMA 361 Certified
                 </span>
@@ -545,10 +545,10 @@ export function BombShelterModelDetailClient({
           <div className="lg:col-span-8 space-y-12">
             {/* Overview */}
             <section className="space-y-3">
-              <div className="text-xs font-display font-bold uppercase tracking-[0.2em] text-[#996909]">
+              <div className="text-xs font-display font-bold uppercase tracking-[0.2em] text-[#47634a]">
                 Design &amp; Living Spaces
               </div>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-[#10263c] tracking-tight">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-[#202b22] tracking-tight">
                 Engineering Overview
               </h2>
               <div className="pt-2">
@@ -566,10 +566,10 @@ export function BombShelterModelDetailClient({
             <section className="space-y-5 pt-8 border-t border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-xs font-display font-bold uppercase tracking-[0.2em] text-[#996909]">
+                  <div className="text-xs font-display font-bold uppercase tracking-[0.2em] text-[#47634a]">
                     Layout &amp; Dimensions
                   </div>
-                  <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-[#10263c] tracking-tight">
+                  <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-[#202b22] tracking-tight">
                     Architectural Floor Plan
                   </h2>
                 </div>
@@ -577,7 +577,7 @@ export function BombShelterModelDetailClient({
                   <button
                     type="button"
                     onClick={() => setFloorPlanExpanded(true)}
-                    className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg border border-gray-300 hover:border-gray-800 text-xs font-bold text-[#10263c] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg border border-gray-300 hover:border-gray-800 text-xs font-bold text-[#202b22] cursor-pointer"
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
                     <span>Enlarge Blueprint</span>
@@ -606,25 +606,25 @@ export function BombShelterModelDetailClient({
                     <button
                       type="button"
                       onClick={() => setFloorPlanExpanded(true)}
-                      className="text-[#996909] font-bold hover:underline cursor-pointer"
+                      className="text-[#47634a] font-bold hover:underline cursor-pointer"
                     >
                       Click to view full layout →
                     </button>
                   </div>
                 </div>
               ) : (
-                <div className="relative rounded-xl overflow-hidden bg-[#10263c] border border-[#262b36] p-7 sm:p-9 text-white shadow-lg">
+                <div className="relative rounded-xl overflow-hidden bg-[#202b22] border border-[#262b36] p-7 sm:p-9 text-white shadow-lg">
                   {/* Grid background effect */}
-                  <div className="absolute inset-0 bg-[radial-gradient(#996909_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
+                  <div className="absolute inset-0 bg-[radial-gradient(#47634a_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
                   
                   <div className="relative z-10 space-y-6">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-lg bg-[#996909]/10 border border-[#996909]/30 flex items-center justify-center shrink-0">
-                          <Compass className="w-6 h-6 text-[#996909]" />
+                        <div className="w-12 h-12 rounded-lg bg-[#47634a]/10 border border-[#47634a]/30 flex items-center justify-center shrink-0">
+                          <Compass className="w-6 h-6 text-[#47634a]" />
                         </div>
                         <div>
-                          <span className="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-[#996909] block">
+                          <span className="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-[#47634a] block">
                             Engineered Blueprint Schematic
                           </span>
                           <h3 className="font-display font-bold text-xl uppercase text-white">
@@ -634,7 +634,7 @@ export function BombShelterModelDetailClient({
                       </div>
 
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-gray-200 border border-white/15 w-fit">
-                        <FileCheck className="w-3.5 h-3.5 text-[#996909]" />
+                        <FileCheck className="w-3.5 h-3.5 text-[#47634a]" />
                         <span>CAD &amp; PDF Available</span>
                       </span>
                     </div>
@@ -661,7 +661,7 @@ export function BombShelterModelDetailClient({
                       </div>
                       <div className="p-3.5 rounded-lg bg-white/5 border border-white/10">
                         <span className="text-[10px] uppercase text-gray-400 font-bold block">Structural Steel</span>
-                        <span className="text-sm font-display font-bold text-[#996909]">
+                        <span className="text-sm font-display font-bold text-[#47634a]">
                           {model.frameType || "A36 Cold-Formed Steel"}
                         </span>
                       </div>
@@ -696,10 +696,10 @@ export function BombShelterModelDetailClient({
             {/* Technical Specifications Table */}
             <section className="space-y-5 pt-8 border-t border-gray-200">
               <div>
-                <div className="text-xs font-display font-bold uppercase tracking-[0.2em] text-[#996909]">
+                <div className="text-xs font-display font-bold uppercase tracking-[0.2em] text-[#47634a]">
                   Structural Tolerances
                 </div>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-[#10263c] tracking-tight">
+                <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-[#202b22] tracking-tight">
                   Technical Specifications
                 </h2>
               </div>
@@ -708,37 +708,37 @@ export function BombShelterModelDetailClient({
                 <div className="divide-y divide-gray-200">
                   <div className="grid grid-cols-2 p-3.5 text-xs">
                     <span className="text-gray-500 uppercase font-bold">Standard Dimensions</span>
-                    <span className="text-[#10263c] font-semibold">{formattedDimensions}</span>
+                    <span className="text-[#202b22] font-semibold">{formattedDimensions}</span>
                   </div>
                   <div className="grid grid-cols-2 p-3.5 text-xs bg-[#f8fafc]">
                     <span className="text-gray-500 uppercase font-bold">Levels</span>
-                    <span className="text-[#10263c] font-semibold">{formattedStories}</span>
+                    <span className="text-[#202b22] font-semibold">{formattedStories}</span>
                   </div>
                   <div className="grid grid-cols-2 p-3.5 text-xs">
                     <span className="text-gray-500 uppercase font-bold">Structural Shell</span>
-                    <span className="text-[#10263c] font-semibold">{model.frameType || "A36 Cold-Formed Structural Steel"}</span>
+                    <span className="text-[#202b22] font-semibold">{model.frameType || "A36 Cold-Formed Structural Steel"}</span>
                   </div>
                   <div className="grid grid-cols-2 p-3.5 text-xs bg-[#f8fafc]">
                     <span className="text-gray-500 uppercase font-bold">Overpressure Resistance</span>
-                    <span className="text-[#996909] font-bold">{model.blastRating || "Ask for model specifications"}</span>
+                    <span className="text-[#47634a] font-bold">{model.blastRating || "Ask for model specifications"}</span>
                   </div>
                   <div className="grid grid-cols-2 p-3.5 text-xs">
                     <span className="text-gray-500 uppercase font-bold">Wind Speed Rating</span>
-                    <span className="text-[#10263c] font-semibold">{model.windRating || "250+ MPH EF5 Tornado Rated"}</span>
+                    <span className="text-[#202b22] font-semibold">{model.windRating || "250+ MPH EF5 Tornado Rated"}</span>
                   </div>
                   <div className="grid grid-cols-2 p-3.5 text-xs bg-[#f8fafc]">
                     <span className="text-gray-500 uppercase font-bold">Ground Snow / Earth Load</span>
-                    <span className="text-[#10263c] font-semibold">{model.snowLoad || "75 PSF / 12ft Earth Cover"}</span>
+                    <span className="text-[#202b22] font-semibold">{model.snowLoad || "75 PSF / 12ft Earth Cover"}</span>
                   </div>
                   <div className="grid grid-cols-2 p-3.5 text-xs">
                     <span className="text-gray-500 uppercase font-bold">Structural Warranty</span>
-                    <span className="text-[#996909] font-bold">{model.warranty || "50-Year Structural Steel Integrity Guarantee"}</span>
+                    <span className="text-[#47634a] font-bold">{model.warranty || "50-Year Structural Steel Integrity Guarantee"}</span>
                   </div>
 
                   {specsList.map((spec, idx) => (
                     <div key={idx} className={`grid grid-cols-2 p-3.5 text-xs ${idx % 2 === 1 ? "bg-[#f8fafc]" : ""}`}>
                       <span className="text-gray-500 uppercase font-bold">{spec.label}</span>
-                      <span className="text-[#10263c] font-semibold">{spec.value}</span>
+                      <span className="text-[#202b22] font-semibold">{spec.value}</span>
                     </div>
                   ))}
                 </div>
@@ -748,10 +748,10 @@ export function BombShelterModelDetailClient({
             {/* Standard Factory Inclusions */}
             <section className="space-y-5 pt-8 border-t border-gray-200">
               <div>
-                <div className="text-xs font-display font-bold uppercase tracking-[0.2em] text-[#996909]">
+                <div className="text-xs font-display font-bold uppercase tracking-[0.2em] text-[#47634a]">
                   Standard Package
                 </div>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-[#10263c] tracking-tight">
+                <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-[#202b22] tracking-tight">
                   Features &amp; Finishes
                 </h2>
               </div>
@@ -762,8 +762,8 @@ export function BombShelterModelDetailClient({
                     key={idx}
                     className="p-3.5 rounded-lg bg-[#f8fafc] border border-gray-200 flex items-start gap-2.5"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#996909] shrink-0 mt-0.5 stroke-[2.5]" />
-                    <span className="text-xs text-[#10263c] leading-relaxed font-semibold">{feature}</span>
+                    <CheckCircle2 className="w-4 h-4 text-[#47634a] shrink-0 mt-0.5 stroke-[2.5]" />
+                    <span className="text-xs text-[#202b22] leading-relaxed font-semibold">{feature}</span>
                   </div>
                 ))}
               </div>
@@ -774,10 +774,10 @@ export function BombShelterModelDetailClient({
           <div className="lg:col-span-4 space-y-6">
             <div className="bg-[#f8fafc] border border-gray-200 rounded-xl p-6 space-y-5 sticky top-28 shadow-xs">
               <div>
-                <div className="text-xs font-display font-bold uppercase tracking-[0.2em] text-[#996909]">
+                <div className="text-xs font-display font-bold uppercase tracking-[0.2em] text-[#47634a]">
                   Life Support &amp; Armor
                 </div>
-                <h3 className="font-display font-bold text-xl uppercase text-[#10263c] mt-1">
+                <h3 className="font-display font-bold text-xl uppercase text-[#202b22] mt-1">
                   Available Upgrades
                 </h3>
                 <p className="text-xs text-gray-600 mt-1">
@@ -794,7 +794,7 @@ export function BombShelterModelDetailClient({
                       onClick={() => toggleOption(option.id)}
                       className={`cursor-pointer p-3.5 rounded-lg border transition-all ${
                         isChecked
-                          ? "bg-white border-[#996909] shadow-xs ring-1 ring-[#996909]"
+                          ? "bg-white border-[#47634a] shadow-xs ring-1 ring-[#47634a]"
                           : "bg-white/80 border-gray-200 hover:border-gray-400"
                       }`}
                     >
@@ -803,14 +803,14 @@ export function BombShelterModelDetailClient({
                           <div
                             className={`w-4 h-4 rounded-md border mt-0.5 flex items-center justify-center shrink-0 ${
                               isChecked
-                                ? "border-[#996909] bg-[#996909] text-white"
+                                ? "border-[#47634a] bg-[#47634a] text-white"
                                 : "border-gray-400"
                             }`}
                           >
                             {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
                           </div>
                           <div>
-                            <div className="text-xs font-bold text-[#10263c]">
+                            <div className="text-xs font-bold text-[#202b22]">
                               {option.name}
                             </div>
                             <div className="text-[11px] text-gray-500 mt-0.5 leading-snug">
@@ -819,7 +819,7 @@ export function BombShelterModelDetailClient({
                           </div>
                         </div>
 
-                        <span className="text-xs font-display font-bold text-[#996909] shrink-0">
+                        <span className="text-xs font-display font-bold text-[#47634a] shrink-0">
                           +${option.price.toLocaleString("en-US")}
                         </span>
                       </div>
@@ -832,17 +832,17 @@ export function BombShelterModelDetailClient({
               <div className="pt-4 border-t border-gray-200 space-y-2.5">
                 <div className="flex justify-between text-xs text-gray-600">
                   <span>{activeVariant ? activeVariant.title : "Base Model"}:</span>
-                  <span className="text-[#10263c] font-semibold">${currentBasePrice.toLocaleString("en-US")}</span>
+                  <span className="text-[#202b22] font-semibold">${currentBasePrice.toLocaleString("en-US")}</span>
                 </div>
                 {selectedOptions.length > 0 && optionsTotal > 0 && (
                   <div className="flex justify-between text-xs text-gray-600">
                     <span>Selected Upgrades:</span>
-                    <span className="text-[#996909] font-bold">+${optionsTotal.toLocaleString("en-US")}</span>
+                    <span className="text-[#47634a] font-bold">+${optionsTotal.toLocaleString("en-US")}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-sm font-bold text-[#10263c] pt-2 border-t border-gray-200">
+                <div className="flex justify-between text-sm font-bold text-[#202b22] pt-2 border-t border-gray-200">
                   <span>Updated Estimate:</span>
-                  <span className="font-display font-bold text-[#996909] text-xl">
+                  <span className="font-display font-bold text-[#47634a] text-xl">
                     ${totalCalculatedPrice.toLocaleString("en-US")}
                   </span>
                 </div>
@@ -860,17 +860,17 @@ export function BombShelterModelDetailClient({
                   <button
                     type="button"
                     onClick={() => setCustomizeModalOpen(true)}
-                    className="w-full py-2.5 px-4 rounded-lg border border-gray-300 hover:border-gray-800 bg-white text-[#10263c] font-display font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 cursor-pointer transition-all"
+                    className="w-full py-2.5 px-4 rounded-lg border border-gray-300 hover:border-gray-800 bg-white text-[#202b22] font-display font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 cursor-pointer transition-all"
                   >
-                    <Sliders className="w-3.5 h-3.5 text-[#996909]" />
+                    <Sliders className="w-3.5 h-3.5 text-[#47634a]" />
                     <span>Customize Plan &amp; Layout</span>
                   </button>
 
                   <a
                     href={`tel:${phoneDigits ? `+1${phoneDigits}` : phone.replace(/[^0-9+]/g, "")}`}
-                    className="w-full py-2.5 px-4 rounded-lg border border-gray-300 hover:border-gray-800 bg-white text-[#10263c] font-display font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all"
+                    className="w-full py-2.5 px-4 rounded-lg border border-gray-300 hover:border-gray-800 bg-white text-[#202b22] font-display font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#996909]" />
+                    <Phone className="w-3.5 h-3.5 text-[#47634a]" />
                     <span>Call {displayPhone}</span>
                   </a>
 
@@ -894,10 +894,10 @@ export function BombShelterModelDetailClient({
         {relatedModels.length > 0 && (
           <div className="mt-20 pt-12 border-t border-gray-200">
             <div className="mb-8">
-              <div className="text-xs font-display font-bold uppercase tracking-[0.2em] text-[#996909]">
+              <div className="text-xs font-display font-bold uppercase tracking-[0.2em] text-[#47634a]">
                 Similar Footprints
               </div>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-[#10263c] mt-1 tracking-tight">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase text-[#202b22] mt-1 tracking-tight">
                 More Homes to Explore
               </h2>
             </div>
@@ -907,9 +907,9 @@ export function BombShelterModelDetailClient({
                 <Link
                   key={m.id}
                   href={`/models/${m.id}`}
-                  className="group flex flex-col rounded-xl overflow-hidden border border-gray-200 bg-white hover:border-[#996909] hover:shadow-xl transition-all duration-300"
+                  className="group flex flex-col rounded-xl overflow-hidden border border-gray-200 bg-white hover:border-[#47634a] hover:shadow-xl transition-all duration-300"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#10263c]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#202b22]">
                     <Image
                       src={m.primaryImageUrl || m.imageUrl}
                       alt={m.name}
@@ -918,7 +918,7 @@ export function BombShelterModelDetailClient({
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-3 left-3">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#996909] text-white text-[10px] font-display font-bold uppercase tracking-wider shadow">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#47634a] text-white text-[10px] font-display font-bold uppercase tracking-wider shadow">
                         {m.badge?.text || "CERTIFIED"}
                       </span>
                     </div>
@@ -926,10 +926,10 @@ export function BombShelterModelDetailClient({
 
                   <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
-                      <span className="text-[10px] font-display font-bold uppercase tracking-widest text-[#996909] block">
+                      <span className="text-[10px] font-display font-bold uppercase tracking-widest text-[#47634a] block">
                         {m.category}
                       </span>
-                      <h3 className="font-display font-bold text-lg uppercase text-[#10263c] mt-1 group-hover:text-[#996909] transition-colors">
+                      <h3 className="font-display font-bold text-lg uppercase text-[#202b22] mt-1 group-hover:text-[#47634a] transition-colors">
                         {m.name}
                       </h3>
                       <p className="text-xs text-gray-500 mt-1 line-clamp-2">
@@ -940,11 +940,11 @@ export function BombShelterModelDetailClient({
                     <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
                       <div>
                         <span className="text-[10px] uppercase font-bold text-gray-400 block">Starting at</span>
-                        <span className="font-display font-bold text-xl text-[#10263c] group-hover:text-[#996909]">
+                        <span className="font-display font-bold text-xl text-[#202b22] group-hover:text-[#47634a]">
                           {m.price}
                         </span>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#996909] group-hover:translate-x-0.5 transition-transform">
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#47634a] group-hover:translate-x-0.5 transition-transform">
                         <span>Details</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </span>
@@ -963,15 +963,15 @@ export function BombShelterModelDetailClient({
           <div className="relative max-w-lg w-full bg-white border border-gray-200 rounded-xl p-6 sm:p-7 shadow-2xl overflow-y-auto max-h-[92vh]">
             <div className="flex items-center justify-between pb-4 border-b border-gray-200">
               <div>
-                <span className="text-[10px] font-display font-bold uppercase tracking-widest text-[#996909] block">
+                <span className="text-[10px] font-display font-bold uppercase tracking-widest text-[#47634a] block">
                   Official Pricing Request
                 </span>
-                <h3 className="font-display font-bold text-lg sm:text-xl uppercase text-[#10263c]">{model.name}</h3>
+                <h3 className="font-display font-bold text-lg sm:text-xl uppercase text-[#202b22]">{model.name}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setQuoteModalOpen(false)}
-                className="p-1.5 text-gray-400 hover:text-[#10263c] rounded-md cursor-pointer"
+                className="p-1.5 text-gray-400 hover:text-[#202b22] rounded-md cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -982,12 +982,12 @@ export function BombShelterModelDetailClient({
                 <div className="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto text-emerald-600">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h4 className="font-display font-bold text-xl uppercase text-[#10263c]">Quote Request Received!</h4>
+                <h4 className="font-display font-bold text-xl uppercase text-[#202b22]">Quote Request Received!</h4>
                 <p className="text-xs text-gray-600 max-w-md mx-auto leading-relaxed">
                   Thank you, <strong>{quoteForm.name || "Valued Client"}</strong>. An engineering advisor is preparing your itemized build estimate for the <strong>{model.name}</strong> and will reach out to you within 24 hours.
                 </p>
-                <div className="p-3 bg-gray-50 rounded-lg text-xs font-bold text-[#10263c] border border-gray-200">
-                  Estimated Build: <span className="text-[#996909] font-display font-bold text-base">${totalCalculatedPrice.toLocaleString("en-US")}</span>
+                <div className="p-3 bg-gray-50 rounded-lg text-xs font-bold text-[#202b22] border border-gray-200">
+                  Estimated Build: <span className="text-[#47634a] font-display font-bold text-base">${totalCalculatedPrice.toLocaleString("en-US")}</span>
                 </div>
                 <button
                   type="button"
@@ -1002,11 +1002,11 @@ export function BombShelterModelDetailClient({
                 <div className="p-3 bg-gray-50 rounded-lg flex items-center justify-between text-xs border border-gray-200">
                   <div>
                     <span className="text-gray-500 block text-[10px] uppercase font-bold">Configured Model</span>
-                    <span className="font-bold text-[#10263c]">{activeVariant ? `${model.name} (${activeVariant.title})` : model.name}</span>
+                    <span className="font-bold text-[#202b22]">{activeVariant ? `${model.name} (${activeVariant.title})` : model.name}</span>
                   </div>
                   <div className="text-right">
                     <span className="text-gray-500 block text-[10px] uppercase font-bold">Estimated Total</span>
-                    <span className="font-display font-bold text-[#996909] text-base">${totalCalculatedPrice.toLocaleString("en-US")}</span>
+                    <span className="font-display font-bold text-[#47634a] text-base">${totalCalculatedPrice.toLocaleString("en-US")}</span>
                   </div>
                 </div>
 
@@ -1018,59 +1018,59 @@ export function BombShelterModelDetailClient({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#10263c] uppercase mb-1">Full Name *</label>
+                    <label className="block text-[11px] font-bold text-[#202b22] uppercase mb-1">Full Name *</label>
                     <input
                       type="text"
                       required
                       value={quoteForm.name}
                       onChange={(e) => setQuoteForm({ ...quoteForm, name: e.target.value })}
                       placeholder="e.g. John Miller"
-                      className="w-full px-3 py-2 text-xs rounded-md border border-gray-300 focus:border-[#996909] focus:outline-hidden"
+                      className="w-full px-3 py-2 text-xs rounded-md border border-gray-300 focus:border-[#47634a] focus:outline-hidden"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-[#10263c] uppercase mb-1">Email Address *</label>
+                    <label className="block text-[11px] font-bold text-[#202b22] uppercase mb-1">Email Address *</label>
                     <input
                       type="email"
                       required
                       value={quoteForm.email}
                       onChange={(e) => setQuoteForm({ ...quoteForm, email: e.target.value })}
                       placeholder="e.g. john@example.com"
-                      className="w-full px-3 py-2 text-xs rounded-md border border-gray-300 focus:border-[#996909] focus:outline-hidden"
+                      className="w-full px-3 py-2 text-xs rounded-md border border-gray-300 focus:border-[#47634a] focus:outline-hidden"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#10263c] uppercase mb-1">Phone Number</label>
+                    <label className="block text-[11px] font-bold text-[#202b22] uppercase mb-1">Phone Number</label>
                     <input
                       type="tel"
                       value={quoteForm.phone}
                       onChange={(e) => setQuoteForm({ ...quoteForm, phone: e.target.value })}
                       placeholder="e.g. (812) 555-0199"
-                      className="w-full px-3 py-2 text-xs rounded-md border border-gray-300 focus:border-[#996909] focus:outline-hidden"
+                      className="w-full px-3 py-2 text-xs rounded-md border border-gray-300 focus:border-[#47634a] focus:outline-hidden"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-[#10263c] uppercase mb-1">Delivery ZIP Code *</label>
+                    <label className="block text-[11px] font-bold text-[#202b22] uppercase mb-1">Delivery ZIP Code *</label>
                     <input
                       type="text"
                       required
                       value={quoteForm.zip}
                       onChange={(e) => setQuoteForm({ ...quoteForm, zip: e.target.value })}
                       placeholder="e.g. 47401"
-                      className="w-full px-3 py-2 text-xs rounded-md border border-gray-300 focus:border-[#996909] focus:outline-hidden"
+                      className="w-full px-3 py-2 text-xs rounded-md border border-gray-300 focus:border-[#47634a] focus:outline-hidden"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#10263c] uppercase mb-1">Deployment Timeline</label>
+                  <label className="block text-[11px] font-bold text-[#202b22] uppercase mb-1">Deployment Timeline</label>
                   <select
                     value={quoteForm.timeline}
                     onChange={(e) => setQuoteForm({ ...quoteForm, timeline: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-md border border-gray-300 focus:border-[#996909] focus:outline-hidden bg-white"
+                    className="w-full px-3 py-2 text-xs rounded-md border border-gray-300 focus:border-[#47634a] focus:outline-hidden bg-white"
                   >
                     <option value="Immediately (1-3 months)">Immediately (1-3 months)</option>
                     <option value="Planning for 3-6 months">Planning for 3-6 months</option>
@@ -1080,13 +1080,13 @@ export function BombShelterModelDetailClient({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#10263c] uppercase mb-1">Notes / Custom Requirements</label>
+                  <label className="block text-[11px] font-bold text-[#202b22] uppercase mb-1">Notes / Custom Requirements</label>
                   <textarea
                     rows={2}
                     value={quoteForm.notes}
                     onChange={(e) => setQuoteForm({ ...quoteForm, notes: e.target.value })}
                     placeholder="Specific burial depth, escape tunnel length, or airlock modifications..."
-                    className="w-full px-3 py-2 text-xs rounded-md border border-gray-300 focus:border-[#996909] focus:outline-hidden"
+                    className="w-full px-3 py-2 text-xs rounded-md border border-gray-300 focus:border-[#47634a] focus:outline-hidden"
                   />
                 </div>
 
@@ -1110,16 +1110,16 @@ export function BombShelterModelDetailClient({
           <div role="dialog" aria-modal="true" aria-label="Home Customizer" className="relative max-w-2xl w-full bg-white border border-gray-200 rounded-xl p-6 sm:p-8 shadow-2xl overflow-y-auto max-h-[92vh]">
             <div className="flex items-center justify-between pb-4 border-b border-gray-200">
               <div>
-                <span className="text-[10px] font-display font-bold uppercase tracking-widest text-[#996909] block">
+                <span className="text-[10px] font-display font-bold uppercase tracking-widest text-[#47634a] block">
                   Home Customizer
                 </span>
-                <h3 className="font-display font-bold text-xl uppercase text-[#10263c]">Configure {model.name}</h3>
+                <h3 className="font-display font-bold text-xl uppercase text-[#202b22]">Configure {model.name}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setCustomizeModalOpen(false)}
                 aria-label="Close customizer"
-                className="p-1.5 text-gray-400 hover:text-[#10263c] rounded-md cursor-pointer"
+                className="p-1.5 text-gray-400 hover:text-[#202b22] rounded-md cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1129,7 +1129,7 @@ export function BombShelterModelDetailClient({
               {/* Build Variant Picker */}
               {variants.length > 1 && (
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-[#10263c] uppercase">1. Select Package / Size Variant</label>
+                  <label className="text-xs font-bold text-[#202b22] uppercase">1. Select Package / Size Variant</label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {variants.map((v) => {
                       const isSelected = v.id === activeVariant.id;
@@ -1140,13 +1140,13 @@ export function BombShelterModelDetailClient({
                           onClick={() => setSelectedVariantId(v.id)}
                           className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
                             isSelected
-                              ? "bg-red-50/50 border-[#996909] ring-1 ring-[#996909]"
+                              ? "bg-red-50/50 border-[#47634a] ring-1 ring-[#47634a]"
                               : "bg-white border-gray-200 hover:border-gray-400"
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-[#10263c]">{v.title}</span>
-                            <span className="text-xs font-display font-bold text-[#996909]">${Number(v.price).toLocaleString("en-US")}</span>
+                            <span className="text-xs font-bold text-[#202b22]">{v.title}</span>
+                            <span className="text-xs font-display font-bold text-[#47634a]">${Number(v.price).toLocaleString("en-US")}</span>
                           </div>
                         </button>
                       );
@@ -1157,7 +1157,7 @@ export function BombShelterModelDetailClient({
 
               {/* Upgrades Toggles */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#10263c] uppercase">Available Options</label>
+                <label className="text-xs font-bold text-[#202b22] uppercase">Available Options</label>
                 {optionsList.length === 0 && <p className="text-sm text-slate-600">Contact our team to discuss customization for this model. No additional priced options are currently listed.</p>}
                 <div className="space-y-2">
                   {optionsList.map((opt) => {
@@ -1168,7 +1168,7 @@ export function BombShelterModelDetailClient({
                         onClick={() => toggleOption(opt.id)}
                         className={`cursor-pointer p-3 rounded-lg border transition-all flex items-center justify-between gap-3 ${
                           isChecked
-                            ? "bg-red-50/40 border-[#996909] ring-1 ring-[#996909]"
+                            ? "bg-red-50/40 border-[#47634a] ring-1 ring-[#47634a]"
                             : "bg-white border-gray-200 hover:border-gray-400"
                         }`}
                       >
@@ -1176,18 +1176,18 @@ export function BombShelterModelDetailClient({
                           <div
                             className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${
                               isChecked
-                                ? "border-[#996909] bg-[#996909] text-white"
+                                ? "border-[#47634a] bg-[#47634a] text-white"
                                 : "border-gray-400"
                             }`}
                           >
                             {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
                           </div>
                           <div>
-                            <span className="text-xs font-bold text-[#10263c] block">{opt.name}</span>
+                            <span className="text-xs font-bold text-[#202b22] block">{opt.name}</span>
                             <span className="text-[11px] text-gray-500 block leading-tight">{opt.description}</span>
                           </div>
                         </div>
-                        <span className="text-xs font-display font-bold text-[#996909] shrink-0">
+                        <span className="text-xs font-display font-bold text-[#47634a] shrink-0">
                           +${opt.price.toLocaleString("en-US")}
                         </span>
                       </div>
@@ -1200,7 +1200,7 @@ export function BombShelterModelDetailClient({
               <div className="pt-4 border-t border-gray-200 flex items-center justify-between">
                 <div>
                   <span className="text-[10px] uppercase font-bold text-gray-500 block">Configured Estimate</span>
-                  <span className="font-display font-bold text-2xl text-[#996909]">
+                  <span className="font-display font-bold text-2xl text-[#47634a]">
                     ${totalCalculatedPrice.toLocaleString("en-US")}
                   </span>
                 </div>
@@ -1228,14 +1228,14 @@ export function BombShelterModelDetailClient({
           }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm cursor-zoom-out animate-in fade-in duration-200"
         >
-          <div className="relative max-w-5xl w-full h-[85vh] bg-[#10263c] rounded-xl overflow-hidden border border-white/10 flex items-center justify-center p-4">
+          <div className="relative max-w-5xl w-full h-[85vh] bg-[#202b22] rounded-xl overflow-hidden border border-white/10 flex items-center justify-center p-4">
             <button
               type="button"
               onClick={() => {
                 setImageModalOpen(false);
                 setFloorPlanExpanded(false);
               }}
-              className="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/70 hover:bg-[#996909] text-white transition-colors cursor-pointer"
+              className="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/70 hover:bg-[#47634a] text-white transition-colors cursor-pointer"
             >
               <X className="w-6 h-6" />
             </button>

@@ -50,7 +50,7 @@ export async function PUT(request: NextRequest) {
     const response = NextResponse.json({
       success: true,
       data: updated,
-      message: "Amish Made Homes settings saved successfully and synced to main website.",
+      message: "A Frame settings saved successfully and synced to main website.",
     });
     response.headers.set("Cache-Control", "no-store, max-age=0");
     return response;

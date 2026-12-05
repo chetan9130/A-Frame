@@ -70,7 +70,7 @@ let memoryActivityLogs: Record<string, any>[] = [
   {
     id: "log-init-1",
     admin_id: "bs-admin-root",
-    admin_email: "admin@bombshelters.com",
+    admin_email: "amishbuiltbuildings@gmail.com",
     action: "SYSTEM_AUDIT",
     entity_type: "SECURITY",
     entity_id: "defcon-1",
@@ -561,7 +561,7 @@ export async function GET(request: NextRequest, context: Context) {
         const normalizedLogs = data.map((row: any) => ({
           ...row,
           admin_id: row.admin_id || row.user_id || "bs-admin-root",
-          admin_email: row.admin_email || row.user_name || "admin@bombshelters.com",
+          admin_email: row.admin_email || row.user_name || "amishbuiltbuildings@gmail.com",
         }));
         return json({ success: true, data: normalizedLogs });
       }

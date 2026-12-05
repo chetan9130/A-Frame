@@ -82,7 +82,7 @@ export default function AdminQuotationsPage() {
         "Estimated Cost": quote.estimated_amount ?? quote.estimatedAmount ?? "",
         Status: quote.status || "PENDING",
         Timeline: quote.timeline || "",
-        Source: currentBrandName(quote.source || "Amish Made Homes"),
+        Source: currentBrandName(quote.source || "A Frame"),
         "Submitted Date": quote.created_at || quote.createdAt || "",
         "Assigned To": quote.assigned_to || quote.assignedTo || "",
         "Follow-up Date": quote.follow_up_date || quote.followUpDate || "",
@@ -255,7 +255,7 @@ export default function AdminQuotationsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce5ed] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10263c] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202b22] font-serif">
             Quote Wizard Submissions
           </h1>
           <p className="text-xs sm:text-sm text-[#415a6b] mt-1 font-medium">
@@ -267,17 +267,17 @@ export default function AdminQuotationsPage() {
             type="button"
             onClick={handleExportQuotations}
             disabled={isLoading || quotations.length === 0}
-            className="px-4 py-2.5 bg-[#10263c] hover:bg-black disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold transition-colors inline-flex items-center gap-2 cursor-pointer shadow-2xs"
+            className="px-4 py-2.5 bg-[#202b22] hover:bg-black disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold transition-colors inline-flex items-center gap-2 cursor-pointer shadow-2xs"
           >
-            <Download className="w-3.5 h-3.5 text-[#996909]" />
+            <Download className="w-3.5 h-3.5 text-[#47634a]" />
             <span>Export Excel</span>
           </button>
           <button
             type="button"
             onClick={fetchQuotations}
-            className="px-4 py-2.5 bg-white hover:bg-[#f7f5ef] text-[#10263c] border border-[#cbd8e4] rounded-xl text-xs font-bold transition-colors inline-flex items-center gap-2 cursor-pointer shadow-2xs"
+            className="px-4 py-2.5 bg-white hover:bg-[#f7f5ef] text-[#202b22] border border-[#cbd8e4] rounded-xl text-xs font-bold transition-colors inline-flex items-center gap-2 cursor-pointer shadow-2xs"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin text-[#996909]" : ""}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin text-[#47634a]" : ""}`} />
             <span>Refresh Quotes</span>
           </button>
         </div>
@@ -297,17 +297,17 @@ export default function AdminQuotationsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search customer, email, phone, model..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
           />
           <Search className="w-4 h-4 text-[#415a6b] absolute left-3.5 top-1/2 -translate-y-1/2" />
         </form>
 
         <div className="flex items-center gap-3">
-          <span className="text-xs text-[#10263c] font-bold uppercase tracking-wider font-mono">Status:</span>
+          <span className="text-xs text-[#202b22] font-bold uppercase tracking-wider font-mono">Status:</span>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3.5 py-2 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] font-bold focus:bg-white focus:outline-none cursor-pointer"
+            className="px-3.5 py-2 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#202b22] font-bold focus:bg-white focus:outline-none cursor-pointer"
           >
             <option value="ALL">All Statuses</option>
             {STATUSES.map((s) => (
@@ -323,7 +323,7 @@ export default function AdminQuotationsPage() {
       <div className="bg-white rounded-[20px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] overflow-hidden">
         {isLoading ? (
           <div className="py-20 text-center text-[#415a6b] text-xs flex flex-col items-center gap-2 font-medium">
-            <Loader2 className="w-6 h-6 animate-spin text-[#996909]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[#47634a]" />
             <span>Loading quote records...</span>
           </div>
         ) : quotations.length === 0 ? (
@@ -362,7 +362,7 @@ export default function AdminQuotationsPage() {
                   return (
                     <tr key={qId} className="hover:bg-[#f7f5ef]/70 transition-colors">
                       <td className="py-4 px-5">
-                        <div className="font-bold text-[#10263c] text-sm font-sans flex items-center gap-2">
+                        <div className="font-bold text-[#202b22] text-sm font-sans flex items-center gap-2">
                           <span>{customerName}</span>
                           {customerZip && (
                             <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">
@@ -373,7 +373,7 @@ export default function AdminQuotationsPage() {
                         {customerEmail && (
                           <div className="text-[11px] text-[#415a6b] flex items-center gap-1.5 mt-0.5">
                             <Mail className="w-3 h-3 text-[#415a6b]" />
-                            <a href={`mailto:${customerEmail}`} className="hover:text-[#996909] hover:underline">
+                            <a href={`mailto:${customerEmail}`} className="hover:text-[#47634a] hover:underline">
                               {customerEmail}
                             </a>
                           </div>
@@ -381,22 +381,22 @@ export default function AdminQuotationsPage() {
                         {customerPhone && (
                           <div className="text-[11px] text-[#415a6b] flex items-center gap-1.5 mt-0.5">
                             <Phone className="w-3 h-3 text-[#415a6b]" />
-                            <a href={`tel:${customerPhone}`} className="hover:text-[#996909] hover:underline">
+                            <a href={`tel:${customerPhone}`} className="hover:text-[#47634a] hover:underline">
                               {customerPhone}
                             </a>
                           </div>
                         )}
                       </td>
                       <td className="py-4 px-5">
-                        <div className="font-bold text-[#10263c] flex items-center gap-1.5 font-sans">
-                          <Home className="w-3.5 h-3.5 text-[#996909]" />
+                        <div className="font-bold text-[#202b22] flex items-center gap-1.5 font-sans">
+                          <Home className="w-3.5 h-3.5 text-[#47634a]" />
                           <span>{modelName}</span>
                         </div>
                         <div className="text-[11px] text-[#415a6b] font-mono mt-0.5">
                           {timeline ? `Timeline: ${timeline}` : quote.source ? `Source: ${currentBrandName(quote.source)}` : ""}
                         </div>
                       </td>
-                      <td className="py-4 px-5 text-[#10263c] text-[11px]">
+                      <td className="py-4 px-5 text-[#202b22] text-[11px]">
                         <div className="font-medium">{sqft ? `${Number(sqft).toLocaleString()} sq ft` : "Standard Sizing"}</div>
                         {requirements && (
                           <div className="italic text-[#415a6b] line-clamp-1 mt-0.5 font-serif max-w-xs">
@@ -411,14 +411,14 @@ export default function AdminQuotationsPage() {
                         <select
                           value={status}
                           onChange={(e) => handleStatusChange(qId, e.target.value)}
-                          className={`px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#996909] ${
+                          className={`px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#47634a] ${
                             status === "PENDING"
                               ? "bg-red-50 text-[#b91c1c] border-red-200"
                               : status === "ACCEPTED"
                               ? "bg-emerald-50 text-emerald-800 border-emerald-200"
                               : status === "DECLINED"
                               ? "bg-gray-100 text-gray-600 border-gray-300"
-                              : "bg-[#f7f5ef] text-[#10263c] border-[#cbd8e4]"
+                              : "bg-[#f7f5ef] text-[#202b22] border-[#cbd8e4]"
                           }`}
                         >
                           {STATUSES.map((s) => (
@@ -442,7 +442,7 @@ export default function AdminQuotationsPage() {
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => openQuoteDrawer(quote)}
-                            className="p-2 rounded-xl text-[#415a6b] hover:text-[#10263c] hover:bg-[#f7f5ef] border border-transparent hover:border-[#cbd8e4] transition-colors cursor-pointer"
+                            className="p-2 rounded-xl text-[#415a6b] hover:text-[#202b22] hover:bg-[#f7f5ef] border border-transparent hover:border-[#cbd8e4] transition-colors cursor-pointer"
                             title="Inspect & Adjust Quote"
                           >
                             <Eye className="w-4 h-4" />
@@ -471,11 +471,11 @@ export default function AdminQuotationsPage() {
           <div className="bg-white rounded-[24px] border border-[#dce5ed] shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-6">
             <div className="flex items-start justify-between border-b border-[#dce5ed] pb-4">
               <div>
-                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#996909] flex items-center gap-1.5">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#47634a] flex items-center gap-1.5">
                   <FileSpreadsheet className="w-4 h-4" />
                   <span>Quote Submission Audit & Pricing Studio</span>
                 </div>
-                <h2 className="text-xl font-bold text-[#10263c] font-serif mt-1">
+                <h2 className="text-xl font-bold text-[#202b22] font-serif mt-1">
                   {selectedQuote.customer_name || selectedQuote.customerName || "Customer Quote"}
                 </h2>
               </div>
@@ -500,7 +500,7 @@ export default function AdminQuotationsPage() {
                 <span className="text-[#415a6b] block font-mono text-[10px] uppercase">Email Address</span>
                 <a
                   href={`mailto:${selectedQuote.customer_email || selectedQuote.customerEmail}`}
-                  className="font-bold text-[#10263c] hover:text-[#996909] hover:underline"
+                  className="font-bold text-[#202b22] hover:text-[#47634a] hover:underline"
                 >
                   {selectedQuote.customer_email || selectedQuote.customerEmail || "N/A"}
                 </a>
@@ -509,38 +509,38 @@ export default function AdminQuotationsPage() {
                 <span className="text-[#415a6b] block font-mono text-[10px] uppercase">Phone Number</span>
                 <a
                   href={`tel:${selectedQuote.customer_phone || selectedQuote.customerPhone}`}
-                  className="font-bold text-[#10263c] hover:text-[#996909] hover:underline"
+                  className="font-bold text-[#202b22] hover:text-[#47634a] hover:underline"
                 >
                   {selectedQuote.customer_phone || selectedQuote.customerPhone || "N/A"}
                 </a>
               </div>
               <div>
                 <span className="text-[#415a6b] block font-mono text-[10px] uppercase">Site ZIP Code</span>
-                <span className="font-bold text-[#10263c]">
+                <span className="font-bold text-[#202b22]">
                   {selectedQuote.customer_zip || selectedQuote.customerZip || "Not Provided"}
                 </span>
               </div>
               <div>
                 <span className="text-[#415a6b] block font-mono text-[10px] uppercase">Desired Timeline</span>
-                <span className="font-bold text-[#10263c]">{selectedQuote.timeline || "Standard"}</span>
+                <span className="font-bold text-[#202b22]">{selectedQuote.timeline || "Standard"}</span>
               </div>
             </div>
 
             {/* Building Specification & Calculation */}
             <div className="border border-[#dce5ed] rounded-2xl p-4 space-y-3 bg-white">
-              <h3 className="text-xs font-bold text-[#10263c] uppercase tracking-wider font-mono">
+              <h3 className="text-xs font-bold text-[#202b22] uppercase tracking-wider font-mono">
                 Building Specifications
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="text-[#415a6b]">Model Name:</span>
-                  <span className="font-bold text-[#10263c]">
+                  <span className="font-bold text-[#202b22]">
                     {selectedQuote.model_name || selectedQuote.modelName || "Custom Plan"}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-[#415a6b]">Target Size:</span>
-                  <span className="font-bold text-[#10263c]">
+                  <span className="font-bold text-[#202b22]">
                     {selectedQuote.sqft ? `${Number(selectedQuote.sqft).toLocaleString()} sq ft` : "Standard"}
                   </span>
                 </div>
@@ -549,8 +549,8 @@ export default function AdminQuotationsPage() {
 
             {/* Price Adjuster & CRM Parameters */}
             <div className="p-4 rounded-2xl border border-red-200 bg-red-50/40 space-y-4 text-xs">
-              <h3 className="text-xs font-bold text-[#10263c] uppercase tracking-wider font-mono flex items-center gap-1.5">
-                <DollarSign className="w-4 h-4 text-[#996909]" />
+              <h3 className="text-xs font-bold text-[#202b22] uppercase tracking-wider font-mono flex items-center gap-1.5">
+                <DollarSign className="w-4 h-4 text-[#47634a]" />
                 <span>Adjust Estimate & Set Sales Parameters</span>
               </h3>
 
@@ -564,7 +564,7 @@ export default function AdminQuotationsPage() {
                     value={editPrice}
                     onChange={(e) => setEditPrice(e.target.value)}
                     placeholder="e.g. 195000"
-                    className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-white font-serif font-bold text-sm text-[#10263c] focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-white font-serif font-bold text-sm text-[#202b22] focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                   />
                 </div>
                 <div>
@@ -576,7 +576,7 @@ export default function AdminQuotationsPage() {
                     value={assignee}
                     onChange={(e) => setAssignee(e.target.value)}
                     placeholder="e.g. Sarah J."
-                    className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-white font-medium text-xs text-[#10263c] focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-white font-medium text-xs text-[#202b22] focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                   />
                 </div>
                 <div>
@@ -587,7 +587,7 @@ export default function AdminQuotationsPage() {
                     type="date"
                     value={followUpDate}
                     onChange={(e) => setFollowUpDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-white font-medium text-xs text-[#10263c] focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#cbd8e4] bg-white font-medium text-xs text-[#202b22] focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                   />
                 </div>
               </div>
@@ -595,13 +595,13 @@ export default function AdminQuotationsPage() {
 
             {/* Custom Notes & Interaction History */}
             <div className="space-y-3">
-              <h3 className="text-xs font-bold text-[#10263c] uppercase tracking-wider font-mono flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-[#996909]" />
+              <h3 className="text-xs font-bold text-[#202b22] uppercase tracking-wider font-mono flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5 text-[#47634a]" />
                 <span>Customer Notes & Internal Adjustments</span>
               </h3>
 
               {(selectedQuote.requirements || selectedQuote.notes || selectedQuote.description) && (
-                <div className="p-3.5 rounded-xl bg-[#f7f5ef] border border-[#dce5ed] text-xs text-[#10263c] italic font-serif">
+                <div className="p-3.5 rounded-xl bg-[#f7f5ef] border border-[#dce5ed] text-xs text-[#202b22] italic font-serif">
                   <span className="text-[10px] text-[#415a6b] not-italic block font-mono mb-1">Customer Requirements:</span>
                   &ldquo;{selectedQuote.requirements || selectedQuote.notes || selectedQuote.description}&rdquo;
                 </div>
@@ -612,10 +612,10 @@ export default function AdminQuotationsPage() {
                   {selectedQuote.quote_history.map((h: any, idx: number) => (
                     <div key={idx} className="p-2.5 bg-[#f7f5ef] rounded-xl border border-[#dce5ed] text-xs">
                       <div className="flex items-center justify-between text-[10px] text-[#415a6b] font-mono mb-0.5">
-                        <span className="font-bold text-[#10263c]">{h.author || "Advisor"}</span>
+                        <span className="font-bold text-[#202b22]">{h.author || "Advisor"}</span>
                         <span>{new Date(h.created_at).toLocaleString()}</span>
                       </div>
-                      <p className="text-[#10263c]">{h.text}</p>
+                      <p className="text-[#202b22]">{h.text}</p>
                     </div>
                   ))}
                 </div>
@@ -628,12 +628,12 @@ export default function AdminQuotationsPage() {
                   value={newNote}
                   onChange={(e) => setNewNote(e.target.value)}
                   placeholder="Add estimate notes / custom lumber or freight calculation..."
-                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
                 <button
                   onClick={handleSaveQuoteAudit}
                   disabled={isSaving}
-                  className="px-4 py-2.5 bg-[#10263c] hover:bg-black text-white text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2.5 bg-[#202b22] hover:bg-black text-white text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center gap-1.5"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <Send className="w-3.5 h-3.5" />
@@ -663,7 +663,7 @@ export default function AdminQuotationsPage() {
 
               <button
                 onClick={() => setSelectedQuote(null)}
-                className="px-5 py-2.5 bg-[#10263c] hover:bg-black text-white text-xs font-bold rounded-xl cursor-pointer"
+                className="px-5 py-2.5 bg-[#202b22] hover:bg-black text-white text-xs font-bold rounded-xl cursor-pointer"
               >
                 Close Audit
               </button>

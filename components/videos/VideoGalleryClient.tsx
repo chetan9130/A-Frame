@@ -33,17 +33,17 @@ export default function VideoGalleryClient({ gallery, search, category, sort }: 
   }
 
   return (
-    <div className="bg-[#f7f5ef] text-[#10263c]">
-      <header className="relative isolate overflow-hidden bg-[#10263c] text-white">
+    <div className="bg-[#f7f5ef] text-[#202b22]">
+      <header className="relative isolate overflow-hidden bg-[#202b22] text-white">
         <Image src="/images/affordable/cabin-hero.webp" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0a1a29]/95 via-[#10263c]/85 to-[#10263c]/55" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0a1a29]/95 via-[#202b22]/85 to-[#202b22]/55" />
         <div className="site-container py-12 sm:py-20">
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-white/85">
             <Link href="/" className="hover:underline">Home</Link><ChevronRight size={14} />Video tours
           </nav>
           <h1 className="font-display text-4xl font-bold leading-tight sm:text-6xl">Cabin &amp; Factory Video Tours</h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90">Step inside Amish Made Homes, explore floor plans, and see how our homes come together.</p>
-          <form action="/videos" className="relative mt-7 flex max-w-xl gap-2 text-[#10263c]">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90">Step inside A Frame, explore floor plans, and see how our homes come together.</p>
+          <form action="/videos" className="relative mt-7 flex max-w-xl gap-2 text-[#202b22]">
             {category && <input type="hidden" name="category" value={category} />}
             <input type="hidden" name="sort" value={sort} />
             <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2" />
@@ -58,7 +58,7 @@ export default function VideoGalleryClient({ gallery, search, category, sort }: 
         <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2 border-b border-[#d8d6cb] pb-6">
           {["", ...filters].map(name => (
             <button key={name ?? "__all"} aria-pressed={category === name} onClick={() => router.push(href({ category: name }), { scroll: false })}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold ${category === name ? "border-[#10263c] bg-[#10263c] text-white" : "border-[#d8d6cb] bg-white hover:border-[#996909]"}`}>
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold ${category === name ? "border-[#202b22] bg-[#202b22] text-white" : "border-[#d8d6cb] bg-white hover:border-[#47634a]"}`}>
               {name || "All"} <span className="text-xs opacity-80">{(!name ? all : counts.get(name) || 0).toLocaleString("en-US")}</span>
             </button>
           ))}
@@ -66,7 +66,7 @@ export default function VideoGalleryClient({ gallery, search, category, sort }: 
         <div id="tour-results" tabIndex={-1} className="flex scroll-mt-36 flex-wrap items-center justify-between gap-3 py-5 text-sm text-[#415a6b]">
           <p role="status">{total ? `Showing ${start + 1}–${Math.min(start + pageSize, total)} of ${total.toLocaleString("en-US")} video tours` : "0 video tours"}</p>
           <label className="flex items-center gap-2">Sort by
-            <select value={sort} onChange={e => router.push(href({ sort: e.target.value }), { scroll: false })} className="rounded-md border border-[#d8d6cb] bg-white px-2 py-2 text-[#10263c]">
+            <select value={sort} onChange={e => router.push(href({ sort: e.target.value }), { scroll: false })} className="rounded-md border border-[#d8d6cb] bg-white px-2 py-2 text-[#202b22]">
               <option value="newest">Newest first</option><option value="views">Most viewed</option><option value="title">Title (A–Z)</option>
             </select>
           </label>
@@ -77,9 +77,9 @@ export default function VideoGalleryClient({ gallery, search, category, sort }: 
             const href = `/videos/${video.slug}`;
             return (
               <article key={video.id || video.slug} className="relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#deddd4] bg-white">
-                <div className="relative aspect-video bg-[#10263c]">
+                <div className="relative aspect-video bg-[#202b22]">
                   <Image src={video.thumbnail || video.imageUrl} alt="" fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
-                  <span className="absolute left-3 top-3 rounded bg-[#10263c] px-2 py-1 text-xs font-semibold text-white">{video.category}</span>
+                  <span className="absolute left-3 top-3 rounded bg-[#202b22] px-2 py-1 text-xs font-semibold text-white">{video.category}</span>
                   <span className="absolute inset-0 m-auto grid h-12 w-12 place-items-center rounded-full bg-black/65 text-white"><Play size={21} fill="currentColor" /></span>
                   {video.duration && <span className="absolute bottom-3 right-3 rounded bg-black/85 px-2 py-1 text-xs text-white">{video.duration}</span>}
                 </div>

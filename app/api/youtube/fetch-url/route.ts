@@ -46,8 +46,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    let title = `Amish Made Homes Feature Video (${youtubeVideoId})`;
-    let authorName = "Amish Made Homes Engineering";
+    let title = `A Frame Feature Video (${youtubeVideoId})`;
+    let authorName = "A Frame Engineering";
     let thumbnail = `https://i.ytimg.com/vi/${youtubeVideoId}/hqdefault.jpg`;
 
     try {

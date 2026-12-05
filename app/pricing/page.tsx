@@ -18,9 +18,9 @@ import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Pricing & Packages: Modular Homes & Cabins | Amish Made Homes",
+  title: "Pricing & Packages: Modular Homes & Cabins | A Frame",
   description:
-    "Explore transparent factory-direct pricing tiers for Amish Made Homes, modular homes, tiny homes, barndominiums, and house kits.",
+    "Explore transparent factory-direct pricing tiers for A Frame, modular homes, tiny homes, barndominiums, and house kits.",
 };
 
 export default function PricingPage() {
@@ -44,7 +44,7 @@ export default function PricingPage() {
       popular: false,
     },
     {
-      name: "Amish Made Homes",
+      name: "A Frame",
       price: "$59,900",
       period: "Most popular tier",
       badge: "SIGNATURE SERIES",
@@ -144,10 +144,10 @@ export default function PricingPage() {
         breadcrumbs={[{ label: "Pricing & Packages" }]}
       />
 
-      <section className="bg-paper text-[#10263c] py-16">
+      <section className="bg-paper text-[#202b22] py-16">
         <div className="site-container">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#10263c]">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#202b22]">
               Turnkey Shelter Investment Tiers
             </h2>
             <p className="mt-3 text-sm text-gray-600">
@@ -162,12 +162,12 @@ export default function PricingPage() {
                 key={tier.name}
                 className={`rounded-2xl border p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 relative ${
                   tier.popular
-                    ? "border-[#996909] bg-[#091e33] text-white shadow-2xl scale-[1.02]"
-                    : "border-gray-200 bg-white text-[#10263c] hover:border-black hover:shadow-lg"
+                    ? "border-[#47634a] bg-[#091e33] text-white shadow-2xl scale-[1.02]"
+                    : "border-gray-200 bg-white text-[#202b22] hover:border-black hover:shadow-lg"
                 }`}
               >
                 {tier.popular && (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#996909] text-white text-[10px] font-display font-bold uppercase tracking-wider shadow">
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#47634a] text-white text-[10px] font-display font-bold uppercase tracking-wider shadow">
                     Most Popular Choice
                   </span>
                 )}
@@ -177,7 +177,7 @@ export default function PricingPage() {
                     <span
                       className={`text-[10px] font-display font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
                         tier.popular
-                          ? "bg-[#996909]/20 text-[#ecc05c]"
+                          ? "bg-[#47634a]/20 text-[#ecc05c]"
                           : "bg-gray-100 text-gray-700"
                       }`}
                     >
@@ -213,7 +213,7 @@ export default function PricingPage() {
                   <div className="space-y-2.5 text-xs mb-8">
                     {tier.features.map((feature, idx) => (
                       <div key={idx} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#996909] shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-[#47634a] shrink-0 mt-0.5" />
                         <span>{feature}</span>
                       </div>
                     ))}
@@ -249,13 +249,13 @@ export default function PricingPage() {
               {addOns.map((addon) => (
                 <div
                   key={addon.name}
-                  className="p-6 rounded-xl border border-gray-200 bg-gray-50/60 hover:bg-white hover:border-[#996909] hover:shadow-md transition-all"
+                  className="p-6 rounded-xl border border-gray-200 bg-gray-50/60 hover:bg-white hover:border-[#47634a] hover:shadow-md transition-all"
                 >
                   <div className="flex justify-between items-start gap-2 mb-2">
-                    <h4 className="font-display font-bold text-base text-[#10263c]">
+                    <h4 className="font-display font-bold text-base text-[#202b22]">
                       {addon.name}
                     </h4>
-                    <span className="text-xs font-display font-bold text-[#996909] shrink-0">
+                    <span className="text-xs font-display font-bold text-[#47634a] shrink-0">
                       {addon.price}
                     </span>
                   </div>
@@ -278,19 +278,19 @@ export default function PricingPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
               <div className="p-4 rounded-lg bg-white border border-gray-200">
-                <div className="font-bold text-[#10263c] mb-1">1. Steel Shell &amp; Fabrication</div>
+                <div className="font-bold text-[#202b22] mb-1">1. Steel Shell &amp; Fabrication</div>
                 <div className="text-gray-500">Weight of raw certified ASTM A36 steel, laser cutting, welding &amp; pressure testing.</div>
               </div>
               <div className="p-4 rounded-lg bg-white border border-gray-200">
-                <div className="font-bold text-[#10263c] mb-1">2. Life-Support &amp; NBC</div>
+                <div className="font-bold text-[#202b22] mb-1">2. Life-Support &amp; NBC</div>
                 <div className="text-gray-500">Swiss air gas adsorbers, blast valves, airtight doors, and electrical systems.</div>
               </div>
               <div className="p-4 rounded-lg bg-white border border-gray-200">
-                <div className="font-bold text-[#10263c] mb-1">3. Heavy Freight Transit</div>
+                <div className="font-bold text-[#202b22] mb-1">3. Heavy Freight Transit</div>
                 <div className="text-gray-500">Distance from factory to your parcel with oversized DOT transport permits.</div>
               </div>
               <div className="p-4 rounded-lg bg-white border border-gray-200">
-                <div className="font-bold text-[#10263c] mb-1">4. Crane Rigging &amp; Placement</div>
+                <div className="font-bold text-[#202b22] mb-1">4. Crane Rigging &amp; Placement</div>
                 <div className="text-gray-500">Crane capacity (50t to 100t+), site leveling, and certified underground setting.</div>
               </div>
             </div>

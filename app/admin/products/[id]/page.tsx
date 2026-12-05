@@ -122,7 +122,7 @@ export default function AdminEditProductPage() {
   if (isLoading) {
     return (
       <div className="py-24 text-center text-[#415a6b] text-xs flex flex-col items-center gap-2 font-medium">
-        <Loader2 className="w-8 h-8 animate-spin text-[#996909]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#47634a]" />
         <span>Loading product model details...</span>
       </div>
     );
@@ -131,8 +131,8 @@ export default function AdminEditProductPage() {
   if (!product) {
     return (
       <div className="text-center py-20 bg-white rounded-[18px] border border-[#dce5ed] p-8">
-        <p className="text-sm font-bold text-[#10263c]">Product model not found.</p>
-        <Link href="/admin/products" className="text-xs font-bold text-[#996909] mt-3 inline-block hover:underline">
+        <p className="text-sm font-bold text-[#202b22]">Product model not found.</p>
+        <Link href="/admin/products" className="text-xs font-bold text-[#47634a] mt-3 inline-block hover:underline">
           ← Back to Catalog
         </Link>
       </div>
@@ -146,12 +146,12 @@ export default function AdminEditProductPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/admin/products"
-            className="p-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#10263c] hover:bg-[#f3efe6] transition-all shadow-2xs"
+            className="p-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#202b22] hover:bg-[#f3efe6] transition-all shadow-2xs"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10263c] font-serif">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202b22] font-serif">
               Edit Model: {product.name}
             </h1>
             <p className="text-xs text-[#415a6b] font-mono mt-0.5">
@@ -163,7 +163,7 @@ export default function AdminEditProductPage() {
         <button
           type="submit"
           disabled={isSaving}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#47634a] hover:bg-[#425c44] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
         >
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           <span>Save Changes</span>
@@ -191,41 +191,41 @@ export default function AdminEditProductPage() {
         {/* Left 2 Columns */}
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#202b22] border-b border-[#dce5ed] pb-3">
               Model Identification & Pricing
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Model Name *</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Model Name *</label>
                 <input
                   type="text"
                   required
                   value={product.name || ""}
                   onChange={(e) => setProduct({ ...product, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Slug / URL Identifier *</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Slug / URL Identifier *</label>
                 <input
                   type="text"
                   required
                   value={product.slug || ""}
                   onChange={(e) => setProduct({ ...product, slug: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs font-mono text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs font-mono text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Category</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Category</label>
                 <select
                   value={normalizeToCanonicalCategory(product.category) || "Modular Homes"}
                   onChange={(e) => setProduct({ ...product, category: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 >
                   <option value="Bomb Shelters">Bomb Shelters</option>
                   <option value="Modular Homes">Modular Homes</option>
@@ -244,104 +244,104 @@ export default function AdminEditProductPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Starting Price ($) *</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Starting Price ($) *</label>
                 <input
                   type="number"
                   required
                   value={product.startingPrice || 0}
                   onChange={(e) => setProduct({ ...product, startingPrice: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-bold font-serif focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-bold font-serif focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Square Footage (Sq Ft)</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Square Footage (Sq Ft)</label>
                 <input
                   type="number"
                   value={product.sqft || 0}
                   onChange={(e) => setProduct({ ...product, sqft: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Tagline</label>
+              <label className="block text-xs font-bold text-[#202b22] mb-1.5">Tagline</label>
               <input
                 type="text"
                 value={product.tagline || ""}
                 onChange={(e) => setProduct({ ...product, tagline: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Full Description</label>
+              <label className="block text-xs font-bold text-[#202b22] mb-1.5">Full Description</label>
               <textarea
                 rows={4}
                 value={product.description || ""}
                 onChange={(e) => setProduct({ ...product, description: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
               />
             </div>
           </div>
 
           {/* Specs */}
           <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#202b22] border-b border-[#dce5ed] pb-3">
               Room Dimensions & Structural Specs
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Bedrooms</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Bedrooms</label>
                 <input
                   type="number"
                   value={product.bedrooms || 0}
                   onChange={(e) => setProduct({ ...product, bedrooms: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Bathrooms</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Bathrooms</label>
                 <input
                   type="number"
                   value={product.bathrooms || 0}
                   onChange={(e) => setProduct({ ...product, bathrooms: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Stories</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Stories</label>
                 <input
                   type="number"
                   value={product.stories || 1}
                   onChange={(e) => setProduct({ ...product, stories: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Dimensions</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Dimensions</label>
                 <input
                   type="text"
                   value={product.dimensions || ""}
                   onChange={(e) => setProduct({ ...product, dimensions: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Frame Engineering</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Frame Engineering</label>
                 <input
                   type="text"
                   value={product.frameType || ""}
                   onChange={(e) => setProduct({ ...product, frameType: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
               </div>
             </div>
@@ -349,15 +349,15 @@ export default function AdminEditProductPage() {
 
           {/* SEO Metadata Box */}
           <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3">
-              <Search className="w-4 h-4 text-[#996909]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#202b22] border-b border-[#dce5ed] pb-3">
+              <Search className="w-4 h-4 text-[#47634a]" />
               <span>Product SEO Metadata</span>
             </div>
 
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="text-xs font-bold text-[#10263c]">SEO Title</label>
-                <span className={`text-[10px] ${product.seoTitle?.length > 60 ? "text-[#996909] font-bold" : "text-[#415a6b]"}`}>
+                <label className="text-xs font-bold text-[#202b22]">SEO Title</label>
+                <span className={`text-[10px] ${product.seoTitle?.length > 60 ? "text-[#47634a] font-bold" : "text-[#415a6b]"}`}>
                   {product.seoTitle?.length || 0} / 60 chars
                 </span>
               </div>
@@ -365,14 +365,14 @@ export default function AdminEditProductPage() {
                 type="text"
                 value={product.seoTitle || ""}
                 onChange={(e) => setProduct({ ...product, seoTitle: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
               />
             </div>
 
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="text-xs font-bold text-[#10263c]">Meta Description</label>
-                <span className={`text-[10px] ${product.metaDescription?.length > 160 ? "text-[#996909] font-bold" : "text-[#415a6b]"}`}>
+                <label className="text-xs font-bold text-[#202b22]">Meta Description</label>
+                <span className={`text-[10px] ${product.metaDescription?.length > 160 ? "text-[#47634a] font-bold" : "text-[#415a6b]"}`}>
                   {product.metaDescription?.length || 0} / 160 chars
                 </span>
               </div>
@@ -380,7 +380,7 @@ export default function AdminEditProductPage() {
                 rows={2}
                 value={product.metaDescription || ""}
                 onChange={(e) => setProduct({ ...product, metaDescription: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
               />
             </div>
           </div>
@@ -390,8 +390,8 @@ export default function AdminEditProductPage() {
         <div className="space-y-6">
           {/* Media Links & Uploads */}
           <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-5">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3">
-              <ImageIcon className="w-4 h-4 text-[#996909]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#202b22] border-b border-[#dce5ed] pb-3">
+              <ImageIcon className="w-4 h-4 text-[#47634a]" />
               <span>Media & Visual Assets</span>
             </div>
 
@@ -413,8 +413,8 @@ export default function AdminEditProductPage() {
             />
 
             <div>
-              <label className="block text-xs font-bold text-[#10263c] mb-1.5 flex items-center gap-1.5">
-                <Video className="w-3.5 h-3.5 text-[#996909]" />
+              <label className="block text-xs font-bold text-[#202b22] mb-1.5 flex items-center gap-1.5">
+                <Video className="w-3.5 h-3.5 text-[#47634a]" />
                 <span>YouTube Walkthrough URL</span>
               </label>
               <input
@@ -422,15 +422,15 @@ export default function AdminEditProductPage() {
                 placeholder="https://www.youtube.com/watch?v=..."
                 value={product.videoUrl || ""}
                 onChange={(e) => setProduct({ ...product, videoUrl: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
               />
             </div>
           </div>
 
           {/* Collection Assignments */}
           <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3">
-              <FolderOpen className="w-4 h-4 text-[#996909]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#202b22] border-b border-[#dce5ed] pb-3">
+              <FolderOpen className="w-4 h-4 text-[#47634a]" />
               <span>Assign to Collections</span>
             </div>
 
@@ -440,13 +440,13 @@ export default function AdminEditProductPage() {
                 return (
                   <label
                     key={cId}
-                    className="flex items-center gap-2.5 text-xs text-[#10263c] font-bold cursor-pointer hover:bg-[#f3efe6] p-2 rounded-xl transition-colors"
+                    className="flex items-center gap-2.5 text-xs text-[#202b22] font-bold cursor-pointer hover:bg-[#f3efe6] p-2 rounded-xl transition-colors"
                   >
                     <input
                       type="checkbox"
                       checked={product.collectionIds?.includes(cId)}
                       onChange={() => handleCollectionToggle(cId)}
-                      className="w-4 h-4 text-[#996909] rounded-sm focus:ring-[#996909]"
+                      className="w-4 h-4 text-[#47634a] rounded-sm focus:ring-[#47634a]"
                     />
                     <span>{c.name}</span>
                   </label>
@@ -457,22 +457,22 @@ export default function AdminEditProductPage() {
 
           {/* Status & Featured */}
           <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-3">
-            <label className="flex items-center gap-2.5 text-xs font-bold text-[#10263c] cursor-pointer">
+            <label className="flex items-center gap-2.5 text-xs font-bold text-[#202b22] cursor-pointer">
               <input
                 type="checkbox"
                 checked={!!product.isPublished}
                 onChange={(e) => setProduct({ ...product, isPublished: e.target.checked })}
-                className="w-4 h-4 text-[#996909] rounded-sm focus:ring-[#996909]"
+                className="w-4 h-4 text-[#47634a] rounded-sm focus:ring-[#47634a]"
               />
               <span>Published (Live in Model Catalog)</span>
             </label>
 
-            <label className="flex items-center gap-2.5 text-xs font-bold text-[#10263c] cursor-pointer">
+            <label className="flex items-center gap-2.5 text-xs font-bold text-[#202b22] cursor-pointer">
               <input
                 type="checkbox"
                 checked={!!product.isFeatured}
                 onChange={(e) => setProduct({ ...product, isFeatured: e.target.checked })}
-                className="w-4 h-4 text-[#996909] rounded-sm focus:ring-[#996909]"
+                className="w-4 h-4 text-[#47634a] rounded-sm focus:ring-[#47634a]"
               />
               <span>Featured on Homepage</span>
             </label>

@@ -142,8 +142,8 @@ export default function AdminEditPage() {
   if (isLoading) {
     return (
       <div className="py-24 text-center text-gray-500 text-xs flex flex-col items-center gap-3">
-        <Loader2 className="w-7 h-7 animate-spin text-[#996909]" />
-        <span className="font-semibold text-sm text-[#10263c]">Loading page data from database...</span>
+        <Loader2 className="w-7 h-7 animate-spin text-[#47634a]" />
+        <span className="font-semibold text-sm text-[#202b22]">Loading page data from database...</span>
       </div>
     );
   }
@@ -151,10 +151,10 @@ export default function AdminEditPage() {
   if (!page) {
     return (
       <div className="text-center py-20 bg-white rounded-2xl border border-[#dce5ed] p-8 max-w-lg mx-auto">
-        <AlertTriangle className="w-10 h-10 text-[#996909] mx-auto mb-3" />
-        <h2 className="text-lg font-serif font-bold text-[#10263c]">Page Not Found</h2>
+        <AlertTriangle className="w-10 h-10 text-[#47634a] mx-auto mb-3" />
+        <h2 className="text-lg font-serif font-bold text-[#202b22]">Page Not Found</h2>
         <p className="text-xs text-[#415a6b] mt-1">The requested page does not exist in the database.</p>
-        <Link href="/admin/pages" className="text-xs font-bold text-[#996909] hover:underline mt-4 inline-block">
+        <Link href="/admin/pages" className="text-xs font-bold text-[#47634a] hover:underline mt-4 inline-block">
           ← Back to All Pages
         </Link>
       </div>
@@ -171,13 +171,13 @@ export default function AdminEditPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/admin/pages"
-            className="p-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#10263c] hover:bg-[#f3efe6] transition-all shadow-2xs cursor-pointer"
+            className="p-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#202b22] hover:bg-[#f3efe6] transition-all shadow-2xs cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-serif font-bold text-[#10263c] tracking-tight">
+              <h1 className="text-2xl font-serif font-bold text-[#202b22] tracking-tight">
                 Edit: {page.title}
               </h1>
               <span
@@ -193,7 +193,7 @@ export default function AdminEditPage() {
               </span>
             </div>
             <p className="text-xs text-[#415a6b] font-mono mt-0.5">
-              Route: {isSlugValid ? <strong className="text-[#10263c]">{livePath}</strong> : <span className="text-red-600 font-bold">Missing valid slug</span>}
+              Route: {isSlugValid ? <strong className="text-[#202b22]">{livePath}</strong> : <span className="text-red-600 font-bold">Missing valid slug</span>}
             </p>
           </div>
         </div>
@@ -213,15 +213,15 @@ export default function AdminEditPage() {
           )}
           <Link
             href={`/admin/sections?pageId=${page.id || pageId}`}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#10263c] hover:bg-[#f3efe6] text-xs font-bold transition-all shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#202b22] hover:bg-[#f3efe6] text-xs font-bold transition-all shadow-2xs"
           >
-            <Layers className="w-4 h-4 text-[#996909]" />
+            <Layers className="w-4 h-4 text-[#47634a]" />
             <span>Manage Sections ({page.sectionCount ?? page.sections?.length ?? 0})</span>
           </Link>
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#47634a] hover:bg-[#425c44] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
           >
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>Save Changes</span>
@@ -251,32 +251,32 @@ export default function AdminEditPage() {
         <div className="lg:col-span-2 space-y-6">
           {/* Main Info */}
           <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
-            <h2 className="text-sm font-serif font-bold text-[#10263c] border-b border-[#dce5ed] pb-3 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[#996909]" />
+            <h2 className="text-sm font-serif font-bold text-[#202b22] border-b border-[#dce5ed] pb-3 flex items-center gap-2">
+              <FileText className="w-4 h-4 text-[#47634a]" />
               <span>Page Identification & Content</span>
             </h2>
 
             <div>
-              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Page Title *</label>
+              <label className="block text-xs font-bold text-[#202b22] mb-1.5">Page Title *</label>
               <input
                 type="text"
                 required
                 value={page.title || ""}
                 onChange={(e) => setPage({ ...page, title: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#10263c] mb-1.5">URL Slug (Path) *</label>
-              <div className="flex items-center rounded-xl border border-[#cbd8e4] bg-[#f3efe6] overflow-hidden focus-within:ring-2 focus-within:ring-[#996909] focus-within:bg-white">
+              <label className="block text-xs font-bold text-[#202b22] mb-1.5">URL Slug (Path) *</label>
+              <div className="flex items-center rounded-xl border border-[#cbd8e4] bg-[#f3efe6] overflow-hidden focus-within:ring-2 focus-within:ring-[#47634a] focus-within:bg-white">
                 <span className="px-3 text-[#415a6b] font-mono text-xs border-r border-[#cbd8e4] bg-[#eef0f4] py-2.5">/</span>
                 <input
                   type="text"
                   required
                   value={page.slug || ""}
                   onChange={(e) => setPage({ ...page, slug: e.target.value.toLowerCase().replace(/[^a-z0-9_-]+/g, "-") })}
-                  className="w-full px-3 py-2.5 text-xs font-mono font-bold bg-transparent text-[#10263c] focus:outline-none"
+                  className="w-full px-3 py-2.5 text-xs font-mono font-bold bg-transparent text-[#202b22] focus:outline-none"
                 />
               </div>
               <p className="text-[10px] text-[#415a6b] mt-1 font-mono">
@@ -285,24 +285,24 @@ export default function AdminEditPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Subtitle / Tagline</label>
+              <label className="block text-xs font-bold text-[#202b22] mb-1.5">Subtitle / Tagline</label>
               <input
                 type="text"
                 value={page.subtitle || ""}
                 onChange={(e) => setPage({ ...page, subtitle: e.target.value })}
                 placeholder="Brief summary displayed under the page hero heading"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Body Content (HTML / Narrative Text)</label>
+              <label className="block text-xs font-bold text-[#202b22] mb-1.5">Body Content (HTML / Narrative Text)</label>
               <textarea
                 rows={8}
                 value={page.content || ""}
                 onChange={(e) => setPage({ ...page, content: e.target.value })}
                 placeholder="Enter rich text, paragraphs, or editorial HTML content for this page..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs font-mono text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs font-mono text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
               />
             </div>
           </div>
@@ -311,28 +311,28 @@ export default function AdminEditPage() {
           <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#dce5ed] pb-4">
               <div>
-                <h2 className="text-sm font-serif font-bold text-[#10263c] flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-[#996909]" />
+                <h2 className="text-sm font-serif font-bold text-[#202b22] flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-[#47634a]" />
                   <span>Modular Page Sections ({sections.length})</span>
                 </h2>
                 <p className="text-[11px] text-[#415a6b] mt-0.5">
-                  Dynamic layout blocks rendered in sequence on <strong className="text-[#10263c] font-mono">{livePath || page.slug}</strong>
+                  Dynamic layout blocks rendered in sequence on <strong className="text-[#202b22] font-mono">{livePath || page.slug}</strong>
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
                 <Link
                   href={`/admin/sections?pageId=${page.id || pageId}&action=create`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-bold transition-all shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#47634a] hover:bg-[#425c44] text-white text-xs font-bold transition-all shadow-xs"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Section</span>
                 </Link>
                 <Link
                   href={`/admin/sections?pageId=${page.id || pageId}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#cbd8e4] bg-white hover:bg-[#f3efe6] text-[#10263c] text-xs font-bold transition-all shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#cbd8e4] bg-white hover:bg-[#f3efe6] text-[#202b22] text-xs font-bold transition-all shadow-2xs"
                 >
-                  <Edit2 className="w-3.5 h-3.5 text-[#996909]" />
+                  <Edit2 className="w-3.5 h-3.5 text-[#47634a]" />
                   <span>Full Section Editor</span>
                 </Link>
               </div>
@@ -340,19 +340,19 @@ export default function AdminEditPage() {
 
             {isSectionsLoading ? (
               <div className="py-8 text-center text-xs text-[#415a6b] flex items-center justify-center gap-2">
-                <Loader2 className="w-4 h-4 animate-spin text-[#996909]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#47634a]" />
                 <span>Loading modular sections from database...</span>
               </div>
             ) : sections.length === 0 ? (
               <div className="py-8 text-center bg-[#f7f5ef] rounded-xl border border-dashed border-[#cbd8e4] p-6 space-y-2">
                 <Layers className="w-8 h-8 text-[#9ca3af] mx-auto" />
-                <p className="text-xs font-bold text-[#10263c]">No sections configured for this page yet</p>
+                <p className="text-xs font-bold text-[#202b22]">No sections configured for this page yet</p>
                 <p className="text-[11px] text-[#415a6b]">
                   Create modular sections (Hero, Trust cards, FAQs, CTA) to build out this landing page.
                 </p>
                 <Link
                   href={`/admin/sections?pageId=${page.id || pageId}&action=create`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 mt-2 rounded-xl bg-[#996909] text-white text-xs font-bold"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 mt-2 rounded-xl bg-[#47634a] text-white text-xs font-bold"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Create First Section</span>
@@ -378,7 +378,7 @@ export default function AdminEditPage() {
                             <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-red-50 text-[#b91c1c] border border-red-200">
                               {secType}
                             </span>
-                            <h4 className="text-xs font-bold text-[#10263c]">
+                            <h4 className="text-xs font-bold text-[#202b22]">
                               {section.title || "Untitled Section"}
                             </h4>
                           </div>
@@ -407,7 +407,7 @@ export default function AdminEditPage() {
 
                         <Link
                           href={`/admin/sections?pageId=${page.id || pageId}&editSectionId=${section.id}`}
-                          className="p-1.5 rounded-lg text-[#10263c] hover:bg-gray-100 border border-[#cbd8e4] transition-all"
+                          className="p-1.5 rounded-lg text-[#202b22] hover:bg-gray-100 border border-[#cbd8e4] transition-all"
                           title="Edit section in Section Manager"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -422,15 +422,15 @@ export default function AdminEditPage() {
 
           {/* Search Engine Optimization (SEO) */}
           <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
-            <div className="flex items-center gap-2 text-sm font-serif font-bold text-[#10263c] border-b border-[#dce5ed] pb-3">
-              <Search className="w-4 h-4 text-[#996909]" />
+            <div className="flex items-center gap-2 text-sm font-serif font-bold text-[#202b22] border-b border-[#dce5ed] pb-3">
+              <Search className="w-4 h-4 text-[#47634a]" />
               <span>Search Engine Optimization (SEO)</span>
             </div>
 
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="text-xs font-bold text-[#10263c]">SEO Meta Title</label>
-                <span className={`text-[10px] font-mono ${(page.seoTitle?.length || 0) > 60 ? "text-[#996909] font-bold" : "text-[#415a6b]"}`}>
+                <label className="text-xs font-bold text-[#202b22]">SEO Meta Title</label>
+                <span className={`text-[10px] font-mono ${(page.seoTitle?.length || 0) > 60 ? "text-[#47634a] font-bold" : "text-[#415a6b]"}`}>
                   {page.seoTitle?.length || 0} / 60 chars
                 </span>
               </div>
@@ -438,15 +438,15 @@ export default function AdminEditPage() {
                 type="text"
                 value={page.seoTitle || ""}
                 onChange={(e) => setPage({ ...page, seoTitle: e.target.value })}
-                placeholder="e.g. Modern Steel Cabins | Amish Made Homes"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                placeholder="e.g. Modern Steel Cabins | A Frame"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
               />
             </div>
 
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="text-xs font-bold text-[#10263c]">Meta Description</label>
-                <span className={`text-[10px] font-mono ${(page.metaDescription?.length || 0) > 160 ? "text-[#996909] font-bold" : "text-[#415a6b]"}`}>
+                <label className="text-xs font-bold text-[#202b22]">Meta Description</label>
+                <span className={`text-[10px] font-mono ${(page.metaDescription?.length || 0) > 160 ? "text-[#47634a] font-bold" : "text-[#415a6b]"}`}>
                   {page.metaDescription?.length || 0} / 160 chars
                 </span>
               </div>
@@ -455,28 +455,28 @@ export default function AdminEditPage() {
                 value={page.metaDescription || ""}
                 onChange={(e) => setPage({ ...page, metaDescription: e.target.value })}
                 placeholder="Concise, compelling description for search engine result snippets..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Canonical URL</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Canonical URL</label>
                 <input
                   type="text"
                   value={page.canonicalUrl || ""}
                   onChange={(e) => setPage({ ...page, canonicalUrl: e.target.value })}
-                  placeholder="https://amishmadehomes.com/..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  placeholder="https://aframes.com/..."
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Robots / Indexing</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Robots / Indexing</label>
                 <select
                   value={page.robots || "index, follow"}
                   onChange={(e) => setPage({ ...page, robots: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] cursor-pointer"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a] cursor-pointer"
                 >
                   <option value="index, follow">Index & Follow (Standard)</option>
                   <option value="noindex, follow">No Index, Follow links</option>
@@ -488,31 +488,31 @@ export default function AdminEditPage() {
 
           {/* OpenGraph & Social Sharing */}
           <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
-            <div className="flex items-center gap-2 text-sm font-serif font-bold text-[#10263c] border-b border-[#dce5ed] pb-3">
-              <Share2 className="w-4 h-4 text-[#996909]" />
+            <div className="flex items-center gap-2 text-sm font-serif font-bold text-[#202b22] border-b border-[#dce5ed] pb-3">
+              <Share2 className="w-4 h-4 text-[#47634a]" />
               <span>Social Media Previews (OpenGraph / Twitter)</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">OG Title</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">OG Title</label>
                 <input
                   type="text"
                   value={page.ogTitle || ""}
                   onChange={(e) => setPage({ ...page, ogTitle: e.target.value })}
                   placeholder="Fallback to SEO Title if empty"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">OG Description</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">OG Description</label>
                 <input
                   type="text"
                   value={page.ogDescription || ""}
                   onChange={(e) => setPage({ ...page, ogDescription: e.target.value })}
                   placeholder="Fallback to Meta Description if empty"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
                 />
               </div>
             </div>
@@ -531,16 +531,16 @@ export default function AdminEditPage() {
         {/* Right 1 Col: Status & Controls */}
         <div className="space-y-6">
           <div className="bg-white p-6 rounded-[18px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
-            <h3 className="text-sm font-serif font-bold text-[#10263c] border-b border-[#dce5ed] pb-3">
+            <h3 className="text-sm font-serif font-bold text-[#202b22] border-b border-[#dce5ed] pb-3">
               Status & Publishing
             </h3>
 
             <div>
-              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Page Status</label>
+              <label className="block text-xs font-bold text-[#202b22] mb-1.5">Page Status</label>
               <select
                 value={page.status || "PUBLISHED"}
                 onChange={(e) => setPage({ ...page, status: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909] cursor-pointer"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a] cursor-pointer"
               >
                 <option value="PUBLISHED">Published (Live to Public)</option>
                 <option value="DRAFT">Draft (Admin Only)</option>
@@ -558,13 +558,13 @@ export default function AdminEditPage() {
             />
 
             <div>
-              <label className="block text-xs font-bold text-[#10263c] mb-1.5">Hero Image Alt Text</label>
+              <label className="block text-xs font-bold text-[#202b22] mb-1.5">Hero Image Alt Text</label>
               <input
                 type="text"
                 value={page.imageAlt || ""}
                 onChange={(e) => setPage({ ...page, imageAlt: e.target.value })}
                 placeholder="Accessibility description for hero image"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
               />
             </div>
 
@@ -572,7 +572,7 @@ export default function AdminEditPage() {
             <div className="pt-3 border-t border-[#dce5ed] text-[11px] text-[#415a6b] space-y-1.5 font-sans">
               <div className="flex justify-between">
                 <span>Created:</span>
-                <strong className="text-[#10263c]">
+                <strong className="text-[#202b22]">
                   {(page.createdAt || page.created_at)
                     ? new Date(page.createdAt || page.created_at).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" })
                     : "Not available"}
@@ -580,7 +580,7 @@ export default function AdminEditPage() {
               </div>
               <div className="flex justify-between">
                 <span>Updated:</span>
-                <strong className="text-[#10263c]">
+                <strong className="text-[#202b22]">
                   {(page.updatedAt || page.updated_at)
                     ? new Date(page.updatedAt || page.updated_at).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" })
                     : "Not available"}
@@ -588,7 +588,7 @@ export default function AdminEditPage() {
               </div>
               <div className="flex justify-between">
                 <span>Published:</span>
-                <strong className="text-[#10263c]">
+                <strong className="text-[#202b22]">
                   {(page.publishedAt || page.published_at)
                     ? new Date(page.publishedAt || page.published_at).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" })
                     : (page.status === "PUBLISHED" ? "Active" : "Unpublished")}
@@ -600,7 +600,7 @@ export default function AdminEditPage() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="w-full py-3 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 rounded-xl bg-[#47634a] hover:bg-[#425c44] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 <span>Save Changes to Database</span>

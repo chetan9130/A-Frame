@@ -31,7 +31,7 @@ export async function Testimonials({ fullReviews = false }: { fullReviews?: bool
   }
 
   return (
-    <section id="testimonials" className="bg-paper text-[#10263c] py-10 sm:py-14 lg:py-16 overflow-hidden w-full">
+    <section id="testimonials" className="bg-paper text-[#202b22] py-10 sm:py-14 lg:py-16 overflow-hidden w-full">
       <div className="site-container">
         <SectionHeading
           title="Real Customers."
@@ -46,7 +46,7 @@ export async function Testimonials({ fullReviews = false }: { fullReviews?: bool
             {reviewsToDisplay.map((item) => (
               <div
                 key={item.id}
-                className="flex gap-4 p-5 rounded-[14px] bg-[#ffffff] border border-gray-200 shadow-sm hover:border-[#996909]/60 hover:shadow-md transition-all"
+                className="flex gap-4 p-5 rounded-[14px] bg-[#ffffff] border border-gray-200 shadow-sm hover:border-[#47634a]/60 hover:shadow-md transition-all"
               >
                 <div className="relative w-16 h-16 rounded-full overflow-hidden shrink-0 ring-2 ring-gray-100 shadow-sm">
                   <Image src={item.avatarUrl} alt={item.name} fill sizes="64px" className="object-cover" />
@@ -61,7 +61,7 @@ export async function Testimonials({ fullReviews = false }: { fullReviews?: bool
                     &ldquo;{item.quote}&rdquo;
                   </p>
                   <p className="mt-3 text-[12px] text-[#64748b]">
-                    <span className="font-display font-bold text-[#10263c] text-sm mr-2">{item.name}</span>
+                    <span className="font-display font-bold text-[#202b22] text-sm mr-2">{item.name}</span>
                     {item.roleOrContext}, {item.location}
                   </p>
                 </div>

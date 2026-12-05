@@ -5,7 +5,7 @@ export const revalidate = 0;
 
 export const metadata = {
   title: "YouTube Video Management | Admin Dashboard",
-  description: "Manage automated YouTube channel sync, video categories, and website visibility for Amish Made Homes.",
+  description: "Manage automated YouTube channel sync, video categories, and website visibility for A Frame.",
 };
 
 export default function AdminVideosPage() {

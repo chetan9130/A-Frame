@@ -6,7 +6,7 @@ import { getProductsByCategory } from "@/lib/productStore";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Modular Cabins & Factory-Built Units | Amish Made Homes",
+  title: "Modular Cabins & Factory-Built Units | A Frame",
   description:
     "Factory-assembled precision modular cabins built with certified steel framing and delivered 90% complete to your property.",
 };

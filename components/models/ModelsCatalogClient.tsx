@@ -66,9 +66,9 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
 
   const badgeStyles: Record<string, { className: string; icon: React.ReactNode }> = {
     green: { className: "bg-[#16a34a]", icon: <Award className="w-3 h-3" /> },
-    gold: { className: "bg-[#795005]", icon: <Crown className="w-3 h-3" /> },
+    gold: { className: "bg-[#425c44]", icon: <Crown className="w-3 h-3" /> },
     blue: { className: "bg-[#2563eb]", icon: <Flame className="w-3 h-3" /> },
-    red: { className: "bg-[#996909]", icon: <Sparkles className="w-3 h-3" /> },
+    red: { className: "bg-[#47634a]", icon: <Sparkles className="w-3 h-3" /> },
     purple: { className: "bg-[#7c3aed]", icon: <TrendingUp className="w-3 h-3" /> },
   };
 
@@ -200,7 +200,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
         breadcrumbs={[{ label: "Models Catalog" }]}
       />
 
-      <section ref={catalogRef} className="bg-[#f8f9fa] text-[#10263c] py-12 border-t border-gray-200">
+      <section ref={catalogRef} className="bg-[#f8f9fa] text-[#202b22] py-12 border-t border-gray-200">
         <div className="site-container">
           {/* Controls Bar */}
           <div className="bg-white p-4 sm:p-5 rounded-xl border border-gray-200 shadow-xs mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
@@ -214,7 +214,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
                   setCurrentPage(1);
                 }}
                 placeholder="Search homes, layouts, or features..."
-                className="w-full text-xs sm:text-sm pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:border-[#10263c] focus:ring-1 focus:ring-[#10263c]"
+                className="w-full text-xs sm:text-sm pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:border-[#202b22] focus:ring-1 focus:ring-[#202b22]"
               />
               <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             </div>
@@ -222,7 +222,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
             {/* Sort & Count */}
             <div className="flex items-center justify-between lg:justify-end gap-4">
               <span className="text-xs text-gray-500 font-medium">
-                Showing <strong>{(validPage - 1) * PAGE_SIZE + 1} - {Math.min(validPage * PAGE_SIZE, totalItems)}</strong> of <strong>{totalItems}</strong> Models
+                Showing <strong>{totalItems ? (validPage - 1) * PAGE_SIZE + 1 : 0} - {Math.min(validPage * PAGE_SIZE, totalItems)}</strong> of <strong>{totalItems}</strong> Models
               </span>
 
               <div className="flex items-center gap-2">
@@ -233,7 +233,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
                     setSortBy(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="text-xs py-2 px-3 rounded-lg border border-gray-300 bg-[#f9fafb] focus:outline-none focus:border-[#10263c]"
+                  className="text-xs py-2 px-3 rounded-lg border border-gray-300 bg-[#f9fafb] focus:outline-none focus:border-[#202b22]"
                 >
                   <option value="featured">Featured First</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -254,7 +254,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
                 }}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-[#10263c] text-white shadow-xs"
+                    ? "bg-[#202b22] text-white shadow-xs"
                     : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-100"
                 }`}
               >
@@ -273,11 +273,12 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
               </p>
               <button
                 onClick={() => {
+                  if (window.location.search) { window.location.assign("/models"); return; }
                   setSelectedCategory("All Models");
                   setSearchQuery("");
                   setCurrentPage(1);
                 }}
-                className="mt-4 px-4 py-2 bg-[#996909] text-white rounded text-xs font-semibold hover:bg-[#795005] transition-colors"
+                className="mt-4 px-4 py-2 bg-[#47634a] text-white rounded text-xs font-semibold hover:bg-[#425c44] transition-colors"
               >
                 Reset All Filters
               </button>
@@ -296,7 +297,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
                     {/* Top Bar */}
                     <div className="px-4 pt-3.5 pb-2 flex items-center justify-between border-b border-gray-100 bg-white">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded bg-orange-50 text-[10px] font-display font-black tracking-wider uppercase text-[#996909] border border-orange-200/80">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded bg-orange-50 text-[10px] font-display font-black tracking-wider uppercase text-[#47634a] border border-orange-200/80">
                           {tagLabel}
                         </span>
                       </div>
@@ -304,7 +305,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
                       <button
                         type="button"
                         onClick={(e) => handleShare(model, e)}
-                        className="p-1.5 rounded-full text-gray-400 hover:text-[#10263c] hover:bg-gray-100 transition-colors relative"
+                        className="p-1.5 rounded-full text-gray-400 hover:text-[#202b22] hover:bg-gray-100 transition-colors relative"
                         title="Share Model Link"
                       >
                         <Share2 className="w-3.5 h-3.5" />
@@ -334,7 +335,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
 
                     {/* Content */}
                     <div className="flex-1 flex flex-col p-5 bg-white border-t border-gray-100">
-                      <h3 className="font-display font-bold text-xl text-[#10263c] group-hover:text-[#996909] transition-colors line-clamp-2">
+                      <h3 className="font-display font-bold text-xl text-[#202b22] group-hover:text-[#47634a] transition-colors line-clamp-2">
                         <Link href={`/models/${model.id}`}>
                           {model.name}
                         </Link>
@@ -346,11 +347,11 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
 
                       <div className="mt-3 flex items-baseline gap-1.5">
                         {model.rawPrice > 0 ? (
-                          <span className="font-display font-black text-xl text-[#795005] tracking-tight">
+                          <span className="font-display font-black text-xl text-[#425c44] tracking-tight">
                             {model.price}
                           </span>
                         ) : (
-                          <span className="font-display font-bold text-sm text-[#996909] uppercase tracking-wide">
+                          <span className="font-display font-bold text-sm text-[#47634a] uppercase tracking-wide">
                             Call 812-595-4033
                           </span>
                         )}
@@ -360,7 +361,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
                       <div className="mt-5 pt-3.5 border-t border-gray-100 flex items-center gap-2">
                         <Link
                           href={`/models/${model.id}`}
-                          className="flex-1 h-10 px-3 rounded-md bg-white border border-[#cbdbe6] hover:bg-[#edf6fc] text-[#102d49] font-display font-semibold text-sm flex items-center justify-center transition-colors shadow-xs"
+                          className="flex-1 h-10 px-3 rounded-md bg-white border border-[#cfd8cd] hover:bg-[#eff3ed] text-[#253d2b] font-display font-semibold text-sm flex items-center justify-center transition-colors shadow-xs"
                         >
                           View Details
                         </Link>
@@ -372,7 +373,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
                         </Link>
                         <a
                           href="tel:+18125954033"
-                          className="h-10 w-10 shrink-0 rounded-md bg-[#102d49] hover:bg-[#0b223a] text-[#f4c653] flex items-center justify-center transition-colors shadow-xs"
+                          className="h-10 w-10 shrink-0 rounded-md bg-[#253d2b] hover:bg-[#172b1c] text-[#f4c653] flex items-center justify-center transition-colors shadow-xs"
                           title="Call 812-595-4033"
                           aria-label="Call 812-595-4033"
                         >
@@ -398,7 +399,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
                   type="button"
                   disabled={validPage <= 1}
                   onClick={() => handlePageChange(validPage - 1)}
-                  className="h-9 px-3 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white text-xs font-bold text-[#10263c] inline-flex items-center gap-1 transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="h-9 px-3 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white text-xs font-bold text-[#202b22] inline-flex items-center gap-1 transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   <span>Previous</span>
@@ -421,7 +422,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
                         onClick={() => handlePageChange(p)}
                         className={`h-9 min-w-[36px] px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                           isActive
-                            ? "bg-[#996909] text-white shadow-xs"
+                            ? "bg-[#47634a] text-white shadow-xs"
                             : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-100"
                         }`}
                       >
@@ -435,7 +436,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
                   type="button"
                   disabled={validPage >= totalPages}
                   onClick={() => handlePageChange(validPage + 1)}
-                  className="h-9 px-3 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white text-xs font-bold text-[#10263c] inline-flex items-center gap-1 transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="h-9 px-3 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white text-xs font-bold text-[#202b22] inline-flex items-center gap-1 transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <span>Next</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -446,12 +447,7 @@ export function ModelsCatalogClient({ initialModels }: ModelsCatalogClientProps)
         </div>
       </section>
 
-      <CtaBanner
-        title="Ready to Build Your Hardened Shelter?"
-        subtitle="Talk with our team about models, available options, site planning, and delivery."
-        ctaText="Request Free Consultation"
-        ctaHref="/contact"
-      />
+      <CtaBanner />
     </>
   );
 }

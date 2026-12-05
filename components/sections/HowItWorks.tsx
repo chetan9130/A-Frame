@@ -17,7 +17,7 @@ export function HowItWorks() {
   };
 
   return (
-    <section id="how-it-works" className="bg-paper text-[#10263c] py-8 sm:py-10 lg:py-10 overflow-hidden w-full">
+    <section id="how-it-works" className="bg-paper text-[#202b22] py-8 sm:py-10 lg:py-10 overflow-hidden w-full">
       <div className="site-container">
         <SectionHeading
           title="How It"
@@ -30,14 +30,14 @@ export function HowItWorks() {
             {HOW_IT_WORKS_STEPS.map((step, idx) => (
               <div
                 key={step.step}
-                className="relative flex items-start gap-3 p-4 rounded-[14px] bg-[#ffffff] border border-gray-200 shadow-sm hover:border-[#996909]/60 hover:shadow-md transition-all group"
+                className="relative flex items-start gap-3 p-4 rounded-[14px] bg-[#ffffff] border border-gray-200 shadow-sm hover:border-[#47634a]/60 hover:shadow-md transition-all group"
               >
-                <span className="shrink-0 w-7 h-7 rounded-full bg-[#996909] text-white font-display font-bold text-lg flex items-center justify-center shadow-redGlow group-hover:scale-110 transition-transform">
+                <span className="shrink-0 w-7 h-7 rounded-full bg-[#47634a] text-white font-display font-bold text-lg flex items-center justify-center shadow-redGlow group-hover:scale-110 transition-transform">
                   {step.step}
                 </span>
-                <span className="shrink-0 text-[#10263c] pt-0.5">{stepIcons[step.step]}</span>
+                <span className="shrink-0 text-[#202b22] pt-0.5">{stepIcons[step.step]}</span>
                 <div>
-                  <h3 className="font-display font-bold text-[16px] tracking-wide text-[#10263c]">
+                  <h3 className="font-display font-bold text-[16px] tracking-wide text-[#202b22]">
                     {step.title}
                   </h3>
                   <p className="mt-1 text-[13px] text-[#4a5568] leading-snug">{step.desc}</p>
@@ -46,7 +46,7 @@ export function HowItWorks() {
                 {/* Arrow in the gap between cards */}
                 {idx < HOW_IT_WORKS_STEPS.length - 1 && (
                   <span className="hidden lg:flex absolute -right-[19px] top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white border border-gray-200 items-center justify-center shadow-xs">
-                    <ChevronRight className="w-4 h-4 text-[#996909]" />
+                    <ChevronRight className="w-4 h-4 text-[#47634a]" />
                   </span>
                 )}
               </div>

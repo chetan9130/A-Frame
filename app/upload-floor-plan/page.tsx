@@ -116,7 +116,7 @@ export default function UploadFloorPlanPage() {
         breadcrumbs={[{ label: "Upload Floor Plan" }]}
       />
 
-      <section className="bg-paper text-[#10263c] py-16">
+      <section className="bg-paper text-[#202b22] py-16">
         <div className="site-container max-w-4xl">
           {success ? (
             <div className="p-8 sm:p-12 rounded-2xl bg-green-50 border border-green-200 text-center space-y-4">
@@ -176,7 +176,7 @@ export default function UploadFloorPlanPage() {
                   <label className="block text-xs font-bold uppercase text-gray-700 mb-2">
                     Upload Blueprint, Site Plan or Sketch (PDF, PNG, JPG, WebP up to 10MB)
                   </label>
-                  <div className="relative border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-[#996909] hover:bg-gray-50 transition-colors">
+                  <div className="relative border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-[#47634a] hover:bg-gray-50 transition-colors">
                     <input
                       type="file"
                       accept=".pdf,.png,.jpg,.jpeg,.webp"
@@ -184,13 +184,13 @@ export default function UploadFloorPlanPage() {
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                     />
                     <div className="flex flex-col items-center justify-center space-y-3">
-                      <div className="w-12 h-12 rounded-full bg-[#996909]/10 text-[#996909] flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-full bg-[#47634a]/10 text-[#47634a] flex items-center justify-center">
                         <UploadCloud className="w-6 h-6" />
                       </div>
                       {selectedFile ? (
                         <div>
-                          <div className="font-display font-bold text-sm text-[#10263c] flex items-center justify-center gap-1.5">
-                            <FileText className="w-4 h-4 text-[#996909]" />
+                          <div className="font-display font-bold text-sm text-[#202b22] flex items-center justify-center gap-1.5">
+                            <FileText className="w-4 h-4 text-[#47634a]" />
                             <span>{selectedFile.name}</span>
                           </div>
                           <div className="text-xs text-gray-500 mt-0.5">
@@ -199,7 +199,7 @@ export default function UploadFloorPlanPage() {
                         </div>
                       ) : (
                         <div>
-                          <span className="font-display font-bold text-sm text-[#10263c]">
+                          <span className="font-display font-bold text-sm text-[#202b22]">
                             Drag &amp; drop file here, or click to browse
                           </span>
                           <p className="text-xs text-gray-500 mt-1">
@@ -223,7 +223,7 @@ export default function UploadFloorPlanPage() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Jane Doe"
-                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#996909]"
+                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#47634a]"
                     />
                   </div>
                   <div>
@@ -236,7 +236,7 @@ export default function UploadFloorPlanPage() {
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="(555) 234-5678"
-                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#996909]"
+                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#47634a]"
                     />
                   </div>
                 </div>
@@ -252,7 +252,7 @@ export default function UploadFloorPlanPage() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="jane@example.com"
-                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#996909]"
+                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#47634a]"
                     />
                   </div>
                   <div>
@@ -265,7 +265,7 @@ export default function UploadFloorPlanPage() {
                       value={formData.state}
                       onChange={(e) => setFormData({ ...formData, state: e.target.value })}
                       placeholder="e.g. Montana, Idaho, Florida"
-                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#996909]"
+                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#47634a]"
                     />
                   </div>
                 </div>
@@ -278,7 +278,7 @@ export default function UploadFloorPlanPage() {
                     <select
                       value={formData.shelterType}
                       onChange={(e) => setFormData({ ...formData, shelterType: e.target.value })}
-                      className="w-full text-xs sm:text-sm px-3 py-2.5 rounded border border-gray-300 bg-white focus:outline-none focus:border-[#996909]"
+                      className="w-full text-xs sm:text-sm px-3 py-2.5 rounded border border-gray-300 bg-white focus:outline-none focus:border-[#47634a]"
                     >
                       <option value="Bomb Shelters">Bomb Shelter</option>
                       <option value="Storm Shelters">Tornado Storm Shelter</option>
@@ -298,7 +298,7 @@ export default function UploadFloorPlanPage() {
                       value={formData.estimatedSqFt}
                       onChange={(e) => setFormData({ ...formData, estimatedSqFt: e.target.value })}
                       placeholder="e.g. 500 sq ft"
-                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#996909]"
+                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#47634a]"
                     />
                   </div>
 
@@ -309,7 +309,7 @@ export default function UploadFloorPlanPage() {
                     <select
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                      className="w-full text-xs sm:text-sm px-3 py-2.5 rounded border border-gray-300 bg-white focus:outline-none focus:border-[#996909]"
+                      className="w-full text-xs sm:text-sm px-3 py-2.5 rounded border border-gray-300 bg-white focus:outline-none focus:border-[#47634a]"
                     >
                       <option value="Under $50k">Under $50k</option>
                       <option value="$50k - $100k">$50k - $100k</option>
@@ -328,7 +328,7 @@ export default function UploadFloorPlanPage() {
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                     placeholder="Tell us about special requests (e.g. tunnel connection to primary home basement, generator vault, hydroponic room)..."
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#996909]"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded border border-gray-300 focus:outline-none focus:border-[#47634a]"
                   />
                 </div>
 

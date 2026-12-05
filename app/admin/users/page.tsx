@@ -148,8 +148,8 @@ export default function AdminUsersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce5ed] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10263c] font-serif flex items-center gap-2.5">
-            <Shield className="w-7 h-7 text-[#996909]" />
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202b22] font-serif flex items-center gap-2.5">
+            <Shield className="w-7 h-7 text-[#47634a]" />
             <span>Admin Users & Role Permissions</span>
           </h1>
           <p className="text-xs sm:text-sm text-[#415a6b] mt-1 font-medium">
@@ -159,7 +159,7 @@ export default function AdminUsersPage() {
 
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#47634a] hover:bg-[#425c44] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>New User</span>
@@ -172,21 +172,21 @@ export default function AdminUsersPage() {
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-100 text-red-900">
             SUPER_ADMIN
           </span>
-          <p className="text-xs font-bold text-[#10263c] pt-1">Full System Control</p>
+          <p className="text-xs font-bold text-[#202b22] pt-1">Full System Control</p>
           <p className="text-[11px] text-[#415a6b]">All CMS, Orders, Financials, User Roles, Security 2FA, and Activity Logs.</p>
         </div>
         <div className="p-4 rounded-xl bg-white border border-[#dce5ed] space-y-1">
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-100 text-blue-900">
             CONTENT_ADMIN
           </span>
-          <p className="text-xs font-bold text-[#10263c] pt-1">Content & Catalog Editor</p>
+          <p className="text-xs font-bold text-[#202b22] pt-1">Content & Catalog Editor</p>
           <p className="text-[11px] text-[#415a6b]">Models, Collections, Blogs, Media, Reviews, FAQs, SEO, and Page Sections.</p>
         </div>
         <div className="p-4 rounded-xl bg-white border border-[#dce5ed] space-y-1">
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
             SALES
           </span>
-          <p className="text-xs font-bold text-[#10263c] pt-1">Inbound CRM Pipeline</p>
+          <p className="text-xs font-bold text-[#202b22] pt-1">Inbound CRM Pipeline</p>
           <p className="text-[11px] text-[#415a6b]">Customer Leads, Quote Configurator Submissions, Follow-ups, and Notes.</p>
         </div>
       </div>
@@ -194,7 +194,7 @@ export default function AdminUsersPage() {
       {/* Users Table */}
       {isLoading ? (
         <div className="py-24 text-center text-[#415a6b] text-xs flex flex-col items-center gap-2 font-medium">
-          <Loader2 className="w-8 h-8 animate-spin text-[#996909]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#47634a]" />
           <span>Loading admin users...</span>
         </div>
       ) : users.length === 0 ? (
@@ -218,11 +218,11 @@ export default function AdminUsersPage() {
                 {users.map((u) => (
                   <tr key={u.id} className="hover:bg-[#fcfcfd] transition-colors">
                     <td className="py-4 px-5">
-                      <div className="font-bold text-[#10263c]">{u.name}</div>
+                      <div className="font-bold text-[#202b22]">{u.name}</div>
                       <div className="text-[11px] font-mono text-[#415a6b]">{u.email}</div>
                     </td>
                     <td className="py-4 px-4 font-mono font-bold">
-                      <span className="px-2.5 py-1 rounded-lg bg-gray-100 text-[#10263c] text-[11px]">
+                      <span className="px-2.5 py-1 rounded-lg bg-gray-100 text-[#202b22] text-[11px]">
                         {u.role || "SUPER_ADMIN"}
                       </span>
                     </td>
@@ -260,7 +260,7 @@ export default function AdminUsersPage() {
                         </button>
                         <button
                           onClick={() => handleDelete(u.id, u.name)}
-                          className="p-1.5 rounded-lg text-[#415a6b] hover:text-[#996909] hover:bg-red-50 transition-colors"
+                          className="p-1.5 rounded-lg text-[#415a6b] hover:text-[#47634a] hover:bg-red-50 transition-colors"
                           title="Delete User"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -280,7 +280,7 @@ export default function AdminUsersPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-[22px] max-w-lg w-full p-6 space-y-5 border border-[#dce5ed] shadow-2xl animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-[#dce5ed] pb-4">
-              <h3 className="text-lg font-bold text-[#10263c] font-serif">
+              <h3 className="text-lg font-bold text-[#202b22] font-serif">
                 {editingUser ? "Edit User & Role" : "Create New Admin User"}
               </h3>
               <button
@@ -293,7 +293,7 @@ export default function AdminUsersPage() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#202b22] mb-1">
                   Full Name *
                 </label>
                 <input
@@ -302,27 +302,27 @@ export default function AdminUsersPage() {
                   placeholder="e.g. Elena Rostova"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#47634a] font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#202b22] mb-1">
                   Email Address *
                 </label>
                 <input
                   type="email"
                   required
                   disabled={!!editingUser}
-                  placeholder="name@amishmadehomes.com"
+                  placeholder="amishbuiltbuildings@gmail.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-mono disabled:opacity-60"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#47634a] font-mono disabled:opacity-60"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#202b22] mb-1">
                   {editingUser ? "Reset Password (leave empty to keep current)" : "Password *"}
                 </label>
                 <input
@@ -331,19 +331,19 @@ export default function AdminUsersPage() {
                   placeholder={editingUser ? "••••••••" : "Strong password"}
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#47634a] font-medium"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#202b22] mb-1">
                     Role Tier
                   </label>
                   <select
                     value={form.role}
                     onChange={(e) => setForm({ ...form, role: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-bold"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#47634a] font-bold"
                   >
                     <option value="SUPER_ADMIN">SUPER_ADMIN (Full Access)</option>
                     <option value="CONTENT_ADMIN">CONTENT_ADMIN (CMS & Catalog)</option>
@@ -351,13 +351,13 @@ export default function AdminUsersPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#10263c] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#202b22] mb-1">
                     Status
                   </label>
                   <select
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#996909] font-bold"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#dce5ed] bg-[#f7f5ef] focus:bg-white focus:outline-none focus:border-[#47634a] font-bold"
                   >
                     <option value="ACTIVE">Active</option>
                     <option value="INACTIVE">Inactive</option>
@@ -372,7 +372,7 @@ export default function AdminUsersPage() {
                       type="checkbox"
                       checked={form.disable2FA}
                       onChange={(e) => setForm({ ...form, disable2FA: e.target.checked })}
-                      className="rounded border-red-300 text-[#996909] focus:ring-[#996909]"
+                      className="rounded border-red-300 text-[#47634a] focus:ring-[#47634a]"
                     />
                     <span>Reset/Disable 2FA for this user</span>
                   </label>
@@ -390,7 +390,7 @@ export default function AdminUsersPage() {
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-xl bg-[#996909] hover:bg-[#795005] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl bg-[#47634a] hover:bg-[#425c44] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save User</span>

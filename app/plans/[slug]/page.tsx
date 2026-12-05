@@ -28,7 +28,7 @@ export default function PlanningGuidePage({ params }: Props) {
     <>
       <SubPageHeader badge="Plans" title={guide.title} description={guide.description}
         breadcrumbs={[{ label: guide.title }]} />
-      <article className="mx-auto max-w-3xl px-5 py-10 sm:py-14 text-[#10263c]">
+      <article className="mx-auto max-w-3xl px-5 py-10 sm:py-14 text-[#202b22]">
         {guide.sections.map(({ heading, text }) => (
           <section key={heading} className="mb-7">
             <h2 className="font-display text-2xl font-bold">{heading}</h2>

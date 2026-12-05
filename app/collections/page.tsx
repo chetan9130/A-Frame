@@ -12,9 +12,9 @@ import { getBombShelterCollections } from "@/lib/collectionsStore";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Curated Home, Cabin & House Kit Collections | Amish Made Homes",
+  title: "Curated Home, Cabin & House Kit Collections | A Frame",
   description:
-    "Browse curated collections of budget-friendly house kits, modular homes, prefab homes, Amish Made Homes, barndominiums, tiny homes, park models, and ADUs.",
+    "Browse curated collections of budget-friendly house kits, modular homes, prefab homes, A Frame, barndominiums, tiny homes, park models, and ADUs.",
 };
 
 export default async function CollectionsPage() {
@@ -37,10 +37,10 @@ export default async function CollectionsPage() {
         breadcrumbs={[{ label: "Collections" }]}
       />
 
-      <section className="bg-paper text-[#10263c] py-16">
+      <section className="bg-paper text-[#202b22] py-16">
         <div className="site-container">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#10263c]">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#202b22]">
               Curated Home &amp; Cabin Collections
             </h2>
             <p className="mt-3 text-sm text-gray-600">
@@ -53,7 +53,7 @@ export default async function CollectionsPage() {
               <Link
                 key={col.slug}
                 href={`/collections/${col.slug}`}
-                className="flex flex-col rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:border-[#996909] transition-all group"
+                className="flex flex-col rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:border-[#47634a] transition-all group"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-950">
                   <Image
@@ -63,7 +63,7 @@ export default async function CollectionsPage() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3 flex items-center gap-2">
-                    <span className="text-[10px] font-display font-bold uppercase tracking-wider text-white bg-[#996909] px-2.5 py-1 rounded shadow">
+                    <span className="text-[10px] font-display font-bold uppercase tracking-wider text-white bg-[#47634a] px-2.5 py-1 rounded shadow">
                       {col.badge}
                     </span>
                     <span className="text-[10px] font-display font-bold uppercase tracking-wider text-white bg-black/75 px-2 py-1 rounded backdrop-blur">
@@ -74,7 +74,7 @@ export default async function CollectionsPage() {
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-display font-bold text-lg text-[#10263c] group-hover:text-[#996909] transition-colors">
+                    <h3 className="font-display font-bold text-lg text-[#202b22] group-hover:text-[#47634a] transition-colors">
                       {col.name}
                     </h3>
                     <p className="mt-2 text-xs text-gray-600 leading-relaxed">
@@ -82,7 +82,7 @@ export default async function CollectionsPage() {
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-display font-bold uppercase tracking-wider text-[#996909]">
+                  <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-display font-bold uppercase tracking-wider text-[#47634a]">
                     <span>Explore Collection</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>

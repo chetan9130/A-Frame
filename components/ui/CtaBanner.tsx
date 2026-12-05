@@ -17,14 +17,14 @@ export function CtaBanner({
   ctaHref = "/quote",
 }: CtaBannerProps) {
   return (
-    <section className="bg-[#091e33] border-y border-[#cbdbe6] text-white py-12 relative overflow-hidden">
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-80 h-80 bg-[#996909]/10 rounded-full blur-3xl pointer-events-none" />
+    <section className="bg-[#091e33] border-y border-[#cfd8cd] text-white py-12 relative overflow-hidden">
+      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-80 h-80 bg-[#47634a]/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="site-container relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="max-w-2xl text-center md:text-left">
           <div className="inline-flex items-center gap-1.5 text-orange-200 text-xs font-display font-bold uppercase tracking-wider mb-2">
-            <ShieldCheck className="w-4 h-4 text-[#996909]" />
-            <span>Amish Made Homes | Built around your life</span>
+            <ShieldCheck className="w-4 h-4 text-[#47634a]" />
+            <span>A Frame | Built around your life</span>
           </div>
           <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-white">
             {title}
@@ -39,7 +39,7 @@ export function CtaBanner({
             href="tel:+18125954033"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md border border-white/30 hover:border-white bg-white/10 text-white font-display font-bold text-sm tracking-wide transition-colors"
           >
-            <Phone className="w-4 h-4 text-[#996909]" />
+            <Phone className="w-4 h-4 text-[#47634a]" />
             <span>812-595-4033</span>
           </a>
 

@@ -18,7 +18,7 @@ export interface ProductModel {
 export const FEATURED_MODELS: ProductModel[] = [
   {
     id: "bombshelter-plan-01",
-    name: "Amish Made Homes Modular Bunker — Plan 01",
+    name: "A Frame Modular Bunker — Plan 01",
     price: "$2,850,000",
     rawPrice: 2850000,
     badge: {
@@ -40,7 +40,7 @@ export const FEATURED_MODELS: ProductModel[] = [
   },
   {
     id: "bombshelter-plan-02",
-    name: "Amish Made Homes Modular Bunker — Plan 02",
+    name: "A Frame Modular Bunker — Plan 02",
     price: "$1,450,000",
     rawPrice: 1450000,
     badge: {
@@ -62,7 +62,7 @@ export const FEATURED_MODELS: ProductModel[] = [
   },
   {
     id: "bombshelter-plan-03",
-    name: "Amish Made Homes Modular Bunker — Plan 03",
+    name: "A Frame Modular Bunker — Plan 03",
     price: "$2,200,000",
     rawPrice: 2200000,
     badge: {
@@ -84,7 +84,7 @@ export const FEATURED_MODELS: ProductModel[] = [
   },
   {
     id: "bombshelter-plan-04",
-    name: "Amish Made Homes Modular Bunker — Plan 04",
+    name: "A Frame Modular Bunker — Plan 04",
     price: "$750,000",
     rawPrice: 750000,
     badge: {
@@ -106,7 +106,7 @@ export const FEATURED_MODELS: ProductModel[] = [
   },
   {
     id: "bombshelter-concrete-plan-01",
-    name: "Amish Made Homes Concrete Bunker 01 — Big Billionaire Series",
+    name: "A Frame Concrete Bunker 01 — Big Billionaire Series",
     price: "$1,850,000",
     rawPrice: 1850000,
     badge: {
@@ -128,7 +128,7 @@ export const FEATURED_MODELS: ProductModel[] = [
   },
   {
     id: "bombshelter-concrete-plan-02",
-    name: "Amish Made Homes Concrete Bunker 02 — Big Billionaire Series",
+    name: "A Frame Concrete Bunker 02 — Big Billionaire Series",
     price: "$4,950,000",
     rawPrice: 4950000,
     badge: {

@@ -329,7 +329,7 @@ export function CategoryPageTemplate({
         breadcrumbs={breadcrumbs}
       />
 
-      <section ref={catalogRef} className="bg-[#f8f9fa] text-[#10263c] py-10 lg:py-14 border-t border-gray-200">
+      <section ref={catalogRef} className="bg-[#f8f9fa] text-[#202b22] py-10 lg:py-14 border-t border-gray-200">
         <div className="site-container">
           {/* Engineering Highlights */}
           {keyPoints && keyPoints.length > 0 && (
@@ -339,10 +339,10 @@ export function CategoryPageTemplate({
                   key={i}
                   className="p-5 rounded-xl border border-gray-200/90 bg-white shadow-xs hover:shadow-md transition-shadow"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-[#996909]/10 text-[#996909] flex items-center justify-center font-display font-black text-xs mb-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-[#47634a]/10 text-[#47634a] flex items-center justify-center font-display font-black text-xs mb-2.5">
                     0{i + 1}
                   </div>
-                  <h4 className="font-display font-bold text-xs uppercase tracking-wide text-[#10263c] mb-1">
+                  <h4 className="font-display font-bold text-xs uppercase tracking-wide text-[#202b22] mb-1">
                     {pt.title}
                   </h4>
                   <p className="text-[11px] text-gray-600 leading-relaxed">
@@ -365,14 +365,14 @@ export function CategoryPageTemplate({
                   setCurrentPage(1);
                 }}
                 placeholder={`Search in ${cleanCategoryName} plans by name, style, or type...`}
-                className="w-full h-11 pl-10 pr-24 rounded-lg border border-gray-300 bg-white text-xs sm:text-sm text-[#10263c] placeholder-gray-400 focus:outline-none focus:border-[#10263c] focus:ring-1 focus:ring-[#10263c] transition-all"
+                className="w-full h-11 pl-10 pr-24 rounded-lg border border-gray-300 bg-white text-xs sm:text-sm text-[#202b22] placeholder-gray-400 focus:outline-none focus:border-[#202b22] focus:ring-1 focus:ring-[#202b22] transition-all"
               />
               <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               {hasActiveFilters && (
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-[#996909] hover:bg-orange-50 rounded transition-colors"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-[#47634a] hover:bg-orange-50 rounded transition-colors"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Reset All Filters</span>
@@ -390,7 +390,7 @@ export function CategoryPageTemplate({
                     setSelectedStyle(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#10263c]"
+                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#202b22]"
                 >
                   <option value="ALL">All Categories</option>
                   <option value="Modular">Modular</option>
@@ -408,7 +408,7 @@ export function CategoryPageTemplate({
                     setSortBy(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#10263c]"
+                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#202b22]"
                 >
                   <option value="featured">All Styles / Featured</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -424,7 +424,7 @@ export function CategoryPageTemplate({
                     setSelectedBeds(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#10263c]"
+                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#202b22]"
                 >
                   <option value="ALL">Any Beds</option>
                   <option value="1">1 Bed</option>
@@ -442,7 +442,7 @@ export function CategoryPageTemplate({
                     setSelectedBaths(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#10263c]"
+                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#202b22]"
                 >
                   <option value="ALL">Any Baths</option>
                   <option value="1">1 Bath</option>
@@ -459,7 +459,7 @@ export function CategoryPageTemplate({
                     setSelectedLevels(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#10263c]"
+                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#202b22]"
                 >
                   <option value="ALL">Any Levels</option>
                   <option value="1">1 Level / Single Story</option>
@@ -475,7 +475,7 @@ export function CategoryPageTemplate({
                     setSelectedSize(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#10263c]"
+                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#202b22]"
                 >
                   <option value="ALL">Any Size</option>
                   <option value="under-1000">Under 1,000 sq ft</option>
@@ -493,7 +493,7 @@ export function CategoryPageTemplate({
                     setSelectedBudget(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#10263c]"
+                  className="w-full h-9 px-2.5 rounded-md border border-gray-200 bg-[#f9fafb] text-[11px] font-semibold text-gray-700 hover:border-gray-300 focus:bg-white focus:outline-none focus:border-[#202b22]"
                 >
                   <option value="ALL">All Budgets</option>
                   <option value="under-100k">Under $100k</option>
@@ -511,11 +511,11 @@ export function CategoryPageTemplate({
               {totalItems > 0 ? (
                 <span>
                   Showing{" "}
-                  <strong className="text-[#10263c] font-bold">
+                  <strong className="text-[#202b22] font-bold">
                     {(validPage - 1) * PAGE_SIZE + 1} - {Math.min(validPage * PAGE_SIZE, totalItems)}
                   </strong>{" "}
-                  of <strong className="text-[#10263c] font-bold">{totalItems}</strong> models in{" "}
-                  <strong className="text-[#10263c] font-bold">{cleanCategoryName}</strong>
+                  of <strong className="text-[#202b22] font-bold">{totalItems}</strong> models in{" "}
+                  <strong className="text-[#202b22] font-bold">{cleanCategoryName}</strong>
                 </span>
               ) : (
                 <span>No models found matching your criteria.</span>
@@ -523,8 +523,8 @@ export function CategoryPageTemplate({
             </div>
             {totalPages > 1 && (
               <div className="text-gray-500 font-mono text-[11px]">
-                Page <strong className="text-[#10263c]">{validPage}</strong> of{" "}
-                <strong className="text-[#10263c]">{totalPages}</strong>
+                Page <strong className="text-[#202b22]">{validPage}</strong> of{" "}
+                <strong className="text-[#202b22]">{totalPages}</strong>
               </div>
             )}
           </div>
@@ -543,7 +543,7 @@ export function CategoryPageTemplate({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="px-4 py-2 rounded-md bg-[#10263c] hover:bg-[#996909] text-white text-xs font-bold transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-md bg-[#202b22] hover:bg-[#47634a] text-white text-xs font-bold transition-colors cursor-pointer"
                 >
                   Reset All Filters
                 </button>
@@ -566,7 +566,7 @@ export function CategoryPageTemplate({
                     {/* Top Card Bar: Badge + Share Button */}
                     <div className="px-4 pt-3.5 pb-2 flex items-center justify-between border-b border-gray-100 bg-white">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded bg-orange-50 text-[10px] font-display font-black tracking-wider uppercase text-[#996909] border border-orange-200/80">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded bg-orange-50 text-[10px] font-display font-black tracking-wider uppercase text-[#47634a] border border-orange-200/80">
                           {tagLabel}
                         </span>
                       </div>
@@ -574,7 +574,7 @@ export function CategoryPageTemplate({
                       <button
                         type="button"
                         onClick={(e) => handleShare(model, e)}
-                        className="p-1.5 rounded-full text-gray-400 hover:text-[#10263c] hover:bg-gray-100 transition-colors relative"
+                        className="p-1.5 rounded-full text-gray-400 hover:text-[#202b22] hover:bg-gray-100 transition-colors relative"
                         title="Share Model Link"
                         aria-label="Share Model"
                       >
@@ -606,7 +606,7 @@ export function CategoryPageTemplate({
                     {/* Card Content & Action Area */}
                     <div className="flex-1 flex flex-col p-5 bg-white border-t border-gray-100">
                       {/* Model Title */}
-                      <h3 className="font-display font-bold text-xl text-[#10263c] group-hover:text-[#996909] transition-colors line-clamp-2">
+                      <h3 className="font-display font-bold text-xl text-[#202b22] group-hover:text-[#47634a] transition-colors line-clamp-2">
                         <Link href={`/models/${model.id}`} className="focus:outline-none">
                           {model.name}
                         </Link>
@@ -620,11 +620,11 @@ export function CategoryPageTemplate({
                       {/* Starting Price */}
                       <div className="mt-3 flex items-baseline gap-1.5">
                         {model.rawPrice > 0 ? (
-                          <span className="font-display font-black text-xl text-[#795005] tracking-tight">
+                          <span className="font-display font-black text-xl text-[#425c44] tracking-tight">
                             {model.price}
                           </span>
                         ) : (
-                          <span className="font-display font-bold text-sm text-[#996909] uppercase tracking-wide">
+                          <span className="font-display font-bold text-sm text-[#47634a] uppercase tracking-wide">
                             Call 812-595-4033
                           </span>
                         )}
@@ -634,7 +634,7 @@ export function CategoryPageTemplate({
                       <div className="mt-5 pt-3.5 border-t border-gray-100 flex items-center gap-2">
                         <Link
                           href={`/models/${model.id}`}
-                          className="flex-1 h-10 px-3 rounded-md bg-white border border-[#cbdbe6] hover:bg-[#edf6fc] text-[#102d49] font-display font-semibold text-sm flex items-center justify-center transition-colors shadow-xs"
+                          className="flex-1 h-10 px-3 rounded-md bg-white border border-[#cfd8cd] hover:bg-[#eff3ed] text-[#253d2b] font-display font-semibold text-sm flex items-center justify-center transition-colors shadow-xs"
                         >
                           View Details
                         </Link>
@@ -646,7 +646,7 @@ export function CategoryPageTemplate({
                         </Link>
                         <a
                           href="tel:+18125954033"
-                          className="h-10 w-10 shrink-0 rounded-md bg-[#102d49] hover:bg-[#0b223a] text-[#f4c653] flex items-center justify-center transition-colors shadow-xs"
+                          className="h-10 w-10 shrink-0 rounded-md bg-[#253d2b] hover:bg-[#172b1c] text-[#f4c653] flex items-center justify-center transition-colors shadow-xs"
                           title="Call 812-595-4033"
                           aria-label="Call 812-595-4033"
                         >
@@ -673,7 +673,7 @@ export function CategoryPageTemplate({
                   type="button"
                   disabled={validPage <= 1}
                   onClick={() => handlePageChange(validPage - 1)}
-                  className="h-9 px-3 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white text-xs font-bold text-[#10263c] inline-flex items-center gap-1 transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="h-9 px-3 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white text-xs font-bold text-[#202b22] inline-flex items-center gap-1 transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   <span>Previous</span>
@@ -697,7 +697,7 @@ export function CategoryPageTemplate({
                         onClick={() => handlePageChange(p)}
                         className={`h-9 min-w-[36px] px-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                           isActive
-                            ? "bg-[#996909] text-white shadow-xs"
+                            ? "bg-[#47634a] text-white shadow-xs"
                             : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-100"
                         }`}
                       >
@@ -712,7 +712,7 @@ export function CategoryPageTemplate({
                   type="button"
                   disabled={validPage >= totalPages}
                   onClick={() => handlePageChange(validPage + 1)}
-                  className="h-9 px-3 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white text-xs font-bold text-[#10263c] inline-flex items-center gap-1 transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="h-9 px-3 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white text-xs font-bold text-[#202b22] inline-flex items-center gap-1 transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <span>Next</span>
                   <ChevronRight className="w-3.5 h-3.5" />

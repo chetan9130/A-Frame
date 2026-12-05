@@ -18,10 +18,10 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const vid = await getBombShelterVideoBySlug(params.slug);
-  if (!vid) return { title: "Video Not Found | Amish Made Homes" };
+  if (!vid) return { title: "Video Not Found | A Frame" };
 
   return {
-    title: `${vid.title} | Amish Made Homes Video Tours`,
+    title: `${vid.title} | A Frame Video Tours`,
     description: (vid.description || "").slice(0, 160),
     openGraph: {
       title: vid.title,
@@ -45,22 +45,22 @@ export default async function VideoDetailPage({ params }: PageProps) {
   const formattedViews = formatVideoViews(vid.views);
 
   return (
-    <div className="bg-white text-[#10263c] min-h-screen py-6 sm:py-8 lg:py-10">
+    <div className="bg-white text-[#202b22] min-h-screen py-6 sm:py-8 lg:py-10">
       <div className="site-container">
         {/* Compact Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
           className="flex items-center gap-2 text-xs text-[#415a6b] mb-5 overflow-hidden"
         >
-          <Link href="/" className="hover:text-[#996909] shrink-0 transition-colors">
+          <Link href="/" className="hover:text-[#47634a] shrink-0 transition-colors">
             Home
           </Link>
           <span className="shrink-0">/</span>
-          <Link href="/videos" className="hover:text-[#996909] shrink-0 transition-colors">
+          <Link href="/videos" className="hover:text-[#47634a] shrink-0 transition-colors">
             Videos
           </Link>
           <span className="shrink-0">/</span>
-          <span className="text-[#996909] font-medium truncate">{vid.title}</span>
+          <span className="text-[#47634a] font-medium truncate">{vid.title}</span>
         </nav>
 
         {/* Main 2-Column Layout */}
@@ -68,7 +68,7 @@ export default async function VideoDetailPage({ params }: PageProps) {
           {/* LEFT COLUMN: Video Player + Meta + Title + Description */}
           <div className="lg:col-span-8 space-y-5">
             {/* 16:9 YouTube Player */}
-            <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#0b223a] shadow-lg border border-[#dce5ed]">
+            <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#172b1c] shadow-lg border border-[#dce5ed]">
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${vid.youtubeVideoId || vid.youtubeId}?rel=0`}
                 title={vid.title}
@@ -81,12 +81,12 @@ export default async function VideoDetailPage({ params }: PageProps) {
             {/* Meta Bar & Share Tour Button */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3 text-xs text-[#415a6b]">
-                <span className="px-2.5 py-1 rounded-full bg-[#996909] text-white text-[10px] font-display font-bold uppercase tracking-wider">
+                <span className="px-2.5 py-1 rounded-full bg-[#47634a] text-white text-[10px] font-display font-bold uppercase tracking-wider">
                   {vid.category || "Building Tours"}
                 </span>
 
                 <span className="inline-flex items-center gap-1 font-medium">
-                  <Clock className="w-3.5 h-3.5 text-[#996909]" />
+                  <Clock className="w-3.5 h-3.5 text-[#47634a]" />
                   <span>{vid.duration || "10:00"}</span>
                 </span>
 
@@ -105,18 +105,18 @@ export default async function VideoDetailPage({ params }: PageProps) {
             </div>
 
             {/* Video Title */}
-            <h1 className="font-display font-black text-2xl sm:text-[30px] lg:text-[34px] uppercase text-[#10263c] leading-[1.15] tracking-tight">
+            <h1 className="font-display font-black text-2xl sm:text-[30px] lg:text-[34px] uppercase text-[#202b22] leading-[1.15] tracking-tight">
               {vid.title}
             </h1>
 
             {/* Video Description & Details Card */}
             <div className="rounded-2xl bg-[#f7f5ef] border border-[#dce5ed] p-5 sm:p-6">
-              <h2 className="text-[11px] font-display font-bold uppercase tracking-[0.12em] text-[#996909] mb-3">
+              <h2 className="text-[11px] font-display font-bold uppercase tracking-[0.12em] text-[#47634a] mb-3">
                 Video Description &amp; Details
               </h2>
               <div className="text-sm text-[#415a6b] leading-relaxed whitespace-pre-line break-words">
                 {vid.description ||
-                  "Watch this full home walkthrough and factory tour from Amish Made Homes. Contact our team for pricing, floor plans, and nationwide delivery options."}
+                  "Watch this full home walkthrough and factory tour from A Frame. Contact our team for pricing, floor plans, and nationwide delivery options."}
               </div>
             </div>
           </div>
@@ -124,7 +124,7 @@ export default async function VideoDetailPage({ params }: PageProps) {
           {/* RIGHT SIDEBAR: Build Your Dream Home CTA + More Video Tours */}
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
             {/* Dark Navy CTA Card */}
-            <div className="rounded-2xl bg-[#102d49] text-white p-6 shadow-md border border-[#a17b39]/35">
+            <div className="rounded-2xl bg-[#253d2b] text-white p-6 shadow-md border border-[#a17b39]/35">
               <p className="text-[10px] font-display font-bold uppercase tracking-[0.14em] text-[#f4c653]">
                 Inspired by this video?
               </p>
@@ -164,9 +164,9 @@ export default async function VideoDetailPage({ params }: PageProps) {
                     <Link
                       key={other.slug || other.id}
                       href={`/videos/${other.slug}`}
-                      className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-[#dce5ed] hover:border-[#996909] hover:shadow-md transition-all group"
+                      className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-[#dce5ed] hover:border-[#47634a] hover:shadow-md transition-all group"
                     >
-                      <div className="relative w-24 aspect-[16/10] rounded-lg overflow-hidden bg-[#102d49] shrink-0">
+                      <div className="relative w-24 aspect-[16/10] rounded-lg overflow-hidden bg-[#253d2b] shrink-0">
                         <Image
                           src={other.thumbnail || other.imageUrl || "/images/affordable/hero.webp"}
                           alt={other.title}
@@ -176,13 +176,13 @@ export default async function VideoDetailPage({ params }: PageProps) {
                         />
                         <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
                           <span className="w-6 h-6 rounded-full gold-finish flex items-center justify-center">
-                            <Play className="w-3 h-3 fill-[#10263c] text-[#10263c] ml-0.5" />
+                            <Play className="w-3 h-3 fill-[#202b22] text-[#202b22] ml-0.5" />
                           </span>
                         </div>
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <h4 className="font-sans font-bold text-xs text-[#10263c] group-hover:text-[#996909] transition-colors line-clamp-2 leading-snug">
+                        <h4 className="font-sans font-bold text-xs text-[#202b22] group-hover:text-[#47634a] transition-colors line-clamp-2 leading-snug">
                           {other.title}
                         </h4>
                         <p className="mt-1 text-[11px] text-[#415a6b] truncate">

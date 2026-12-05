@@ -11,7 +11,7 @@ export function LatestGuidesSection({ articles }: { articles: BombShelterBlogPos
   const list = articles.slice(0, 4);
 
   return (
-    <section className="bg-white text-[#10263c] py-10 sm:py-14 border-b border-[#dce5ed] w-full">
+    <section className="bg-white text-[#202b22] py-10 sm:py-14 border-b border-[#dce5ed] w-full">
       <div className="site-container">
         <SectionHeading
           title="Latest Home"
@@ -30,7 +30,7 @@ export function LatestGuidesSection({ articles }: { articles: BombShelterBlogPos
               <Link
                 key={post.id}
                 href={`/blogs/${blogHandle}/${articleSlug}`}
-                className="flex flex-col rounded-xl overflow-hidden bg-white border border-[#dce5ed] shadow-sm hover:shadow-xl hover:border-[#996909]/60 transition-all group"
+                className="flex flex-col rounded-xl overflow-hidden bg-white border border-[#dce5ed] shadow-sm hover:shadow-xl hover:border-[#47634a]/60 transition-all group"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#edf5fa]">
                   <Image
@@ -43,7 +43,7 @@ export function LatestGuidesSection({ articles }: { articles: BombShelterBlogPos
                 </div>
                 <div className="p-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-2 text-[11px] font-semibold text-[#795005] uppercase tracking-wider mb-1.5">
+                    <div className="flex items-center gap-2 text-[11px] font-semibold text-[#425c44] uppercase tracking-wider mb-1.5">
                       <span>{post.category || "Home Guide"}</span>
                       {post.readTime && (
                         <span className="inline-flex items-center gap-1 text-[#64748b] normal-case font-normal">
@@ -52,7 +52,7 @@ export function LatestGuidesSection({ articles }: { articles: BombShelterBlogPos
                         </span>
                       )}
                     </div>
-                    <h3 className="font-display font-bold text-[16px] leading-snug text-[#10263c] group-hover:text-[#996909] transition-colors line-clamp-2">
+                    <h3 className="font-display font-bold text-[16px] leading-snug text-[#202b22] group-hover:text-[#47634a] transition-colors line-clamp-2">
                       {post.title}
                     </h3>
                     {(post.summary || post.excerpt) && (
@@ -61,7 +61,7 @@ export function LatestGuidesSection({ articles }: { articles: BombShelterBlogPos
                       </p>
                     )}
                   </div>
-                  <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-display font-semibold uppercase tracking-wider text-[#075b94] group-hover:text-[#996909]">
+                  <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-display font-semibold uppercase tracking-wider text-[#253d2b] group-hover:text-[#47634a]">
                     Read Guide <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

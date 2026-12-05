@@ -18,7 +18,7 @@ export interface HomepageProductBuckets {
   allProducts: ProductModel[];
   residentialProducts: ProductModel[];
   affordableNow: ProductModel[]; // 10 products
-  homesAvailableDefault: ProductModel[]; // 10 products (distinct from affordableNow)
+  homesAvailableDefault: ProductModel[]; // 10 products
   budgetKits: ProductModel[]; // 5 products
   sipHomes: ProductModel[]; // 5 products
   steelBarndos: ProductModel[]; // 5 products
@@ -109,9 +109,9 @@ export function partitionHomepageProducts(products: HomepageProduct[]): Homepage
     else if (p >= 250000) budgetCounts.premium++;
   }
 
-  const used = new Set<string>();
 
-  // 1. Amish Made Homes Available Right Now (10 products): prioritize Affordable House Kits & under-$100k residential homes
+
+  // 1. A Frame Available Right Now (10 products): prioritize Affordable House Kits & under-$100k residential homes
   const affordablePool = [...residentialProducts].sort((a, b) => {
     const aAff = /affordable|budget|house kit/i.test(`${a.name} ${a.category}`) ? 1 : 0;
     const bAff = /affordable|budget|house kit/i.test(`${b.name} ${b.category}`) ? 1 : 0;
@@ -130,11 +130,13 @@ export function partitionHomepageProducts(products: HomepageProduct[]): Homepage
         (p > 0 && p <= 120000)
       );
     },
-    used,
+    new Set<string>(),
     10
   );
 
-  // 2. Homes Available Right Now (10 products): Modular, Prefab, Cabins, Barndominiums (distinct from affordableNow)
+  const used = new Set<string>();
+
+  // 2. Homes Available Right Now (10 products): Modular, Prefab, Cabins, Barndominiums
   const featuredResidential = [...residentialProducts].sort(
     (a, b) => Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured))
   );

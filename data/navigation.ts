@@ -14,6 +14,7 @@ export interface MoreMenuOption {
 }
 
 export const NAV_ITEMS: NavItem[] = [
+  { label: "A Frame", href: "/a-frame-homes" },
   { label: "Modular Homes", href: "/modular-homes" },
   { label: "Prefab Homes", href: "/prefab-homes" },
   { label: "Barndominiums", href: "/barndominiums" },
@@ -25,7 +26,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Wood Cabins", href: "/wood-cabins" },
   { label: "Cabins", href: "/cabins" },
   { label: "ADUs & Granny Pods", href: "/adus" },
-  { label: "A-Frames", href: "/a-frame-homes" },
   { label: "Commercial", href: "/commercial-modular-buildings" },
   { label: "Bomb Shelters", href: "/bomb-shelters" },
   {
@@ -109,7 +109,7 @@ export const MORE_SERVICES_RESOURCES: MoreMenuOption[] = [
     iconName: "Play",
   },
   {
-    label: "About Amish Made Homes",
+    label: "About A Frame",
     href: "/about",
     desc: "Our history, building standards & warranty",
     iconName: "Info",
@@ -135,7 +135,7 @@ export const MORE_SERVICES_RESOURCES: MoreMenuOption[] = [
   {
     label: "Contact & Consultations",
     href: "/contact",
-    desc: "Speak with an Amish Made Homes specialist",
+    desc: "Speak with an A Frame specialist",
     iconName: "PhoneCall",
   },
 ];
@@ -203,7 +203,7 @@ export const WHY_CHOOSE_ITEMS = [
   },
   {
     title: "Expert Guidance",
-    desc: "One-on-one consultation with our Amish Made Homes home advisors.",
+    desc: "One-on-one consultation with our A Frame home advisors.",
     icon: "Compass",
   },
   {
@@ -217,7 +217,7 @@ export const HOW_IT_WORKS_STEPS = [
   {
     step: 1,
     title: "Browse Models",
-    desc: "Explore modular homes, Amish Made Homes, tiny homes, barndominiums, and house kits.",
+    desc: "Explore modular homes, A Frame, tiny homes, barndominiums, and house kits.",
   },
   {
     step: 2,

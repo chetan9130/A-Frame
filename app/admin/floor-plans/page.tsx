@@ -90,7 +90,7 @@ export default function AdminFloorPlansPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dce5ed] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10263c] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202b22] font-serif">
             Digital Floor Plan Kits
           </h1>
           <p className="text-xs sm:text-sm text-[#415a6b] mt-1 font-medium">
@@ -99,7 +99,7 @@ export default function AdminFloorPlansPage() {
         </div>
         <Link
           href="/admin/floor-plans/new"
-          className="px-5 py-3 bg-[#996909] hover:bg-[#795005] text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all inline-flex items-center gap-2 self-start sm:self-auto cursor-pointer"
+          className="px-5 py-3 bg-[#47634a] hover:bg-[#425c44] text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all inline-flex items-center gap-2 self-start sm:self-auto cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Floor Plan</span>
@@ -115,7 +115,7 @@ export default function AdminFloorPlansPage() {
             placeholder="Search blueprints by name, slug..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#996909]"
+            className="w-full pl-10 pr-4 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a]"
           />
         </div>
 
@@ -127,8 +127,8 @@ export default function AdminFloorPlansPage() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#10263c] text-white shadow-xs"
-                  : "bg-[#f7f5ef] text-[#415a6b] hover:text-[#10263c] hover:bg-[#dce5ed] border border-[#cbd8e4]"
+                  ? "bg-[#202b22] text-white shadow-xs"
+                  : "bg-[#f7f5ef] text-[#415a6b] hover:text-[#202b22] hover:bg-[#dce5ed] border border-[#cbd8e4]"
               }`}
             >
               {cat}
@@ -141,7 +141,7 @@ export default function AdminFloorPlansPage() {
       <div className="bg-white rounded-[20px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] overflow-hidden">
         {loading ? (
           <div className="py-20 text-center text-xs text-[#415a6b] flex flex-col items-center gap-2">
-            <Loader2 className="w-6 h-6 animate-spin text-[#996909]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[#47634a]" />
             <span>Loading floor plan packages...</span>
           </div>
         ) : filtered.length > 0 ? (
@@ -171,23 +171,23 @@ export default function AdminFloorPlansPage() {
                           />
                         </div>
                         <div className="min-w-0">
-                          <div className="font-bold text-[#10263c] text-sm font-sans">{plan.title}</div>
+                          <div className="font-bold text-[#202b22] text-sm font-sans">{plan.title}</div>
                           <div className="text-[#415a6b] text-[11px] font-mono mt-0.5">/{plan.slug}</div>
                         </div>
                       </div>
                     </td>
                     <td className="px-5 py-4">
-                      <span className="px-2.5 py-1 rounded-lg bg-[#f7f5ef] border border-[#cbd8e4] text-[#10263c] text-[11px] font-bold">
+                      <span className="px-2.5 py-1 rounded-lg bg-[#f7f5ef] border border-[#cbd8e4] text-[#202b22] text-[11px] font-bold">
                         {plan.category}
                       </span>
                     </td>
-                    <td className="px-5 py-4 text-[#10263c]">
+                    <td className="px-5 py-4 text-[#202b22]">
                       <div className="font-medium">
                         {plan.square_feet || plan.squareFeet} sqft • {plan.bedrooms} Bed / {plan.bathrooms} Bath
                       </div>
                       <div className="text-[11px] text-[#415a6b]">{plan.dimensions}</div>
                     </td>
-                    <td className="px-5 py-4 font-bold text-[#10263c] text-sm font-serif">
+                    <td className="px-5 py-4 font-bold text-[#202b22] text-sm font-serif">
                       ${plan.sale_price || plan.salePrice || plan.price}
                     </td>
                     <td className="px-5 py-4">
@@ -204,7 +204,7 @@ export default function AdminFloorPlansPage() {
                     <td className="px-5 py-4 text-right space-x-2">
                       <Link
                         href={`/admin/floor-plans/${encodeURIComponent(plan.slug || plan.id || plan.dbId)}`}
-                        className="p-2 rounded-xl text-[#10263c] hover:bg-white hover:border-[#cbd8e4] border border-transparent inline-block transition-all shadow-2xs"
+                        className="p-2 rounded-xl text-[#202b22] hover:bg-white hover:border-[#cbd8e4] border border-transparent inline-block transition-all shadow-2xs"
                         title="Edit Blueprint Kit"
                       >
                         <Edit2 className="w-4 h-4" />
@@ -212,7 +212,7 @@ export default function AdminFloorPlansPage() {
                       <button
                         type="button"
                         onClick={() => handleDelete(plan)}
-                        className="p-2 rounded-xl text-[#415a6b] hover:text-[#996909] hover:bg-red-50 border border-transparent hover:border-red-200 inline-block transition-all cursor-pointer"
+                        className="p-2 rounded-xl text-[#415a6b] hover:text-[#47634a] hover:bg-red-50 border border-transparent hover:border-red-200 inline-block transition-all cursor-pointer"
                         title="Delete Blueprint Kit"
                       >
                         <Trash2 className="w-4 h-4" />

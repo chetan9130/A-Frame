@@ -18,7 +18,7 @@ export function VideoToursSection({
   const label = totalCount && totalCount > 5 ? `View All Videos (${totalCount.toLocaleString("en-US")})` : "View All Videos";
 
   return (
-    <section className="bg-[#f7f5ef] text-[#10263c] py-10 sm:py-14 border-b border-[#dce5ed] w-full">
+    <section className="bg-[#f7f5ef] text-[#202b22] py-10 sm:py-14 border-b border-[#dce5ed] w-full">
       <div className="site-container">
         <SectionHeading
           title="Watch Our"
@@ -36,9 +36,9 @@ export function VideoToursSection({
               <Link
                 key={video.id || video.slug}
                 href={href}
-                className="flex flex-col rounded-lg overflow-hidden bg-white border border-[#dce5ed] shadow-sm hover:shadow-xl hover:border-[#996909]/60 transition-all group"
+                className="flex flex-col rounded-lg overflow-hidden bg-white border border-[#dce5ed] shadow-sm hover:shadow-xl hover:border-[#47634a]/60 transition-all group"
               >
-                <div className="relative aspect-video w-full overflow-hidden bg-[#10263c]">
+                <div className="relative aspect-video w-full overflow-hidden bg-[#202b22]">
                   <Image
                     src={thumb}
                     alt={video.title}
@@ -47,7 +47,7 @@ export function VideoToursSection({
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors flex items-center justify-center">
-                    <span className="w-11 h-11 rounded-full bg-[#996909] group-hover:scale-110 transition-transform text-white flex items-center justify-center shadow-lg">
+                    <span className="w-11 h-11 rounded-full bg-[#47634a] group-hover:scale-110 transition-transform text-white flex items-center justify-center shadow-lg">
                       <Play className="w-5 h-5 fill-white ml-0.5" />
                     </span>
                   </div>
@@ -59,7 +59,7 @@ export function VideoToursSection({
                 </div>
 
                 <div className="p-3 flex-1 flex flex-col justify-between">
-                  <h3 className="font-display font-bold text-[14px] leading-snug text-[#10263c] group-hover:text-[#996909] transition-colors line-clamp-2">
+                  <h3 className="font-display font-bold text-[14px] leading-snug text-[#202b22] group-hover:text-[#47634a] transition-colors line-clamp-2">
                     {video.title}
                   </h3>
                   <div className="mt-2 flex items-center justify-between text-[11px] text-[#64748b]">

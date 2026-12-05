@@ -59,7 +59,7 @@ export function FloorPlanCard({ plan }: FloorPlanCardProps) {
 
   return (
     <>
-      <div className="relative flex flex-col bg-white rounded-xl overflow-hidden border border-[#e5e7eb] hover:border-[#996909]/60 shadow-[0_10px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_20px_45px_rgba(130,88,12,0.12)] hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer">
+      <div className="relative flex flex-col bg-white rounded-xl overflow-hidden border border-[#e5e7eb] hover:border-[#47634a]/60 shadow-[0_10px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_20px_45px_rgba(130,88,12,0.12)] hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer">
         {/* Top Image Container (Linked) */}
         <Link
           href={planUrl}
@@ -82,7 +82,7 @@ export function FloorPlanCard({ plan }: FloorPlanCardProps) {
 
           {/* Top Overlays */}
           <div className="absolute top-3.5 left-3.5 z-10">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#10263c]/90 text-white border border-white/10 shadow-sm backdrop-blur-md">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#202b22]/90 text-white border border-white/10 shadow-sm backdrop-blur-md">
               {plan.category || "Cabins"}
             </span>
           </div>
@@ -92,7 +92,7 @@ export function FloorPlanCard({ plan }: FloorPlanCardProps) {
               item={shareItem}
               variant="icon"
               buttonTitle={`Share ${plan.title || plan.name}`}
-              className="w-9 h-9 rounded-full bg-white/95 text-[#10263c] hover:bg-[#996909] hover:text-white shadow-sm backdrop-blur-sm flex items-center justify-center transition-all cursor-pointer"
+              className="w-9 h-9 rounded-full bg-white/95 text-[#202b22] hover:bg-[#47634a] hover:text-white shadow-sm backdrop-blur-sm flex items-center justify-center transition-all cursor-pointer"
             />
           </div>
         </Link>
@@ -101,7 +101,7 @@ export function FloorPlanCard({ plan }: FloorPlanCardProps) {
         <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
           <div className="space-y-2">
             {/* Title */}
-            <h3 className="font-sans font-black text-xl sm:text-2xl text-[#10263c] tracking-tight line-clamp-1 group-hover:text-[#996909] transition-colors">
+            <h3 className="font-sans font-black text-xl sm:text-2xl text-[#202b22] tracking-tight line-clamp-1 group-hover:text-[#47634a] transition-colors">
               <Link href={planUrl} className="after:absolute after:inset-0 after:z-10 focus:outline-none">
                 {plan.title || plan.name}
               </Link>
@@ -110,17 +110,17 @@ export function FloorPlanCard({ plan }: FloorPlanCardProps) {
             {/* Specs Strip (Cleanly placed in card body, zero image obstruction) */}
             <div className="flex items-center gap-3 text-xs text-gray-600 font-medium py-0.5">
               <span className="inline-flex items-center gap-1 font-semibold text-gray-800">
-                <Maximize2 className="w-3.5 h-3.5 text-[#996909]" />
+                <Maximize2 className="w-3.5 h-3.5 text-[#47634a]" />
                 <span>{sqft} sqft</span>
               </span>
               <span className="text-gray-300">•</span>
               <span className="inline-flex items-center gap-1 font-semibold text-gray-800">
-                <Bed className="w-3.5 h-3.5 text-[#996909]" />
+                <Bed className="w-3.5 h-3.5 text-[#47634a]" />
                 <span>{bedrooms} Bed</span>
               </span>
               <span className="text-gray-300">•</span>
               <span className="inline-flex items-center gap-1 font-semibold text-gray-800">
-                <Bath className="w-3.5 h-3.5 text-[#996909]" />
+                <Bath className="w-3.5 h-3.5 text-[#47634a]" />
                 <span>{bathrooms} Bath</span>
               </span>
             </div>
@@ -155,7 +155,7 @@ export function FloorPlanCard({ plan }: FloorPlanCardProps) {
               <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 font-mono">
                 COMPLETE PLAN SET
               </div>
-              <div className="font-bold text-2xl sm:text-3xl text-[#10263c] tracking-tight font-sans">
+              <div className="font-bold text-2xl sm:text-3xl text-[#202b22] tracking-tight font-sans">
                 ${displayPrice}
               </div>
             </div>
@@ -163,7 +163,7 @@ export function FloorPlanCard({ plan }: FloorPlanCardProps) {
             <div className="flex items-center gap-2">
               <Link
                 href={planUrl}
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-gray-100 hover:bg-[#10263c] hover:text-white text-[#10263c] text-xs font-bold transition-all cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-gray-100 hover:bg-[#202b22] hover:text-white text-[#202b22] text-xs font-bold transition-all cursor-pointer"
               >
                 <span>Details</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -179,7 +179,7 @@ export function FloorPlanCard({ plan }: FloorPlanCardProps) {
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-gray-200 hover:border-[#996909] text-gray-700 text-xs font-bold transition-all cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-gray-200 hover:border-[#47634a] text-gray-700 text-xs font-bold transition-all cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Buy</span>

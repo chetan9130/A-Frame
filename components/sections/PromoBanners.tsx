@@ -38,7 +38,7 @@ export function PromoBanners() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-l from-[#0a2139] via-[#102d49]/75 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-l from-[#0a2139] via-[#253d2b]/75 to-transparent" />
 
               <div className="relative z-10 w-full sm:w-auto max-w-[270px] px-5 sm:px-6 py-7">
                 <h3 className="font-serif font-bold uppercase text-3xl sm:text-[32px] text-white tracking-tight leading-none">

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { unstable_noStore as noStore } from "next/cache";
-import { Inter, Oswald, Permanent_Marker } from "next/font/google";
 import "./globals.css";
+import "./a-frame.css";
 import { BRAND_NAME, BRAND_DESCRIPTION, BRAND_LOGO, brandText } from "@/config/brand";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -9,27 +9,6 @@ import { CustomerAuthProvider } from "@/context/CustomerAuthContext";
 import { ConfirmDialogProvider } from "@/context/ConfirmDialogContext";
 import { getBombShelterSettings } from "@/lib/settingsStore";
 import { safeJsonLd } from "@/lib/sanitizeHtml";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const oswald = Oswald({
-  subsets: ["latin"],
-  variable: "--font-oswald",
-  display: "swap",
-});
-
-const brush = Permanent_Marker({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-brush",
-  display: "swap",
-  fallback: ["Permanent Marker", "Impact", "cursive", "sans-serif"],
-  adjustFontFallback: false,
-});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -40,16 +19,17 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   noStore();
   const settings = await getBombShelterSettings();
-  const title = settings.defaultSeoTitle && !/bomb|bunker|shelter/i.test(settings.defaultSeoTitle) ? brandText(settings.defaultSeoTitle) : `${BRAND_NAME} | Modular, Prefab & Tiny Homes`;
+  const configuredTitle = settings.defaultSeoTitle && !/bomb|bunker|shelter/i.test(settings.defaultSeoTitle) ? brandText(settings.defaultSeoTitle) : `${BRAND_NAME} | Modular, Prefab & Tiny Homes`;
+  const title = configuredTitle.includes(BRAND_NAME) ? configuredTitle : BRAND_NAME + " | " + configuredTitle;
   const description = settings.defaultMetaDescription && !/bomb|bunker|blast/i.test(settings.defaultMetaDescription) ? brandText(settings.defaultMetaDescription) : BRAND_DESCRIPTION;
   const favicon = "/favicon.png";
 
   return {
-    metadataBase: new URL("https://amishmadehomes.com"),
+    metadataBase: new URL("https://aframes.com"),
     title,
     description,
     keywords: [
-      "Amish Made Homes",
+      "A Frame",
       "modular homes",
       "prefab homes",
       "tiny homes",
@@ -63,16 +43,16 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: "en_US",
-      url: "https://amishmadehomes.com",
+      url: "https://aframes.com",
       siteName: BRAND_NAME,
       title,
       description,
       images: [
         {
-          url: "/images/affordable/cabin-hero.webp",
-          width: 1200,
-          height: 630,
-          alt: "Amish Made Homes timber cabin at sunset",
+          url: "/images/a-frame/hero.webp",
+          width: 2060,
+          height: 763,
+          alt: "A Frame mountain home at dusk",
         },
       ],
     },
@@ -80,7 +60,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/affordable/cabin-hero.webp"],
+      images: ["/images/a-frame/hero.webp"],
     },
     robots: { index: true, follow: true },
     icons: {
@@ -96,11 +76,11 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://amishmadehomes.com/#organization",
-      "name": "Amish Made Homes",
-      "url": "https://amishmadehomes.com",
-      "logo": "https://amishmadehomes.com/images/affordable/amish-made-homes.webp",
-      "description": "Explore affordable modular homes, prefab homes, Amish Made Homes, tiny homes, barndominiums, and house kits delivered nationwide.",
+      "@id": "https://aframes.com/#organization",
+      "name": "A Frame",
+      "url": "https://aframes.com",
+      "logo": "https://aframes.com/images/a-frame/wordmark.svg",
+      "description": "Explore A-frame homes, modular homes, cabins, ADUs, and house kits delivered nationwide.",
       "telephone": "+1-812-595-4033",
       "address": {
         "@type": "PostalAddress",
@@ -124,7 +104,7 @@ export default async function RootLayout({
       {
         ...organization,
         name: BRAND_NAME,
-        logo: new URL(BRAND_LOGO, "https://amishmadehomes.com").toString(),
+        logo: new URL(BRAND_LOGO, "https://aframes.com").toString(),
         telephone: initialSettings.phone,
         address: { ...organization.address, streetAddress: initialSettings.address },
       },
@@ -132,14 +112,14 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${oswald.variable} ${brush.variable}`}>
+    <html lang="en">
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLd(structuredData) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-paper text-[#10263c] selection:bg-[#996909] selection:text-white w-full overflow-x-hidden">
+      <body className="min-h-screen flex flex-col bg-paper text-[#202b22] selection:bg-[#47634a] selection:text-white w-full overflow-x-hidden">
         <CustomerAuthProvider>
           <ConfirmDialogProvider>
             <Header initialSettings={initialSettings} />

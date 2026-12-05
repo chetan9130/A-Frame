@@ -45,13 +45,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     .join(" ");
 
   return {
-    title: page?.seo_title || page?.seoTitle || `${page?.title || fallbackTitle} | Amish Made Homes`,
+    title: page?.seo_title || page?.seoTitle || `${page?.title || fallbackTitle} | A Frame`,
     description:
       page?.seo_description ||
       page?.meta_description ||
       page?.metaDescription ||
       page?.subtitle ||
-      "Official documentation and architectural guidelines from Amish Made Homes.",
+      "Official documentation and architectural guidelines from A Frame.",
   };
 }
 
@@ -66,7 +66,7 @@ export default async function DynamicCmsPage({ params }: PageProps) {
       .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
       .join(" ");
   const description =
-    page?.subtitle || "Official documentation and architectural guidelines from Amish Made Homes.";
+    page?.subtitle || "Official documentation and architectural guidelines from A Frame.";
   const htmlContent = sanitizeRichHtml(page?.body_html || page?.content || "");
 
   return (
@@ -78,10 +78,10 @@ export default async function DynamicCmsPage({ params }: PageProps) {
         breadcrumbs={[{ label: formattedTitle }]}
       />
 
-      <section className="bg-paper text-[#10263c] py-16">
+      <section className="bg-paper text-[#202b22] py-16">
         <div className="site-container max-w-4xl">
           <div className="p-8 sm:p-12 rounded-2xl bg-gray-50 border border-gray-200">
-            <h2 className="font-display font-bold text-2xl uppercase tracking-tight text-[#10263c] mb-4">
+            <h2 className="font-display font-bold text-2xl uppercase tracking-tight text-[#202b22] mb-4">
               {formattedTitle}
             </h2>
             {htmlContent ? (
@@ -91,7 +91,7 @@ export default async function DynamicCmsPage({ params }: PageProps) {
               />
             ) : (
               <p className="text-sm text-gray-700 leading-relaxed">
-                Amish Made Homes designs, builds, and delivers modular homes, prefab cabins, tiny homes, barndominiums, and house kits across the United States. For personalized assistance, contact our team directly at 812-595-4033.
+                A Frame designs, builds, and delivers modular homes, prefab cabins, tiny homes, barndominiums, and house kits across the United States. For personalized assistance, contact our team directly at 812-595-4033.
               </p>
             )}
           </div>

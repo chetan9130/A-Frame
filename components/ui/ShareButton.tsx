@@ -37,7 +37,7 @@ const SOCIAL_LINKS = [
     name: "X (Twitter)",
     color: "bg-[#0f1419] hover:bg-black text-white",
     getUrl: (url: string, title: string) =>
-      `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(`Check out ${title} on Amish Made Homes`)}`,
+      `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(`Check out ${title} on A Frame`)}`,
   },
   {
     name: "LinkedIn",
@@ -96,7 +96,7 @@ export function ShareButton({
           onClick={handleShareClick}
           title={buttonTitle || `Share ${item.title}`}
           aria-label={buttonTitle || `Share ${item.title}`}
-          className={`w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#10263c] hover:text-[#996909] shadow-md backdrop-blur-md flex items-center justify-center transition-all cursor-pointer ${className}`}
+          className={`w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#202b22] hover:text-[#47634a] shadow-md backdrop-blur-md flex items-center justify-center transition-all cursor-pointer ${className}`}
         >
           <Share2 className="w-4 h-4" />
         </button>
@@ -106,7 +106,7 @@ export function ShareButton({
         <button
           type="button"
           onClick={handleShareClick}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#10263c] hover:bg-[#996909] text-white text-xs font-semibold transition-colors cursor-pointer ${className}`}
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#202b22] hover:bg-[#47634a] text-white text-xs font-semibold transition-colors cursor-pointer ${className}`}
         >
           <Share2 className="w-3.5 h-3.5" />
           <span>{label}</span>
@@ -117,9 +117,9 @@ export function ShareButton({
         <button
           type="button"
           onClick={handleShareClick}
-          className={`inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-gray-300 hover:border-[#10263c] hover:bg-gray-50 text-xs font-bold text-[#10263c] transition-colors cursor-pointer ${className}`}
+          className={`inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-gray-300 hover:border-[#202b22] hover:bg-gray-50 text-xs font-bold text-[#202b22] transition-colors cursor-pointer ${className}`}
         >
-          <Share2 className="w-3.5 h-3.5 text-[#996909]" />
+          <Share2 className="w-3.5 h-3.5 text-[#47634a]" />
           <span>{label}</span>
         </button>
       )}
@@ -129,15 +129,15 @@ export function ShareButton({
           <div className="relative max-w-md w-full bg-white border border-gray-200 rounded-xl p-6 shadow-2xl">
             <div className="flex items-center justify-between pb-3 border-b border-gray-200">
               <div className="flex items-center gap-2">
-                <Share2 className="w-4 h-4 text-[#996909]" />
-                <h3 className="font-display font-bold text-base uppercase text-[#10263c]">
+                <Share2 className="w-4 h-4 text-[#47634a]" />
+                <h3 className="font-display font-bold text-base uppercase text-[#202b22]">
                   Share Shelter Specs
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1 rounded-md text-gray-400 hover:text-[#10263c] transition-colors cursor-pointer"
+                className="p-1 rounded-md text-gray-400 hover:text-[#202b22] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -184,7 +184,7 @@ export function ShareButton({
                     </a>
                   ))}
                   <a
-                    href={`mailto:?subject=${encodeURIComponent(`Check out: ${item.title}`)}&body=${encodeURIComponent(`Hi,\n\nI thought you might be interested in the ${item.title} on Amish Made Homes:\n\n${currentUrl}\n\nEngineered steel underground shelters and fortified cabins.`)}`}
+                    href={`mailto:?subject=${encodeURIComponent(`Check out: ${item.title}`)}&body=${encodeURIComponent(`Hi,\n\nI thought you might be interested in the ${item.title} on A Frame:\n\n${currentUrl}\n\nEngineered steel underground shelters and fortified cabins.`)}`}
                     className="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-gray-700 hover:bg-gray-800 text-white text-xs font-semibold col-span-2 transition-all"
                   >
                     <Mail className="w-4 h-4" />

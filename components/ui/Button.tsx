@@ -35,8 +35,8 @@ export function Button({
     primary:
       "gold-finish shadow-md hover:shadow-redGlow active:scale-[0.98]",
     outline:
-      "bg-white border border-[#cbdbe6] hover:border-[#102d49] text-[#102d49] hover:bg-[#edf6fc] active:scale-[0.98]",
-    dark: "bg-[#102d49] hover:bg-[#0a2239] text-white border border-[#2a2d31] active:scale-[0.98]",
+      "bg-white border border-[#cfd8cd] hover:border-[#253d2b] text-[#253d2b] hover:bg-[#eff3ed] active:scale-[0.98]",
+    dark: "bg-[#253d2b] hover:bg-[#1d3322] text-white border border-[#2a2d31] active:scale-[0.98]",
     ghost: "bg-transparent text-[#a1a1aa] hover:text-white hover:bg-white/5",
   };
 

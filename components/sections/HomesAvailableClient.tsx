@@ -6,6 +6,8 @@ import Link from "next/link";
 import { Users, Shield, ArrowRight, Award, Crown, Flame, Sparkles, TrendingUp } from "lucide-react";
 import { ProductModel } from "@/data/products";
 
+type ModelCard = Pick<ProductModel, "id" | "name" | "price" | "badge" | "category" | "specs" | "capacity" | "imageUrl">;
+
 const FILTER_TABS = [
   "All Homes",
   "Modular Homes",
@@ -16,25 +18,26 @@ const FILTER_TABS = [
   "SIP Homes",
   "Steel House Kits",
   "Tiny Homes",
-  "Bomb Shelters",
+  "ADUs",
+  "A-Frames",
 ];
 
 const SHELTER_PATTERN =
   /(bunker|bomb\s*shelter|bombshelter|fallout|storm\s*shelter|safe\s*room|blast\s*shelter)/i;
 
-function isShelter(m: ProductModel): boolean {
+function isShelter(m: ModelCard): boolean {
   return SHELTER_PATTERN.test(`${m.id || ""} ${m.category || ""} ${m.name || ""} ${m.specs || ""}`);
 }
 
 const badgeStyles: Record<string, { className: string; icon: React.ReactNode }> = {
   green: { className: "bg-[#16a34a]", icon: <Award className="w-3 h-3" /> },
-  gold: { className: "bg-[#795005]", icon: <Crown className="w-3 h-3" /> },
+  gold: { className: "bg-[#425c44]", icon: <Crown className="w-3 h-3" /> },
   blue: { className: "bg-[#2563eb]", icon: <Flame className="w-3 h-3" /> },
-  red: { className: "bg-[#996909]", icon: <Sparkles className="w-3 h-3" /> },
+  red: { className: "bg-[#47634a]", icon: <Sparkles className="w-3 h-3" /> },
   purple: { className: "bg-[#7c3aed]", icon: <TrendingUp className="w-3 h-3" /> },
 };
 
-function matchesTab(m: ProductModel, tab: string): boolean {
+function matchesTab(m: ModelCard, tab: string): boolean {
   const cat = (m.category || "").toLowerCase();
   const hay = `${m.category || ""} ${m.name || ""}`.toLowerCase();
   if (tab === "Bomb Shelters") return isShelter(m);
@@ -50,8 +53,8 @@ export function HomesAvailableClient({
   models,
   defaultModels,
 }: {
-  models: ProductModel[];
-  defaultModels?: ProductModel[];
+  models: ModelCard[];
+  defaultModels?: ModelCard[];
 }) {
   const [activeTab, setActiveTab] = useState("All Homes");
 
@@ -84,8 +87,8 @@ export function HomesAvailableClient({
               onClick={() => setActiveTab(tab)}
               className={`shrink-0 px-4 py-2 rounded-full text-xs sm:text-[13px] font-display font-semibold tracking-wide transition-colors cursor-pointer border ${
                 isActive
-                  ? "bg-[#075b94] text-white border-[#075b94] shadow-sm"
-                  : "bg-white text-[#10263c] border-[#dce5ed] hover:border-[#996909] hover:text-[#996909]"
+                  ? "bg-[#253d2b] text-white border-[#253d2b] shadow-sm"
+                  : "bg-white text-[#202b22] border-[#dce5ed] hover:border-[#47634a] hover:text-[#47634a]"
               }`}
             >
               {tab}
@@ -95,13 +98,13 @@ export function HomesAvailableClient({
       </div>
 
       {/* 5-column / 2-row Grid */}
-      <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         {filtered.map((model) => {
           const badge = badgeStyles[model.badge?.color || "red"] || badgeStyles.red;
           return (
             <div
               key={model.id}
-              className="relative flex flex-col rounded-lg overflow-hidden border border-[#dce5ed] bg-white shadow-sm hover:shadow-xl hover:border-[#996909]/60 transition-all duration-300 group"
+              className="relative flex flex-col rounded-lg overflow-hidden border border-[#dce5ed] bg-white shadow-sm hover:shadow-xl hover:border-[#47634a]/60 transition-all duration-300 group"
             >
               <Link
                 href={`/models/${model.id}`}
@@ -128,7 +131,7 @@ export function HomesAvailableClient({
 
               <div className="p-3.5 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-display font-bold text-[16px] leading-snug text-[#10263c] group-hover:text-[#996909] transition-colors line-clamp-2 min-h-[40px]">
+                  <h3 className="font-display font-bold text-[16px] leading-snug text-[#202b22] group-hover:text-[#47634a] transition-colors line-clamp-2 min-h-[40px]">
                     <Link
                       href={`/models/${model.id}`}
                       className="after:absolute after:inset-0 after:z-10 focus:outline-none"
@@ -138,7 +141,7 @@ export function HomesAvailableClient({
                   </h3>
                   <p className="mt-1.5 text-[12px] text-[#4a5568]">
                     From{" "}
-                    <span className="font-display font-bold text-lg text-[#996909] tracking-tight">
+                    <span className="font-display font-bold text-lg text-[#47634a] tracking-tight">
                       {model.price}
                     </span>
                   </p>
@@ -162,13 +165,13 @@ export function HomesAvailableClient({
                 <div className="mt-3 flex items-center gap-2 relative z-20">
                   <Link
                     href={`/models/${model.id}`}
-                    className="flex-1 inline-flex items-center justify-center py-2 px-2.5 rounded-md bg-gray-100 hover:bg-[#10263c] hover:text-white text-[#10263c] font-display font-semibold text-[13px] transition-colors"
+                    className="flex-1 inline-flex items-center justify-center py-2 px-2.5 rounded-md bg-gray-100 hover:bg-[#202b22] hover:text-white text-[#202b22] font-display font-semibold text-[13px] transition-colors"
                   >
                     View Details
                   </Link>
                   <Link
                     href={`/quote?model=${model.id}`}
-                    className="inline-flex items-center justify-center py-2 px-3 rounded-md bg-[#996909] hover:bg-[#795005] text-white font-display font-semibold text-[13px] transition-colors gap-1"
+                    className="inline-flex items-center justify-center py-2 px-3 rounded-md bg-[#47634a] hover:bg-[#425c44] text-white font-display font-semibold text-[13px] transition-colors gap-1"
                   >
                     <span>Quote</span>
                     <ArrowRight className="w-3 h-3" />

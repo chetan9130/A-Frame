@@ -128,7 +128,7 @@ export default function AdminFloorPlanEditPage() {
   if (loading) {
     return (
       <div className="py-24 text-center text-xs text-[#415a6b] flex flex-col items-center gap-2 font-medium">
-        <Loader2 className="w-8 h-8 animate-spin text-[#996909]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#47634a]" />
         <span>Loading floor plan details...</span>
       </div>
     );
@@ -141,12 +141,12 @@ export default function AdminFloorPlanEditPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/admin/floor-plans"
-            className="p-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#10263c] hover:bg-[#f7f5ef] transition-all shadow-2xs"
+            className="p-2.5 rounded-xl border border-[#cbd8e4] bg-white text-[#202b22] hover:bg-[#f7f5ef] transition-all shadow-2xs"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#10263c] font-serif">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202b22] font-serif">
               {isNew ? "New Floor Plan Kit" : `Edit Blueprint: ${form.title}`}
             </h1>
             <p className="text-xs text-[#415a6b] font-mono mt-0.5">
@@ -159,7 +159,7 @@ export default function AdminFloorPlanEditPage() {
           type="button"
           onClick={handleSubmit}
           disabled={saving}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#996909] hover:bg-[#795005] text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#47634a] hover:bg-[#425c44] text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer disabled:opacity-50"
         >
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           <span>Save Blueprint</span>
@@ -186,13 +186,13 @@ export default function AdminFloorPlanEditPage() {
           <div className="lg:col-span-2 space-y-6">
             {/* Basic Info */}
             <div className="bg-white p-6 rounded-[20px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3 font-mono">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#202b22] border-b border-[#dce5ed] pb-3 font-mono">
                 Blueprint Identity & Categorization
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#10263c] mb-1.5">Title *</label>
+                  <label className="block text-xs font-bold text-[#202b22] mb-1.5">Title *</label>
                   <input
                     type="text"
                     required
@@ -203,41 +203,41 @@ export default function AdminFloorPlanEditPage() {
                       setForm({ ...form, title, slug: form.slug || slug });
                     }}
                     placeholder="e.g. Modern Barnhouse 1200"
-                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-medium focus:bg-white focus:ring-2 focus:ring-[#996909] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-medium focus:bg-white focus:ring-2 focus:ring-[#47634a] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#10263c] mb-1.5">Slug / URL Path *</label>
+                  <label className="block text-xs font-bold text-[#202b22] mb-1.5">Slug / URL Path *</label>
                   <input
                     type="text"
                     required
                     value={form.slug}
                     onChange={(e) => setForm({ ...form, slug: e.target.value })}
                     placeholder="modern-barnhouse-1200"
-                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-mono focus:bg-white focus:ring-2 focus:ring-[#996909] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-mono focus:bg-white focus:ring-2 focus:ring-[#47634a] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-[#10263c] mb-1.5">Tagline</label>
+                  <label className="block text-xs font-bold text-[#202b22] mb-1.5">Tagline</label>
                   <input
                     type="text"
                     value={form.tagline}
                     onChange={(e) => setForm({ ...form, tagline: e.target.value })}
                     placeholder="e.g. Compact 2-Bedroom Minimalist Cabin with Vaulted Ceilings"
-                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-medium focus:bg-white focus:ring-2 focus:ring-[#996909] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-medium focus:bg-white focus:ring-2 focus:ring-[#47634a] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#10263c] mb-1.5">Category</label>
+                  <label className="block text-xs font-bold text-[#202b22] mb-1.5">Category</label>
                   <select
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-bold focus:bg-white focus:ring-2 focus:ring-[#996909] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-bold focus:bg-white focus:ring-2 focus:ring-[#47634a] focus:outline-none"
                   >
                     <option value="Bomb Shelters">Bomb Shelters</option>
                     <option value="Luxury Bunkers">Luxury Bunkers</option>
@@ -252,95 +252,95 @@ export default function AdminFloorPlanEditPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Description</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Description</label>
                 <textarea
                   rows={4}
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder="Architectural overview, inclusions, CAD file deliverables..."
-                  className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-medium focus:bg-white focus:ring-2 focus:ring-[#996909] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-medium focus:bg-white focus:ring-2 focus:ring-[#47634a] focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Specs & Dimensions */}
             <div className="bg-white p-6 rounded-[20px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-[#10263c] border-b border-[#dce5ed] pb-3 font-mono">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#202b22] border-b border-[#dce5ed] pb-3 font-mono">
                 Architectural Dimensions & Specifications
               </h2>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#10263c] mb-1.5">Regular Price ($) *</label>
+                  <label className="block text-xs font-bold text-[#202b22] mb-1.5">Regular Price ($) *</label>
                   <input
                     type="number"
                     required
                     value={form.price}
                     onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-serif font-bold focus:bg-white focus:ring-2 focus:ring-[#996909] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-serif font-bold focus:bg-white focus:ring-2 focus:ring-[#47634a] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#10263c] mb-1.5">Sale Price ($)</label>
+                  <label className="block text-xs font-bold text-[#202b22] mb-1.5">Sale Price ($)</label>
                   <input
                     type="number"
                     value={form.salePrice}
                     onChange={(e) => setForm({ ...form, salePrice: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-serif font-bold focus:bg-white focus:ring-2 focus:ring-[#996909] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-serif font-bold focus:bg-white focus:ring-2 focus:ring-[#47634a] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#10263c] mb-1.5">Square Feet</label>
+                  <label className="block text-xs font-bold text-[#202b22] mb-1.5">Square Feet</label>
                   <input
                     type="number"
                     value={form.squareFeet}
                     onChange={(e) => setForm({ ...form, squareFeet: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-medium focus:bg-white focus:ring-2 focus:ring-[#996909] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-medium focus:bg-white focus:ring-2 focus:ring-[#47634a] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#10263c] mb-1.5">Dimensions</label>
+                  <label className="block text-xs font-bold text-[#202b22] mb-1.5">Dimensions</label>
                   <input
                     type="text"
                     value={form.dimensions}
                     onChange={(e) => setForm({ ...form, dimensions: e.target.value })}
                     placeholder="24x36 ft"
-                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-medium focus:bg-white focus:ring-2 focus:ring-[#996909] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-medium focus:bg-white focus:ring-2 focus:ring-[#47634a] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#10263c] mb-1.5">Bedrooms</label>
+                  <label className="block text-xs font-bold text-[#202b22] mb-1.5">Bedrooms</label>
                   <input
                     type="number"
                     value={form.bedrooms}
                     onChange={(e) => setForm({ ...form, bedrooms: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-medium focus:bg-white focus:ring-2 focus:ring-[#996909] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-medium focus:bg-white focus:ring-2 focus:ring-[#47634a] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#10263c] mb-1.5">Bathrooms</label>
+                  <label className="block text-xs font-bold text-[#202b22] mb-1.5">Bathrooms</label>
                   <input
                     type="number"
                     value={form.bathrooms}
                     onChange={(e) => setForm({ ...form, bathrooms: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-medium focus:bg-white focus:ring-2 focus:ring-[#996909] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-medium focus:bg-white focus:ring-2 focus:ring-[#47634a] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#10263c] mb-1.5">Stories</label>
+                  <label className="block text-xs font-bold text-[#202b22] mb-1.5">Stories</label>
                   <input
                     type="number"
                     value={form.stories}
                     onChange={(e) => setForm({ ...form, stories: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-medium focus:bg-white focus:ring-2 focus:ring-[#996909] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-medium focus:bg-white focus:ring-2 focus:ring-[#47634a] focus:outline-none"
                   />
                 </div>
               </div>
@@ -350,7 +350,7 @@ export default function AdminFloorPlanEditPage() {
           {/* Right 1 Col: Visuals & Package Upload */}
           <div className="space-y-6">
             <div className="bg-white p-6 rounded-[20px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-5">
-              <h3 className="text-xs font-bold text-[#10263c] uppercase tracking-wider border-b border-[#dce5ed] pb-3 font-mono">
+              <h3 className="text-xs font-bold text-[#202b22] uppercase tracking-wider border-b border-[#dce5ed] pb-3 font-mono">
                 Visual Assets & Blueprints
               </h3>
 
@@ -385,16 +385,16 @@ export default function AdminFloorPlanEditPage() {
 
             {/* Status & Featured */}
             <div className="bg-white p-6 rounded-[20px] border border-[#dce5ed] shadow-[0_12px_35px_rgba(16,38,60,0.04)] space-y-4">
-              <h3 className="text-xs font-bold text-[#10263c] uppercase tracking-wider border-b border-[#dce5ed] pb-3 font-mono">
+              <h3 className="text-xs font-bold text-[#202b22] uppercase tracking-wider border-b border-[#dce5ed] pb-3 font-mono">
                 Publish Status
               </h3>
 
               <div>
-                <label className="block text-xs font-bold text-[#10263c] mb-1.5">Visibility</label>
+                <label className="block text-xs font-bold text-[#202b22] mb-1.5">Visibility</label>
                 <select
                   value={form.status}
                   onChange={(e) => setForm({ ...form, status: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#10263c] font-bold focus:bg-white focus:ring-2 focus:ring-[#996909]"
+                  className="w-full px-3.5 py-2.5 bg-[#f7f5ef] border border-[#cbd8e4] rounded-xl text-xs text-[#202b22] font-bold focus:bg-white focus:ring-2 focus:ring-[#47634a]"
                 >
                   <option value="PUBLISHED">Published (Live in Blueprint Store)</option>
                   <option value="DRAFT">Draft</option>
@@ -407,9 +407,9 @@ export default function AdminFloorPlanEditPage() {
                   type="checkbox"
                   checked={form.isFeatured}
                   onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })}
-                  className="w-4 h-4 text-[#996909] rounded-sm focus:ring-[#996909]"
+                  className="w-4 h-4 text-[#47634a] rounded-sm focus:ring-[#47634a]"
                 />
-                <span className="text-xs font-bold text-[#10263c]">Feature in Homepage Carousel</span>
+                <span className="text-xs font-bold text-[#202b22]">Feature in Homepage Carousel</span>
               </label>
             </div>
           </div>

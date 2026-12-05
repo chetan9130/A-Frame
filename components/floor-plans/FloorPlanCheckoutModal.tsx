@@ -80,9 +80,9 @@ export function FloorPlanCheckoutModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fadeIn">
       <div className="bg-white rounded-3xl shadow-2xl border border-gray-200 max-w-xl w-full overflow-hidden flex flex-col max-h-[92vh] animate-scaleUp">
         {/* Modal Header */}
-        <div className="bg-[#10263c] text-white p-6 relative flex items-center justify-between border-b border-[#2a2d31]">
+        <div className="bg-[#202b22] text-white p-6 relative flex items-center justify-between border-b border-[#2a2d31]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#996909] flex items-center justify-center text-white font-bold shrink-0 shadow-md shadow-red-600/30">
+            <div className="w-10 h-10 rounded-xl bg-[#47634a] flex items-center justify-center text-white font-bold shrink-0 shadow-md shadow-red-600/30">
               <Download className="w-5 h-5" />
             </div>
             <div>
@@ -118,10 +118,10 @@ export function FloorPlanCheckoutModal({
               />
             </div>
             <div className="flex-1 min-w-0">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#996909] font-mono">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#47634a] font-mono">
                 {plan.category || "Bomb Shelters"}
               </span>
-              <h3 className="font-sans font-black text-base text-[#10263c] truncate">
+              <h3 className="font-sans font-black text-base text-[#202b22] truncate">
                 {plan.title || plan.name}
               </h3>
               <p className="text-xs text-gray-500 truncate">
@@ -129,7 +129,7 @@ export function FloorPlanCheckoutModal({
               </p>
             </div>
             <div className="text-right shrink-0">
-              <div className="text-lg font-black text-[#10263c]">${displayPrice}</div>
+              <div className="text-lg font-black text-[#202b22]">${displayPrice}</div>
               {plan.salePrice && (
                 <div className="text-xs line-through text-gray-400">${originalPrice}</div>
               )}
@@ -155,7 +155,7 @@ export function FloorPlanCheckoutModal({
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. John Miller"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-red-600/20 focus:border-[#996909] outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-red-600/20 focus:border-[#47634a] outline-none"
                   />
                 </div>
 
@@ -169,7 +169,7 @@ export function FloorPlanCheckoutModal({
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="john@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-red-600/20 focus:border-[#996909] outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-red-600/20 focus:border-[#47634a] outline-none"
                   />
                 </div>
 
@@ -182,7 +182,7 @@ export function FloorPlanCheckoutModal({
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="(555) 000-0000"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-red-600/20 focus:border-[#996909] outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-red-600/20 focus:border-[#47634a] outline-none"
                   />
                 </div>
 
@@ -195,7 +195,7 @@ export function FloorPlanCheckoutModal({
                     value={formData.zip}
                     onChange={(e) => setFormData({ ...formData, zip: e.target.value })}
                     placeholder="e.g. 80424"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-red-600/20 focus:border-[#996909] outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-red-600/20 focus:border-[#47634a] outline-none"
                   />
                 </div>
               </div>
@@ -207,7 +207,7 @@ export function FloorPlanCheckoutModal({
                   <span>No payment is taken now. Our team will follow up to complete your order.</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#996909] shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#47634a] shrink-0" />
                   <span>Full CAD DWG layers, stamped PDF elevations &amp; structural schedule</span>
                 </div>
               </div>
@@ -234,7 +234,7 @@ export function FloorPlanCheckoutModal({
               </div>
 
               <div>
-                <h3 className="font-sans font-black text-2xl text-[#10263c]">
+                <h3 className="font-sans font-black text-2xl text-[#202b22]">
                   Request Received
                 </h3>
                 <p className="text-xs text-gray-500 mt-1">
@@ -250,7 +250,7 @@ export function FloorPlanCheckoutModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full py-3 px-6 rounded-2xl bg-[#10263c] hover:bg-black text-white font-bold text-xs transition-colors cursor-pointer"
+                className="w-full py-3 px-6 rounded-2xl bg-[#202b22] hover:bg-black text-white font-bold text-xs transition-colors cursor-pointer"
               >
                 Done
               </button>

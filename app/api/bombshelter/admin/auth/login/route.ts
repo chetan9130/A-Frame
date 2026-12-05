@@ -123,7 +123,7 @@ export async function POST(request: NextRequest) {
     if (twoFactorUser) authenticatedUser = {
       id: twoFactorUser.id,
       email: twoFactorUser.email,
-      name: twoFactorUser.name || "Amish Made Homes Administrator",
+      name: twoFactorUser.name || "A Frame Administrator",
       role: String(twoFactorUser.role || "").toUpperCase(),
     };
 
@@ -152,7 +152,7 @@ export async function POST(request: NextRequest) {
         authenticatedUser = {
           id: "bs-admin-root",
           email: normalizedEmail,
-          name: "Amish Made Homes Admin",
+          name: "A Frame Admin",
           role: "BOMBSHELTERS_ADMIN",
         };
       }
@@ -197,7 +197,7 @@ export async function POST(request: NextRequest) {
       success: true,
       user: authenticatedUser,
       token,
-      message: "Amish Made Homes Admin authentication successful.",
+      message: "A Frame Admin authentication successful.",
     });
 
     response.cookies.set("bombshelters_admin_session", token, {

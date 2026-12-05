@@ -36,7 +36,7 @@ export function RichHtmlContent({
 
   return (
     <div
-      className={`prose max-w-none text-gray-700 leading-relaxed text-sm sm:text-base prose-headings:font-display prose-headings:text-[#10263c] prose-strong:text-[#10263c] prose-a:text-[#996909] hover:prose-a:underline ${className}`}
+      className={`prose max-w-none text-gray-700 leading-relaxed text-sm sm:text-base prose-headings:font-display prose-headings:text-[#202b22] prose-strong:text-[#202b22] prose-a:text-[#47634a] hover:prose-a:underline ${className}`}
       dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
     />
   );

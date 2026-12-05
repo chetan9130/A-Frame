@@ -24,7 +24,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const res = RESOURCES.find((r) => r.slug === params.slug);
-  if (!res) return { title: "Resource Not Found | Amish Made Homes" };
+  if (!res) return { title: "Resource Not Found | A Frame" };
 
   return {
     title: `${res.title} | Technical Documentation`,
@@ -50,37 +50,37 @@ export default function ResourceDetailPage({ params }: PageProps) {
         ]}
       />
 
-      <section className="bg-paper text-[#10263c] py-16">
+      <section className="bg-paper text-[#202b22] py-16">
         <div className="site-container max-w-4xl">
           <div className="p-8 sm:p-12 rounded-2xl bg-gray-50 border border-gray-200 space-y-6">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#996909]">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#47634a]">
               <FileText className="w-4 h-4" />
               <span>{res.fileType} • {res.fileSize}</span>
             </div>
 
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-[#10263c]">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-[#202b22]">
               Document Overview &amp; Abstract
             </h2>
 
             <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-              {res.description} This publication has been released by the Amish Made Homes Technical Advisory Board for certified contractors, site excavation crews, and private homeowners seeking compliance with international structural defense codes.
+              {res.description} This publication has been released by the A Frame Technical Advisory Board for certified contractors, site excavation crews, and private homeowners seeking compliance with international structural defense codes.
             </p>
 
             <div className="p-6 rounded-xl bg-white border border-gray-200 space-y-3">
-              <h4 className="font-display font-bold text-sm uppercase text-[#10263c]">
+              <h4 className="font-display font-bold text-sm uppercase text-[#202b22]">
                 Document Contents Include:
               </h4>
               <div className="space-y-2 text-xs sm:text-sm text-gray-700">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#996909]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#47634a]" />
                   <span>Certified formulas for structural overpressure load calculation</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#996909]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#47634a]" />
                   <span>Soil bearing tables and water table ballast calculations</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#996909]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#47634a]" />
                   <span>Permitting checklists and county inspection preparation steps</span>
                 </div>
               </div>
