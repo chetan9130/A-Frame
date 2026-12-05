@@ -14,9 +14,9 @@
 .utilityLinks svg {color:#e9d5ab}
 .account svg {color:var(--af-pine)}
 .utilityLinks a:hover,.utilityLinks button:hover,.reviews:hover {color:white;text-decoration:underline}
-.mainRow {display:grid;grid-template-columns:minmax(170px,1fr) minmax(230px,720px) minmax(max-content,.8fr);align-items:center;gap:clamp(15px,2.25vw,44px);min-height:105px}
+.mainRow {display:grid;grid-template-columns:minmax(220px,1fr) minmax(230px,720px) minmax(max-content,.8fr);align-items:center;gap:clamp(15px,2.25vw,44px);min-height:105px}
 .brand {justify-self:start}
-.brand img {width:clamp(152px,14vw,240px);height:auto}
+.brand img {width:clamp(210px,19vw,310px);height:auto}
 .search {width:100%;gap:12px;border:1px solid #cfd8cd;background:#f2f3ef;border-radius:30px;padding:6px 7px 6px 17px;color:#677466}
 .search:focus-within {border-color:#8e98a4}
 .search input {flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--af-ink);font-size:16px}
@@ -59,7 +59,7 @@
   .reviews svg {width:11px;height:11px}
   .utilityLinks,.account,.categories,.desktopMore {display:none}
   .mainRow {display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:12px;min-height:0}
-  .brand img {width:145px}
+  .brand img {width:195px}
   .actions {gap:3px}
   .quote {min-height:37px;border-radius:10px;padding-inline:12px;font-size:13px}
   .bag {padding:8px}
@@ -73,7 +73,7 @@
 }
 
 @media(max-width:360px){
-  .brand img {width:125px}
+  .brand img {width:165px}
   .actions .bag {padding:5px}
   .quote {padding-inline:9px}
 }
