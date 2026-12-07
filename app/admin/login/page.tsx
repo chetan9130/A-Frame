@@ -148,7 +148,7 @@ function LoginForm() {
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#47634a]" />
           <div>
             <span className="font-bold block text-red-950">Authentication Required</span>
-            <span>Please sign in to access the protected A Frame dashboard.</span>
+            <span>Please sign in to access the protected A Frames dashboard.</span>
           </div>
         </div>
       )}
@@ -324,7 +324,7 @@ function LoginForm() {
           className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-[#47634a] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Return to A Frame</span>
+          <span>Return to A Frames</span>
         </Link>
       </div>
     </div>
@@ -348,10 +348,10 @@ export default function AdminLoginPage() {
       <header className="relative z-20 wrap py-3 sm:py-4 flex items-center justify-between shrink-0">
         <Link href="/" className="flex items-center gap-3 group">
           <Image
-            src="/images/a-frame/wordmark.svg"
-            alt="A Frame Logo"
-            width={360}
-            height={82}
+            src="/images/a-frame/logo.png"
+            alt="A Frames Logo"
+            width={2117}
+            height={435}
             className="h-12 sm:h-14 md:h-16 w-auto object-contain hover:opacity-90 transition-opacity"
             priority
             unoptimized
@@ -376,7 +376,7 @@ export default function AdminLoginPage() {
           <div className="lg:col-span-6 space-y-4 hidden lg:block pr-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf8ec] border border-[#e7d4a5] text-[#47634a] text-xs font-bold font-mono">
               <ShieldAlert className="w-3.5 h-3.5 text-[#47634a]" />
-              <span>A Frame Executive Command</span>
+              <span>A Frames Executive Command</span>
             </div>
 
             <h1 className="text-2xl xl:text-3xl font-black text-[#202b22] tracking-tight leading-snug font-display">
@@ -434,7 +434,7 @@ export default function AdminLoginPage() {
       <footer className="relative z-20 border-t border-gray-200/80 py-2.5 bg-white/90 backdrop-blur-xs shrink-0">
         <div className="wrap flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-gray-500">
           <div>
-            © {new Date().getFullYear()} A Frame Inc. All rights reserved. Store Management.
+            © {new Date().getFullYear()} A Frames Inc. All rights reserved. Store Management.
           </div>
           <div className="flex items-center gap-3">
             <span className="hover:text-gray-700 transition-colors">SSL 256-Bit</span>

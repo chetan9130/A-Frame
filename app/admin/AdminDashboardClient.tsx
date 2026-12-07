@@ -202,7 +202,7 @@ export default function AdminDashboardClient() {
         <div className="space-y-2.5 relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#f0c25d]/30 text-[#f4c653] text-[11px] font-mono font-bold uppercase tracking-widest backdrop-blur-xs">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>A Frame CMS • Executive Control Center</span>
+            <span>A Frames CMS • Executive Control Center</span>
           </div>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white font-serif">
             Executive Command Center

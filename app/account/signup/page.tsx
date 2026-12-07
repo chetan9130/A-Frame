@@ -119,10 +119,10 @@ function CustomerSignupForm() {
       <div className="text-center space-y-3">
         <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
           <Image
-            src="/images/a-frame/wordmark.svg"
-            alt="A Frame"
-            width={400}
-            height={91}
+            src="/images/a-frame/logo.png"
+            alt="A Frames"
+            width={2117}
+            height={435}
             className="h-14 sm:h-16 w-auto mx-auto object-contain"
             priority
           />
@@ -272,7 +272,7 @@ function CustomerSignupForm() {
             className="mt-1 rounded border-gray-300 text-[#47634a] focus:ring-[#47634a] cursor-pointer"
           />
           <label htmlFor="terms" className="text-xs text-gray-600 cursor-pointer">
-            I agree to A Frame{" "}
+            I agree to A Frames{" "}
             <Link href="/terms-of-service" className="text-[#47634a] font-semibold hover:underline">
               Terms of Service
             </Link>{" "}

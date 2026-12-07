@@ -21,13 +21,13 @@ export function AffordableHousesSection({
     >
       <div className="site-container">
         <SectionHeading
-          title="A Frame"
+          title="A Frames"
           highlight="Available Right Now"
           subtitle="Budget-friendly house kits, low-cost modular residences, and value-engineered homes ready for nationwide delivery."
           linkLabel={
             totalAffordableCount > 0
-              ? `View All A Frame (${totalAffordableCount.toLocaleString("en-US")})`
-              : "View All A Frame"
+              ? `View All A Frames (${totalAffordableCount.toLocaleString("en-US")})`
+              : "View All A Frames"
           }
           linkHref="/house-kits"
         />

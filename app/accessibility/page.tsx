@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { SubPageHeader } from "@/components/ui/SubPageHeader";
 
 export const metadata: Metadata = {
-  title: "Accessibility Statement | A Frame",
+  title: "Accessibility Statement | A Frames",
   description: "Our ongoing commitment to digital accessibility, ADA conformance, and inclusive web standards for all users.",
 };
 
@@ -14,7 +14,7 @@ export default function AccessibilityPage() {
         badge="DIGITAL INCLUSION"
         title="ACCESSIBILITY"
         highlight="STATEMENT"
-        description="A Frame is committed to digital accessibility and ensuring our website is usable for all individuals, including people with disabilities."
+        description="A Frames is committed to digital accessibility and ensuring our website is usable for all individuals, including people with disabilities."
         breadcrumbs={[{ label: "Accessibility" }]}
       />
 

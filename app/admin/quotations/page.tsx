@@ -82,7 +82,7 @@ export default function AdminQuotationsPage() {
         "Estimated Cost": quote.estimated_amount ?? quote.estimatedAmount ?? "",
         Status: quote.status || "PENDING",
         Timeline: quote.timeline || "",
-        Source: currentBrandName(quote.source || "A Frame"),
+        Source: currentBrandName(quote.source || "A Frames"),
         "Submitted Date": quote.created_at || quote.createdAt || "",
         "Assigned To": quote.assigned_to || quote.assignedTo || "",
         "Follow-up Date": quote.follow_up_date || quote.followUpDate || "",

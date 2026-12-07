@@ -6,7 +6,7 @@ import { getProductsByCategory } from "@/lib/productStore";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Modular Storage Buildings & Garages | A Frame",
+  title: "Modular Storage Buildings & Garages | A Frames",
   description:
     "Durable Amish-built modular storage buildings, garages, workshops, and utility sheds delivered nationwide.",
 };

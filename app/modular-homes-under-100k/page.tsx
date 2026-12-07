@@ -6,9 +6,9 @@ import { getProductsByCategory } from "@/lib/productStore";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Homes & Cabins Under $100k | A Frame",
+  title: "Homes & Cabins Under $100k | A Frames",
   description:
-    "Explore A Frame, tiny homes, house kits, and compact modular homes priced under $100,000 with factory-direct savings and financing.",
+    "Explore A Frames, tiny homes, house kits, and compact modular homes priced under $100,000 with factory-direct savings and financing.",
 };
 
 export default async function ModularHomesUnder100kPage() {
@@ -19,7 +19,7 @@ export default async function ModularHomesUnder100kPage() {
       badge="MORE POSSIBILITIES FOR YOUR BUDGET"
       title="Homes & Cabins"
       highlight="UNDER $100K"
-      description="Explore compact homes, A Frame, tiny homes, and house kits with listed prices under $100,000. Contact our team for a complete project estimate."
+      description="Explore compact homes, A Frames, tiny homes, and house kits with listed prices under $100,000. Contact our team for a complete project estimate."
       categoryKey="Modular Homes Under $100k"
       products={products}
       breadcrumbs={[{ label: "Homes Under $100k" }]}

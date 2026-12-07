@@ -45,13 +45,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     .join(" ");
 
   return {
-    title: page?.seo_title || page?.seoTitle || `${page?.title || fallbackTitle} | A Frame`,
+    title: page?.seo_title || page?.seoTitle || `${page?.title || fallbackTitle} | A Frames`,
     description:
       page?.seo_description ||
       page?.meta_description ||
       page?.metaDescription ||
       page?.subtitle ||
-      "Official documentation and architectural guidelines from A Frame.",
+      "Official documentation and architectural guidelines from A Frames.",
   };
 }
 
@@ -66,7 +66,7 @@ export default async function DynamicCmsPage({ params }: PageProps) {
       .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
       .join(" ");
   const description =
-    page?.subtitle || "Official documentation and architectural guidelines from A Frame.";
+    page?.subtitle || "Official documentation and architectural guidelines from A Frames.";
   const htmlContent = sanitizeRichHtml(page?.body_html || page?.content || "");
 
   return (
@@ -91,7 +91,7 @@ export default async function DynamicCmsPage({ params }: PageProps) {
               />
             ) : (
               <p className="text-sm text-gray-700 leading-relaxed">
-                A Frame designs, builds, and delivers modular homes, prefab cabins, tiny homes, barndominiums, and house kits across the United States. For personalized assistance, contact our team directly at 812-595-4033.
+                A Frames designs, builds, and delivers modular homes, prefab cabins, tiny homes, barndominiums, and house kits across the United States. For personalized assistance, contact our team directly at 812-595-4033.
               </p>
             )}
           </div>

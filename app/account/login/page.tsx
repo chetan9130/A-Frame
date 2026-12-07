@@ -88,10 +88,10 @@ function CustomerLoginForm() {
       <div className="text-center space-y-3">
         <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
           <Image
-            src="/images/a-frame/wordmark.svg"
-            alt="A Frame"
-            width={400}
-            height={91}
+            src="/images/a-frame/logo.png"
+            alt="A Frames"
+            width={2117}
+            height={435}
             className="h-14 sm:h-16 w-auto mx-auto object-contain"
             priority
           />

@@ -312,7 +312,7 @@ export default function AdminSettingsPage() {
               type="text"
               value={settings.companyName || ""}
               onChange={(e) => setSettings({ ...settings, companyName: e.target.value })}
-              placeholder="e.g. A Frame"
+              placeholder="e.g. A Frames"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#202b22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a] font-medium"
             />
           </div>
@@ -542,7 +542,7 @@ export default function AdminSettingsPage() {
               rows={3}
               value={settings.footerText || ""}
               onChange={(e) => setSettings({ ...settings, footerText: e.target.value })}
-              placeholder="A Frame leads the American prefabricated housing movement..."
+              placeholder="A Frames leads the American prefabricated housing movement..."
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#202b22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a] font-medium leading-relaxed"
             />
             <p className="text-[11px] text-[#415a6b] mt-1">Appears underneath the brand logo in the website footer.</p>
@@ -596,7 +596,7 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.defaultSeoTitle || ""}
                 onChange={(e) => setSettings({ ...settings, defaultSeoTitle: e.target.value })}
-                placeholder="A Frame | Modern Homes. A Smarter Way to Build."
+                placeholder="A Frames | Modern Homes. A Smarter Way to Build."
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f7f5ef] text-xs text-[#202b22] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#47634a] font-medium"
               />
             </div>

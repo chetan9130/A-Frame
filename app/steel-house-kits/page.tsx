@@ -7,10 +7,10 @@ import { getProductsByCategory } from "@/lib/productStore";
 const config = CATALOG_CATEGORIES["steel-house-kits"];
 
 export const metadata: Metadata = {
-  title: config?.metaTitle || "Steel House Kits (Installed) | A Frame",
+  title: config?.metaTitle || "Steel House Kits (Installed) | A Frames",
   description:
     config?.metaDescription ||
-    "Explore engineered steel house kits with nationwide delivery and installation options from A Frame.",
+    "Explore engineered steel house kits with nationwide delivery and installation options from A Frames.",
 };
 
 export const dynamic = "force-dynamic";

@@ -15,7 +15,7 @@ export const RESOURCES: ResourceItem[] = [
     fileType: "PDF Guide",
     fileSize: "4.8 MB",
     description:
-      "Complete homeowner guide to lot grading, gravel pads, concrete slabs, crawlspaces, and utility hookups for modular homes and A Frame.",
+      "Complete homeowner guide to lot grading, gravel pads, concrete slabs, crawlspaces, and utility hookups for modular homes and A Frames.",
   },
   {
     slug: "delivery-crane-checklist",
@@ -33,7 +33,7 @@ export const RESOURCES: ResourceItem[] = [
     fileType: "Specification Sheet",
     fileSize: "2.1 MB",
     description:
-      "Overview of A Frame structural framing standards, R-value insulation packages, metal roofing options, and four-season comfort.",
+      "Overview of A Frames structural framing standards, R-value insulation packages, metal roofing options, and four-season comfort.",
   },
   {
     slug: "permitting-zoning-guide",

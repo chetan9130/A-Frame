@@ -3,7 +3,7 @@ import { SubPageHeader } from "@/components/ui/SubPageHeader";
 
 export const metadata = {
   title: "Customer Reviews",
-  description: "Read customer experiences with A Frame.",
+  description: "Read customer experiences with A Frames.",
 };
 
 export default function ReviewsPage() {

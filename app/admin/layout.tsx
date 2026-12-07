@@ -68,8 +68,8 @@ function getStoredLastActivity(): number {
 }
 
 function getAdminPageTitle(pathname: string): string {
-  if (!pathname || pathname === "/admin") return "Admin Dashboard | A Frame";
-  if (pathname === "/admin/login") return "Admin Sign In | A Frame";
+  if (!pathname || pathname === "/admin") return "Admin Dashboard | A Frames";
+  if (pathname === "/admin/login") return "Admin Sign In | A Frames";
   if (pathname === "/admin/products") return "Home Models Catalog | Admin Dashboard";
   if (pathname === "/admin/products/new") return "New Home Model | Admin Dashboard";
   if (pathname.startsWith("/admin/products/")) return "Edit Home Model | Admin Dashboard";
@@ -105,7 +105,7 @@ function getAdminPageTitle(pathname: string): string {
   if (pathname === "/admin/users") return "Clearance Users & Roles | Admin Dashboard";
   if (pathname === "/admin/security") return "Security & DEFCON Lockout | Admin Dashboard";
   if (pathname === "/admin/logs") return "Activity Audit Logs | Admin Dashboard";
-  return "A Frame Admin";
+  return "A Frames Admin";
 }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -403,7 +403,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <div className="fixed inset-0 w-screen h-screen bg-[#f7f5ef] flex flex-col text-[#202b22] font-sans selection:bg-[#47634a] selection:text-white overflow-hidden z-10 antialiased">
-      {/* Imminent Expiration Warning Banner (A Frame Gold & Navy) */}
+      {/* Imminent Expiration Warning Banner (A Frames Gold & Navy) */}
       {isExpiringSoon && (
         <div className="bg-[#47634a] text-white px-4 py-2 text-xs font-black flex items-center justify-between shadow-md shrink-0 z-50 animate-pulse">
           <div className="flex items-center gap-2">
@@ -442,11 +442,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <Link href="/admin" className="flex items-center gap-3 group">
               <div className="bg-white px-3.5 py-2 rounded-xl border border-[#f0c25d]/40 shadow-xs group-hover:scale-102 transition-transform">
                 <Image
-                  src="/images/a-frame/wordmark.svg"
-                  alt="A Frame Admin"
-                  width={220}
-                  height={50}
-                  className="h-10 sm:h-11 w-auto object-contain"
+                  src="/images/a-frame/logo.png"
+                  alt="A Frames Admin"
+                  width={2117}
+                  height={435}
+                  className="h-auto w-[190px] object-contain"
                   priority
                   unoptimized
                 />

@@ -7,8 +7,8 @@ import { getProductsByCategory } from "@/lib/productStore";
 const config = CATALOG_CATEGORIES["tiny-homes"];
 
 export const metadata: Metadata = {
-  title: config?.metaTitle || "tiny-homes | A Frame",
-  description: config?.metaDescription || "Engineered steel structures and shelters by A Frame.",
+  title: config?.metaTitle || "tiny-homes | A Frames",
+  description: config?.metaDescription || "Engineered steel structures and shelters by A Frames.",
 };
 
 export default async function TinyHomesPage() {

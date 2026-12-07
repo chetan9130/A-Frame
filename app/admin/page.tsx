@@ -4,8 +4,8 @@ import AdminDashboardClient from "./AdminDashboardClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Command Center | A Frame Admin",
-  description: "A Frame executive management console.",
+  title: "Command Center | A Frames Admin",
+  description: "A Frames executive management console.",
   robots: {
     index: false,
     follow: false,

@@ -37,7 +37,7 @@ const SOCIAL_LINKS = [
     name: "X (Twitter)",
     color: "bg-[#0f1419] hover:bg-black text-white",
     getUrl: (url: string, title: string) =>
-      `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(`Check out ${title} on A Frame`)}`,
+      `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(`Check out ${title} on A Frames`)}`,
   },
   {
     name: "LinkedIn",
@@ -184,7 +184,7 @@ export function ShareButton({
                     </a>
                   ))}
                   <a
-                    href={`mailto:?subject=${encodeURIComponent(`Check out: ${item.title}`)}&body=${encodeURIComponent(`Hi,\n\nI thought you might be interested in the ${item.title} on A Frame:\n\n${currentUrl}\n\nEngineered steel underground shelters and fortified cabins.`)}`}
+                    href={`mailto:?subject=${encodeURIComponent(`Check out: ${item.title}`)}&body=${encodeURIComponent(`Hi,\n\nI thought you might be interested in the ${item.title} on A Frames:\n\n${currentUrl}\n\nEngineered steel underground shelters and fortified cabins.`)}`}
                     className="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-gray-700 hover:bg-gray-800 text-white text-xs font-semibold col-span-2 transition-all"
                   >
                     <Mail className="w-4 h-4" />

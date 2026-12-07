@@ -20,7 +20,7 @@ import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "How It Works: From Browsing to Your New Home | A Frame",
+  title: "How It Works: From Browsing to Your New Home | A Frames",
   description:
     "Explore five steps to planning your home: browse models, discuss options, request an estimate, and plan delivery and setup.",
 };
@@ -164,7 +164,7 @@ export default function HowItWorksPage() {
                   Guaranteed Structural Integrity
                 </h4>
                 <p className="text-xs text-gray-400 mt-0.5">
-                  Every A Frame home comes with a structural warranty and factory quality inspection.
+                  Every A Frames home comes with a structural warranty and factory quality inspection.
                 </p>
               </div>
             </div>

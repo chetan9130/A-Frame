@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { SubPageHeader } from "@/components/ui/SubPageHeader";
 
 export const metadata: Metadata = {
-  title: "Lifetime Structural Warranty & Protection | A Frame",
+  title: "Lifetime Structural Warranty & Protection | A Frames",
   description: "Comprehensive details on our Lifetime Structural Steel Warranty, 100-year subterranean corrosion protection, and equipment coverage.",
 };
 
@@ -24,7 +24,7 @@ export default function WarrantyPage() {
 
           <h3 className="font-display font-bold text-xl uppercase text-[#202b22]">1. Lifetime Structural Steel Shell Warranty</h3>
           <p>
-            A Frame warrants the structural steel shell and welded seams of all subterranean bunkers and steel residences against structural collapse, seam separation, or catastrophic failure for the lifetime of the original property installation.
+            A Frames warrants the structural steel shell and welded seams of all subterranean bunkers and steel residences against structural collapse, seam separation, or catastrophic failure for the lifetime of the original property installation.
           </p>
 
           <h3 className="font-display font-bold text-xl uppercase text-[#202b22]">2. 100-Year Subterranean Corrosion Protection</h3>

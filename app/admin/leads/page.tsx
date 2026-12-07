@@ -187,7 +187,7 @@ export default function AdminLeadsPage() {
         Location: lead.location || "",
         ZIP: lead.zip || "",
         "Inquiry Details": lead.enquiry_details || lead.enquiryDetails || lead.message || "",
-        "Intake Source": currentBrandName(lead.source || "A Frame"),
+        "Intake Source": currentBrandName(lead.source || "A Frames"),
         Status: lead.status || "NEW",
         "Date Received": lead.created_at || lead.createdAt || "",
         Notes: lead.notes || "",
@@ -508,7 +508,7 @@ export default function AdminLeadsPage() {
                       </td>
                       <td className="py-4 px-5 whitespace-nowrap">
                         <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-md bg-[#f7f5ef] border border-[#cbd8e4] text-[#202b22] font-mono text-[10px] font-bold">
-                          {currentBrandName(lead.source || "A Frame")}
+                          {currentBrandName(lead.source || "A Frames")}
                         </span>
                       </td>
                       <td className="py-4 px-5">
@@ -626,7 +626,7 @@ export default function AdminLeadsPage() {
               </div>
               <div>
                 <span className="text-[#415a6b] block font-mono text-[10px] uppercase">Intake Source</span>
-                <span className="font-mono font-bold text-[#202b22]">{currentBrandName(selectedLead.source || "A Frame")}</span>
+                <span className="font-mono font-bold text-[#202b22]">{currentBrandName(selectedLead.source || "A Frames")}</span>
               </div>
               {selectedLead.project_type && (
                 <div>

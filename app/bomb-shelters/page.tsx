@@ -7,7 +7,7 @@ import { getProductsByCategory } from "@/lib/productStore";
 const config = CATALOG_CATEGORIES["bomb-shelters"];
 
 export const metadata: Metadata = {
-  title: config?.metaTitle || "Underground Bomb Shelters & Survival Bunkers | A Frame",
+  title: config?.metaTitle || "Underground Bomb Shelters & Survival Bunkers | A Frames",
   description: config?.metaDescription || "Engineered underground bomb shelters, blast bunkers, and fortified safe rooms.",
 };
 

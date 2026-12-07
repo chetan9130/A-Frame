@@ -7,8 +7,8 @@ import { getProductsByCategory } from "@/lib/productStore";
 const config = CATALOG_CATEGORIES["park-models"];
 
 export const metadata: Metadata = {
-  title: config?.metaTitle || "park-models | A Frame",
-  description: config?.metaDescription || "Engineered steel structures and shelters by A Frame.",
+  title: config?.metaTitle || "park-models | A Frames",
+  description: config?.metaDescription || "Engineered steel structures and shelters by A Frames.",
 };
 
 export default async function ParkModelsPage() {

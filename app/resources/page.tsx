@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { RESOURCES } from "@/data/resources";
 
 export const metadata: Metadata = {
-  title: "Engineering Resources & Buyer Guides | A Frame",
+  title: "Engineering Resources & Buyer Guides | A Frames",
   description:
     "Download technical guides, subterranean soil evaluation checklists, Swiss NBC maintenance manuals, and FEMA storm shelter standards.",
 };

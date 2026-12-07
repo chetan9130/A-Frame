@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
               },
             ],
             attribution: {
-              source: "A Frame",
+              source: "A Frames",
               lead_id: lead.id,
               plan_slug: v.plan_slug || "",
             },

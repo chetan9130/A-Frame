@@ -159,7 +159,7 @@ export default function ContactPage() {
                     </div>
                     <h4 className="font-display font-bold text-lg">Inquiry Successfully Received</h4>
                     <p className="text-xs sm:text-sm text-green-800 max-w-md mx-auto">
-                      Thank you for contacting A Frame. Your inquiry has been routed to our structural engineering department. An advisor will contact you shortly.
+                      Thank you for contacting A Frames. Your inquiry has been routed to our structural engineering department. An advisor will contact you shortly.
                     </p>
                     <Button
                       onClick={() => {

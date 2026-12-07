@@ -18,9 +18,9 @@ import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Pricing & Packages: Modular Homes & Cabins | A Frame",
+  title: "Pricing & Packages: Modular Homes & Cabins | A Frames",
   description:
-    "Explore transparent factory-direct pricing tiers for A Frame, modular homes, tiny homes, barndominiums, and house kits.",
+    "Explore transparent factory-direct pricing tiers for A Frames, modular homes, tiny homes, barndominiums, and house kits.",
 };
 
 export default function PricingPage() {
@@ -44,7 +44,7 @@ export default function PricingPage() {
       popular: false,
     },
     {
-      name: "A Frame",
+      name: "A Frames",
       price: "$59,900",
       period: "Most popular tier",
       badge: "SIGNATURE SERIES",

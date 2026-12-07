@@ -1,6 +1,6 @@
 /** Customer-facing identity; legacy API namespaces and service URLs stay unchanged. */
-export const BRAND_NAME = "A Frame";
-export const BRAND_LOGO = "/images/a-frame/wordmark.svg";
+export const BRAND_NAME = "A Frames";
+export const BRAND_LOGO = "/images/a-frame/logo.png";
 export const BRAND_DESCRIPTION = "Discover A-frame homes, modular homes, prefab homes, tiny homes, cabins, and house kits. Explore models, compare layouts, and plan your next home.";
 
 export function currentBrandName(value: string): string {

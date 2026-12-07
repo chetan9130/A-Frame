@@ -161,7 +161,7 @@ export default function AdminHeaderSettingsPage() {
 
           <ImageUpload
             label="Header Brand Logo"
-            value={settings?.logoUrl || "/images/a-frame/wordmark.svg"}
+            value={settings?.logoUrl || "/images/a-frame/logo.png"}
             onChange={(url) => setSettings({ ...settings, logoUrl: url })}
             folder="branding"
             aspectRatio="logo"

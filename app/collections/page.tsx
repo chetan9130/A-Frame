@@ -12,9 +12,9 @@ import { getBombShelterCollections } from "@/lib/collectionsStore";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Curated Home, Cabin & House Kit Collections | A Frame",
+  title: "Curated Home, Cabin & House Kit Collections | A Frames",
   description:
-    "Browse curated collections of budget-friendly house kits, modular homes, prefab homes, A Frame, barndominiums, tiny homes, park models, and ADUs.",
+    "Browse curated collections of budget-friendly house kits, modular homes, prefab homes, A Frames, barndominiums, tiny homes, park models, and ADUs.",
 };
 
 export default async function CollectionsPage() {

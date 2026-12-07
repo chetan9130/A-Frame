@@ -3,8 +3,8 @@ import { Metadata } from "next";
 import { SubPageHeader } from "@/components/ui/SubPageHeader";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy & Discretion Guarantee | A Frame",
-  description: "Learn how A Frame encrypts and protects customer information, parcel coordinates, and custom shelter blueprints.",
+  title: "Privacy Policy & Discretion Guarantee | A Frames",
+  description: "Learn how A Frames encrypts and protects customer information, parcel coordinates, and custom shelter blueprints.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
 
           <h3 className="font-display font-bold text-xl uppercase text-[#202b22]">1. Introduction &amp; Commitment to Discretion</h3>
           <p>
-            At A Frame, we recognize the sensitive and confidential nature of purchasing defense structures, subterranean fallout shelters, and safe rooms. We are fundamentally committed to protecting your personal privacy, property coordinates, architectural layouts, and payment data.
+            At A Frames, we recognize the sensitive and confidential nature of purchasing defense structures, subterranean fallout shelters, and safe rooms. We are fundamentally committed to protecting your personal privacy, property coordinates, architectural layouts, and payment data.
           </p>
 
           <h3 className="font-display font-bold text-xl uppercase text-[#202b22]">2. Information We Collect</h3>
@@ -49,7 +49,7 @@ export default function PrivacyPolicyPage() {
 
           <h3 className="font-display font-bold text-xl uppercase text-[#202b22]">5. Non-Disclosure Agreements (NDAs)</h3>
           <p>
-            For institutional, commercial, or high-profile residential projects requiring absolute anonymity, A Frame routinely executes formal bilateral Non-Disclosure Agreements prior to site visits or blueprint exchange.
+            For institutional, commercial, or high-profile residential projects requiring absolute anonymity, A Frames routinely executes formal bilateral Non-Disclosure Agreements prior to site visits or blueprint exchange.
           </p>
 
           <h3 className="font-display font-bold text-xl uppercase text-[#202b22]">6. Contact Privacy Officer</h3>

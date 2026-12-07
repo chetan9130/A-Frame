@@ -8,7 +8,7 @@ import { FloorPlansCatalog } from "@/components/floor-plans/FloorPlansCatalog";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Home Floor Plans & Cabin Designs | A Frame",
+  title: "Home Floor Plans & Cabin Designs | A Frames",
   description:
     "Browse home floor plans, cabin layouts, and design packages. Compare available spaces and find inspiration for your project.",
 };

@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
     const rawNotes = validated.notes || validated.message || "";
 
     const detailParts = [
-      `[A Frame Consultation] Selected Interest: ${selectedInterest}`,
+      `[A Frames Consultation] Selected Interest: ${selectedInterest}`,
       `Customer Phone: ${validated.phone}`,
       location ? `Location: ${location}` : null,
       validated.timeline ? `Timeline: ${validated.timeline}` : null,
@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
       project_type: selectedInterest,
       budget: validated.budget || null,
       enquiry_details: validated.enquiry_details || detailParts.join(" | "),
-      notes: rawNotes || "Inquiry received via A Frame consultation form.",
+      notes: rawNotes || "Inquiry received via A Frames consultation form.",
       status: "NEW",
     });
 

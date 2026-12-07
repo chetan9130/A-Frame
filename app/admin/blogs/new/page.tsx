@@ -49,7 +49,7 @@ export default function AdminNewBlogPage() {
     content: "",
     featuredImage: "https://cdn.shopify.com/s/files/1/0897/2959/7756/files/newwow.jpg?v=1732341345",
     heroBackground: "",
-    author: "A Frame Editorial Team",
+    author: "A Frames Editorial Team",
     publishedAt: new Date().toISOString().split("T")[0],
     status: "PUBLISHED",
     category: "Modular Cabins",
@@ -72,7 +72,7 @@ export default function AdminNewBlogPage() {
     qualityBadge: "Amish-Built Quality",
     // Pull Quote
     pullQuote: "A spacious, stylish, and affordable modular cabin — perfect for your forever home, vacation retreat, or rental property.",
-    pullQuoteAuthor: "A Frame Architectural Review",
+    pullQuoteAuthor: "A Frames Architectural Review",
     // Custom Features
     customFeatures: [
       { title: "1,750 Sq Ft", desc: "Spacious layout with open-concept design and high volume ceilings." },
@@ -92,7 +92,7 @@ export default function AdminNewBlogPage() {
       ...prev,
       title: val,
       slug,
-      seoTitle: `${val} | A Frame`,
+      seoTitle: `${val} | A Frames`,
       imageAltText: val,
     }));
   };
@@ -410,7 +410,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 type="text"
                 value={form.pullQuoteAuthor}
                 onChange={(e) => setForm({ ...form, pullQuoteAuthor: e.target.value })}
-                placeholder="e.g. A Frame Architectural Review"
+                placeholder="e.g. A Frames Architectural Review"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd8e4] bg-[#f3efe6] text-xs text-[#202b22] font-medium focus:bg-white focus:ring-2 focus:ring-[#47634a]"
               />
             </div>

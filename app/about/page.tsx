@@ -5,8 +5,8 @@ import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Button } from "@/components/ui/Button";
 
 export const metadata = {
-  title: "About A Frame | A Place to Call Your Own",
-  description: "Discover A Frame: explore modular homes, prefab designs, tiny homes, cabins, and house kits with helpful guidance at every step.",
+  title: "About A Frames | A Place to Call Your Own",
+  description: "Discover A Frames: explore modular homes, prefab designs, tiny homes, cabins, and house kits with helpful guidance at every step.",
 };
 const values = [
   { Icon: Home, title: "Homes for real life", copy: "From a first home to a guest house or a weekend retreat, explore spaces for the way you live." },
@@ -16,11 +16,11 @@ const values = [
 ];
 export default function AboutPage() {
   return <>
-    <SubPageHeader badge="About A Frame" title="A place to live." highlight="A place to belong." description="We help you explore affordable homes with practical layouts, welcoming spaces, and options for every stage of life." breadcrumbs={[{ label: "About Us" }]} />
+    <SubPageHeader badge="About A Frames" title="A place to live." highlight="A place to belong." description="We help you explore affordable homes with practical layouts, welcoming spaces, and options for every stage of life." breadcrumbs={[{ label: "About Us" }]} />
     <section className="py-12 sm:py-16 bg-white"><div className="site-container">
       <div className="grid lg:grid-cols-2 gap-10 items-center">
         <div><p className="catalog-eyebrow">Our purpose</p><h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#253d2b]">Your next chapter starts with a home that fits.</h2>
-          <p className="mt-5 text-slate-600 leading-relaxed">Finding a home means balancing your space, your lifestyle, and your budget. A Frame brings modular homes, prefab designs, tiny homes, cabins, and house kits together so you can explore your options in one place.</p>
+          <p className="mt-5 text-slate-600 leading-relaxed">Finding a home means balancing your space, your lifestyle, and your budget. A Frames brings modular homes, prefab designs, tiny homes, cabins, and house kits together so you can explore your options in one place.</p>
           <p className="mt-4 text-slate-600 leading-relaxed">Browse the catalog, compare floor plans, and tell us what matters to you. Our team can help you understand available options and plan the next steps for your project.</p>
           <div className="mt-6 flex flex-wrap gap-4"><Button asLink href="/quote">Request Consultation</Button><a href="tel:+18125954033" className="inline-flex items-center gap-2 text-[#253d2b] font-semibold"><Phone size={18} />812-595-4033</a></div>
         </div>

@@ -17,7 +17,7 @@ export function AFrameHero() {
   return <><section className="af-hero" aria-label="A-frame homes">
     <Image src={`/images/a-frame/${slide.image}.webp`} alt={slide.alt} fill sizes="(max-width: 600px) 1480px, 100vw" priority className="af-hero-photo"/>
     <div className="af-hero-content">
-      <p className="af-award">A Frame · American-made homes</p>
+      <p className="af-award">A Frames · American-made homes</p>
       <h1>A-Frame Homes<br/>for Modern Living</h1>
       <p className="af-intro">Explore A-frame cabins, modular homes, and floor plans for your land, lifestyle, and budget.</p>
       <div className="af-actions">

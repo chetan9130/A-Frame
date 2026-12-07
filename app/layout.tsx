@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     keywords: [
-      "A Frame",
+      "A Frames",
       "modular homes",
       "prefab homes",
       "tiny homes",
@@ -52,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: "/images/a-frame/hero.webp",
           width: 2060,
           height: 763,
-          alt: "A Frame mountain home at dusk",
+          alt: "A Frames mountain home at dusk",
         },
       ],
     },
@@ -77,9 +77,9 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": "https://aframes.com/#organization",
-      "name": "A Frame",
+      "name": "A Frames",
       "url": "https://aframes.com",
-      "logo": "https://aframes.com/images/a-frame/wordmark.svg",
+      "logo": "https://aframes.com/images/a-frame/logo.png",
       "description": "Explore A-frame homes, modular homes, cabins, ADUs, and house kits delivered nationwide.",
       "telephone": "+1-812-595-4033",
       "address": {

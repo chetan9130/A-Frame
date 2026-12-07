@@ -37,7 +37,7 @@ const FOOTER_COLUMNS = [
   {
     title: "Company & Media",
     links: [
-      { label: "About A Frame", href: "/about" },
+      { label: "About A Frames", href: "/about" },
       { label: "Technical Blogs", href: "/blogs" },
       { label: "Frequently Asked Questions", href: "/faqs" },
       { label: "Factory Video Gallery", href: "/videos" },
@@ -132,14 +132,14 @@ export function Footer({ initialSettings }: { initialSettings: BombShelterSettin
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.4fr] gap-8">
           {/* Brand & Blurb */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1 space-y-4">
-            <Link href="/" className="inline-block group">
+            <Link href="/" className="inline-block group rounded-lg bg-white p-3">
               <Image
-                src="/images/a-frame/wordmark.svg"
-                alt="A Frame.com"
-                width={204}
-                height={36}
+                src="/images/a-frame/logo.png"
+                alt="A Frames.com"
+                width={2117}
+                height={435}
                 unoptimized
-                className="h-auto w-[290px] sm:w-[330px] max-w-full brightness-0 invert object-contain transition-transform group-hover:scale-[1.02]"
+                className="h-auto w-[290px] sm:w-[330px] max-w-full object-contain transition-transform group-hover:scale-[1.02]"
               />
 
             </Link>
@@ -273,7 +273,7 @@ export function Footer({ initialSettings }: { initialSettings: BombShelterSettin
           </div>
         </div>
         <p className="text-center text-[11px] text-slate-300 pb-5">
-          &copy; 2026 A Frame. All rights reserved.
+          &copy; 2026 A Frames. All rights reserved.
         </p>
       </div>
     </footer>

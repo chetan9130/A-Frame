@@ -7,7 +7,7 @@ import { getProductsByCategory } from "@/lib/productStore";
 const config = CATALOG_CATEGORIES["sip-homes"];
 
 export const metadata: Metadata = {
-  title: config?.metaTitle || "SIP Homes (High-R) | A Frame",
+  title: config?.metaTitle || "SIP Homes (High-R) | A Frames",
   description:
     config?.metaDescription ||
     "Explore High-R Structural Insulated Panel (SIP) homes engineered for superior thermal efficiency and comfort.",

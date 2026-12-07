@@ -21,7 +21,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-3",
     question: "Do I need permits or a foundation before delivery?",
     answer:
-      "Permit and foundation requirements depend on your county and municipality. A Frame provides detailed floor plans, stamped engineering drawings, and guidance to help you work with your local building department and prepare a concrete slab, crawlspace, or basement foundation.",
+      "Permit and foundation requirements depend on your county and municipality. A Frames provides detailed floor plans, stamped engineering drawings, and guidance to help you work with your local building department and prepare a concrete slab, crawlspace, or basement foundation.",
   },
   {
     id: "faq-4",
@@ -33,6 +33,6 @@ export const FAQS: FaqItem[] = [
     id: "faq-5",
     question: "Do you offer financing and nationwide delivery?",
     answer:
-      "Yes. A Frame delivers nationwide across the United States and partners with lending specialists offering fixed-rate construction loans, modular home mortgages, and personal financing options with flexible terms.",
+      "Yes. A Frames delivers nationwide across the United States and partners with lending specialists offering fixed-rate construction loans, modular home mortgages, and personal financing options with flexible terms.",
   },
 ];

@@ -1,8 +1,8 @@
-# A Frame Frontend Application
+# A Frames Frontend Application
 
-Production-quality, pixel-faithful Next.js 14+ frontend for **A Frame**.
+Production-quality, pixel-faithful Next.js 14+ frontend for **A Frames**.
 
-The customer-facing brand is A Frame. Existing API namespaces, database identifiers, contact addresses, and integration source identifiers remain unchanged for compatibility.
+The customer-facing brand is A Frames. Existing API namespaces, database identifiers, contact addresses, and integration source identifiers remain unchanged for compatibility.
 
 ## Architecture & ModularHome Backend Integration
 - **Isolated Standalone App**: Runs independently on port `3001` without touching or modifying the ModularHome website codebase.

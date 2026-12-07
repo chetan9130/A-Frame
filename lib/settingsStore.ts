@@ -57,14 +57,14 @@ const now = () => new Date().toISOString();
 
 export const DEFAULT_SETTINGS: BombShelterSettings = {
   id: BOMBSHELTER_SETTINGS_ID,
-  company_name: "A Frame",
-  companyName: "A Frame",
+  company_name: "A Frames",
+  companyName: "A Frames",
   phone: "812-595-4033",
   emergency_hotline: "812-595-4033",
   email: "amishbuiltbuildings@gmail.com",
   address: "Indiana Manufacturing Plant & Nationwide Delivery",
-  logo_url: "/images/a-frame/wordmark.svg",
-  logoUrl: "/images/a-frame/wordmark.svg",
+  logo_url: "/images/a-frame/logo.png",
+  logoUrl: "/images/a-frame/logo.png",
   faviconUrl: "/favicon.png",
   banner_message: "Factory-Direct Affordable Modular Homes, Prefab Cabins & ADUs — Nationwide Delivery & Turnkey Support.",
   announcementText: "Factory-Direct Affordable Modular Homes, Prefab Cabins & ADUs — Nationwide Delivery & Turnkey Support.",
@@ -98,7 +98,7 @@ export const DEFAULT_SETTINGS: BombShelterSettings = {
   footerText: "America's trusted direct manufacturer network for affordable modular homes, prefab cabins, ADUs, and custom floor plans delivered nationwide.",
   ctaLabel: "Get a Quote",
   ctaLink: "/quote",
-  defaultSeoTitle: "A Frame | Modular Homes, Prefab Cabins & Custom Floor Plans",
+  defaultSeoTitle: "A Frames | Modular Homes, Prefab Cabins & Custom Floor Plans",
   defaultMetaDescription: "Explore thoughtfully designed modular homes, prefab cabins, ADUs, and custom floor plans with transparent factory-direct pricing and nationwide delivery.",
   updated_at: now(),
 };
@@ -115,8 +115,9 @@ function normalizeSettings(row: Record<string, any>, fallback: BombShelterSettin
   const companyName = pick(source.company_name, source.companyName, fallback.companyName)!;
   const configuredLogoUrl = pick(source.logo_url, source.logoUrl, fallback.logoUrl)!;
   // Replace logos saved by the previous ModularHome/BombShelter setup with the
-  // current A Frame brand asset. Both header and footer consume this value.
+  // current A Frames brand asset. Both header and footer consume this value.
   const logoUrl = [
+    "/images/a-frame/wordmark.svg",
     "/images/affordable/amish-made-homes.webp",
     "/images/affordable/affordable-houses-logo.png",
     "/images/affordable/amish-built-cabins.webp",

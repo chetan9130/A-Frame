@@ -9,7 +9,7 @@ import { ModelsCatalogClient } from "@/components/models/ModelsCatalogClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Home Models, Modular Homes & Cabins | A Frame",
+  title: "Home Models, Modular Homes & Cabins | A Frames",
   description:
     "Explore modular homes, prefab designs, cabins, tiny homes, house kits, and specialty buildings. Compare models and find your next home.",
 };

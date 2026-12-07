@@ -30,7 +30,7 @@ const EXTENDED_FAQS: CategorizedFaq[] = [
   {
     category: "General & Craftsmanship",
     id: "gen-1",
-    question: "How are A Frame and modular homes constructed?",
+    question: "How are A Frames and modular homes constructed?",
     answer:
       "Our cabins and modular homes are built indoors in climate-controlled American facilities using quality structural lumber, heavy-gauge fasteners, and precision joinery. Building indoors protects materials from weather exposure and ensures consistent quality from framing to interior trim.",
   },
@@ -44,7 +44,7 @@ const EXTENDED_FAQS: CategorizedFaq[] = [
   {
     category: "General & Craftsmanship",
     id: "gen-3",
-    question: "Are A Frame designed for year-round, four-season living?",
+    question: "Are A Frames designed for year-round, four-season living?",
     answer:
       "Yes. Our modular homes, cabins, barndominiums, and ADUs are engineered for four-season residential comfort with high R-value insulation packages, energy-efficient double-pane windows, durable metal or architectural shingle roofing, and full HVAC systems.",
   },
@@ -62,7 +62,7 @@ const EXTENDED_FAQS: CategorizedFaq[] = [
     id: "inst-2",
     question: "Do you deliver nationwide across the United States?",
     answer:
-      "Yes. A Frame coordinates nationwide freight delivery and crane setting across the continental United States. Before delivery, our logistics team reviews your property access, driveway width, and utility staging so setup goes smoothly.",
+      "Yes. A Frames coordinates nationwide freight delivery and crane setting across the continental United States. Before delivery, our logistics team reviews your property access, driveway width, and utility staging so setup goes smoothly.",
   },
   {
     category: "Site Prep & Delivery",
@@ -85,7 +85,7 @@ const EXTENDED_FAQS: CategorizedFaq[] = [
     id: "air-2",
     question: "Can I submit my own floor plan or purchase construction blueprints?",
     answer:
-      "Yes. You can browse our Floor Plan Store for ready-to-build architectural blueprints or upload your own floor plan sketch or CAD file for a custom A Frame estimate.",
+      "Yes. You can browse our Floor Plan Store for ready-to-build architectural blueprints or upload your own floor plan sketch or CAD file for a custom A Frames estimate.",
   },
 
   // Permits & Zoning
@@ -167,8 +167,8 @@ export default function FaqsPage() {
             return {
               category,
               id: item.id,
-              question: String(item.question || "").replace(/BombShelters?\.com|BombShelters/gi, "A Frame"),
-              answer: String(item.answer || "").replace(/BombShelters?\.com|BombShelters/gi, "A Frame"),
+              question: String(item.question || "").replace(/BombShelters?\.com|BombShelters/gi, "A Frames"),
+              answer: String(item.answer || "").replace(/BombShelters?\.com|BombShelters/gi, "A Frames"),
             };
           });
           setFaqsList(dynamicList);
@@ -194,7 +194,7 @@ export default function FaqsPage() {
         badge="KNOWLEDGE BASE"
         title="FREQUENTLY ASKED"
         highlight="QUESTIONS"
-        description="Clear answers covering A Frame craftsmanship, modular home delivery, foundations, customization, permits, and financing."
+        description="Clear answers covering A Frames craftsmanship, modular home delivery, foundations, customization, permits, and financing."
         breadcrumbs={[{ label: "FAQs" }]}
       />
 
@@ -296,7 +296,7 @@ export default function FaqsPage() {
                 Have a specific site engineering question?
               </h4>
               <p className="text-xs text-gray-600 mt-0.5">
-                Our A Frame home specialists are available to review your project plans directly.
+                Our A Frames home specialists are available to review your project plans directly.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">

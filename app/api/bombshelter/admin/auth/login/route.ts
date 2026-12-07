@@ -123,7 +123,7 @@ export async function POST(request: NextRequest) {
     if (twoFactorUser) authenticatedUser = {
       id: twoFactorUser.id,
       email: twoFactorUser.email,
-      name: twoFactorUser.name || "A Frame Administrator",
+      name: twoFactorUser.name || "A Frames Administrator",
       role: String(twoFactorUser.role || "").toUpperCase(),
     };
 
@@ -152,7 +152,7 @@ export async function POST(request: NextRequest) {
         authenticatedUser = {
           id: "bs-admin-root",
           email: normalizedEmail,
-          name: "A Frame Admin",
+          name: "A Frames Admin",
           role: "BOMBSHELTERS_ADMIN",
         };
       }
@@ -197,7 +197,7 @@ export async function POST(request: NextRequest) {
       success: true,
       user: authenticatedUser,
       token,
-      message: "A Frame Admin authentication successful.",
+      message: "A Frames Admin authentication successful.",
     });
 
     response.cookies.set("bombshelters_admin_session", token, {

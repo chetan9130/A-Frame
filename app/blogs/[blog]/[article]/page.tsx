@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const article = await getBombShelterBlogBySlug(slug, true);
 
   if (!article) {
-    return { title: "Article Not Found | A Frame" };
+    return { title: "Article Not Found | A Frames" };
   }
 
   const cleanTitle = formatEditorialTitle(article.seoTitle || article.title);
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const imgSrc = article.image || article.image_url || article.featuredImage || "/images/hero-bunker.png";
 
   return {
-    title: `${cleanTitle} | A Frame`,
+    title: `${cleanTitle} | A Frames`,
     description: cleanDesc,
     alternates: {
       canonical: `/blogs/${catSlug}/${article.slug || article.handle}`,
@@ -180,11 +180,11 @@ export default async function BlogDetailPage({ params }: PageProps) {
     dateModified: article.published_at || article.created_at || new Date().toISOString(),
     author: {
       "@type": "Organization",
-      name: article.author || "A Frame Engineering Team",
+      name: article.author || "A Frames Engineering Team",
     },
     publisher: {
       "@type": "Organization",
-      name: "A Frame",
+      name: "A Frames",
     },
   };
 

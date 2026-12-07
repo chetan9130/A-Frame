@@ -45,7 +45,7 @@ export function WhyChooseUs() {
             <SectionHeading
               dark
               title="Why Choose"
-              highlight="A Frame?"
+              highlight="A Frames?"
               subtitle="Explore your options with helpful guidance, transparent pricing, and a nationwide network."
               className="!mb-10"
             />

@@ -3,8 +3,8 @@ import { Metadata } from "next";
 import { SubPageHeader } from "@/components/ui/SubPageHeader";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | A Frame",
-  description: "Terms and conditions governing the use of A Frame, quotation requests, engineering consultations, and structural agreements.",
+  title: "Terms of Service | A Frames",
+  description: "Terms and conditions governing the use of A Frames, quotation requests, engineering consultations, and structural agreements.",
 };
 
 export default function TermsOfServicePage() {
@@ -24,7 +24,7 @@ export default function TermsOfServicePage() {
 
           <h3 className="font-display font-bold text-xl uppercase text-[#202b22]">1. Agreement to Terms</h3>
           <p>
-            By accessing or using the A Frame website, submitting inquiries, or requesting architectural quotes, you agree to be bound by these Terms of Service and all applicable federal, state, and local laws.
+            By accessing or using the A Frames website, submitting inquiries, or requesting architectural quotes, you agree to be bound by these Terms of Service and all applicable federal, state, and local laws.
           </p>
 
           <h3 className="font-display font-bold text-xl uppercase text-[#202b22]">2. Nature of Quotations &amp; Estimates</h3>
@@ -34,7 +34,7 @@ export default function TermsOfServicePage() {
 
           <h3 className="font-display font-bold text-xl uppercase text-[#202b22]">3. Intellectual Property</h3>
           <p>
-            All custom CAD drawings, floor plan layouts, blast formulas, photography, and website content are the exclusive intellectual property of A Frame and protected by United States copyright laws. Unauthorized reproduction or reverse engineering is strictly prohibited.
+            All custom CAD drawings, floor plan layouts, blast formulas, photography, and website content are the exclusive intellectual property of A Frames and protected by United States copyright laws. Unauthorized reproduction or reverse engineering is strictly prohibited.
           </p>
 
           <h3 className="font-display font-bold text-xl uppercase text-[#202b22]">4. Customer Responsibilities</h3>

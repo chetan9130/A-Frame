@@ -3,8 +3,8 @@ import { Metadata } from "next";
 import { SubPageHeader } from "@/components/ui/SubPageHeader";
 
 export const metadata: Metadata = {
-  title: "Freight, Shipping & Delivery Policy | A Frame",
-  description: "Official shipping, heavy-haul transit permits, crane staging, and on-site delivery terms for A Frame.",
+  title: "Freight, Shipping & Delivery Policy | A Frames",
+  description: "Official shipping, heavy-haul transit permits, crane staging, and on-site delivery terms for A Frames.",
 };
 
 export default function ShippingDeliveryPolicyPage() {
@@ -24,7 +24,7 @@ export default function ShippingDeliveryPolicyPage() {
 
           <h3 className="font-display font-bold text-xl uppercase text-[#202b22]">1. Nationwide Transit Coverage</h3>
           <p>
-            A Frame delivers to all 50 U.S. states and Canadian border territories. Delivery is conducted via commercial lowboy carriers specializing in oversized and heavy-haul industrial freight.
+            A Frames delivers to all 50 U.S. states and Canadian border territories. Delivery is conducted via commercial lowboy carriers specializing in oversized and heavy-haul industrial freight.
           </p>
 
           <h3 className="font-display font-bold text-xl uppercase text-[#202b22]">2. Transit Permits &amp; Pilot Escorts</h3>
